@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub Pro - Online Learning Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a86e8;
+            --secondary: #673ab7;
+            --accent: #ff5722;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --border: #dee2e6;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --light: #121212;
+            --dark: #f8f9fa;
+            --gray: #adb5bd;
+            --border: #495057;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(120deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 16px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a75d6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background: #e64a19;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 87, 34, 0.2);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #43a047;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(74, 134, 232, 0.1);
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 24px;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .dark-mode .card {
+            background: #1e1e1e;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: var(--secondary);
+            font-size: 1.4rem;
+        }
+
+        .dark-mode .card h3 {
+            color: var(--primary);
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin: 24px 0;
+        }
+
+        /* Form Styles */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input, textarea, select {
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-family: inherit;
+            transition: var(--transition);
+            font-size: 1rem;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 134, 232, 0.2);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Lesson Styles */
+        .lesson {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: #f1f3f5;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: var(--transition);
+            cursor: pointer;
+            border-left: 4px solid var(--gray);
+        }
+
+        .dark-mode .lesson {
+            background: #2d2d2d;
+        }
+
+        .lesson:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .dark-mode .lesson:hover {
+            background: #3d3d3d;
+        }
+
+        .lesson.active {
+            border-left-color: var(--primary);
+            background-color: rgba(74, 134, 232, 0.1);
+        }
+
+        .lesson.completed {
+            border-left-color: var(--success);
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        .lesson-title {
+            font-weight: 500;
+        }
+
+        /* View Management */
+        .view {
+            display: none;
+            padding: 40px 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* Dashboard */
+        .welcome-banner {
+            background: linear-gradient(120deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(25deg);
+        }
+
+        /* Course Catalog */
+        .course-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .course-level {
+            position: absolute;
+            top: 36px;
+            right: 36px;
+            background: var(--accent);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .course-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 12px;
+            padding-top: 16px;
+        }
+
+        /* Video Player */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            margin: 20px 0;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Certificate & Quiz */
+        .certificate-preview, .quiz-result {
+            margin: 24px 0;
+            text-align: center;
+            border: 2px dashed var(--primary);
+            border-radius: 12px;
+            padding: 40px;
+            background: white;
+        }
+
+        .dark-mode .certificate-preview, .dark-mode .quiz-result {
+            background: #2d2d2d;
+        }
+
+        .certificate-preview h1 { color: var(--secondary); }
+        .certificate-preview p { font-size: 1.2rem; }
+        
+        .quiz-option {
+            display: block;
+            margin: 10px 0;
+            padding: 12px;
+            background: #f1f3f5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .dark-mode .quiz-option { background: #3d3d3d; }
+        .quiz-option:hover { background: #e9ecef; }
+        .dark-mode .quiz-option:hover { background: #4a4a4a; }
+        .quiz-option.selected {
+            border: 2px solid var(--primary);
+            background: rgba(74, 134, 232, 0.1);
+        }
+        .quiz-option.correct {
+            border: 2px solid var(--success);
+            background: rgba(76, 175, 80, 0.1);
+        }
+        .quiz-option.incorrect {
+            border: 2px solid var(--accent);
+            background: rgba(255, 87, 34, 0.1);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            margin: 20px 0;
+            max-width: 500px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border-radius: 10px 0 0 10px;
+        }
+
+        .search-bar button {
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .course-actions {
+                flex-direction: column;
+            }
+            .welcome-banner {
+                padding: 20px;
+            }
+            #view-course .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Utility Classes */
+        .text-muted { color: var(--gray); }
+        .mt-20 { margin-top: 20px; }
+        .text-center { text-align: center; }
+        .badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .badge-success { background: var(--success); color: white; }
+        .badge-primary { background: var(--primary); color: white; }
+        .badge-warning { background: var(--warning); color: white; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-10 { gap: 10px; }
+        .course-stats { display: flex; gap: 16px; margin: 12px 0; }
+        .stat { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; }
+        .categories { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+        .category { background: rgba(74, 134, 232, 0.1); color: var(--primary); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; border:none; cursor:pointer;}
+        .category.active { background: var(--primary); color: white; }
+        .dark-mode .category { background: rgba(74, 134, 232, 0.2); }
+        .dark-mode .category.active { background: var(--primary); }
+        .rating { color: #ffc107; margin: 8px 0; }
+        .instructor { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+        .instructor img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>CodeLearn</span>
+            </div>
+            <nav>
+                <div class="user-info" style="display:none;">
+                    <div class="avatar"></div>
+                    <span id="nav-user"></span>
+                </div>
+                <button class="btn btn-secondary" id="nav-login-btn">Login</button>
+                <button class="btn btn-secondary" id="nav-logout-btn" style="display:none">Logout</button>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="view-auth" class="view">
+            <div class="card">
+                <h2 id="auth-title" class="text-center">Login to Your Account</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input id="login-email" type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" type="password" placeholder="Enter your password" required>
+                    </div>
+                    <div style="display:flex;gap:8px">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        <button type="button" class="btn btn-ghost" id="to-signup">
+                            Create Account
+                        </button>
+                    </div>
+                </form>
+
+                <form id="signup-form" style="display:none;">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input id="signup-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input id="signup-email" type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input id="signup-password" type="password" placeholder="Create a password" required>
+                    </div>
+                    <div style="display:flex;gap:8px">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-user-plus"></i> Sign Up
+                        </button>
+                        <button type="button" class="btn btn-ghost" id="to-login">
+                            Back to Login
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="view-dashboard" class="view">
+            <div class="welcome-banner">
+                <h2 id="greeting"></h2>
+                <p>Continue your learning journey today.</p>
+            </div>
+
+            <div class="card">
+                <div class="flex items-center justify-between" style="margin-bottom:20px">
+                    <h3>Your Learning Progress</h3>
+                    <button class="btn btn-primary" id="go-catalog">
+                        <i class="fas fa-book"></i> Browse Courses
+                    </button>
+                </div>
+                
+                <div id="enrolled-list"></div>
+                <div id="no-enrolled" class="text-center text-muted" style="padding: 40px; display: none;">
+                    <i class="fas fa-book-open" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                    <h3>No courses enrolled yet</h3>
+                    <p>Browse our catalog and enroll in your first course to start learning!</p>
+                    <button class="btn btn-primary mt-20" id="go-catalog-empty">
+                        <i class="fas fa-search"></i> Explore Courses
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-catalog" class="view">
+            <div class="card">
+                <div class="flex items-center justify-between" style="margin-bottom:20px">
+                    <h2>Course Catalog</h2>
+                    <button class="btn btn-ghost" id="go-dashboard">
+                        <i class="fas fa-user"></i> My Dashboard
+                    </button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" placeholder="Search courses..." id="search-input">
+                    <button class="btn btn-primary" id="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <div class="categories" id="category-filters"></div>
+
+                <div id="catalog-grid" class="grid"></div>
+            </div>
+        </section>
+
+        <section id="view-course" class="view">
+            <div id="course-container"></div>
+        </section>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- DATA ---
+        const COURSES = [
+            {
+                id: 'js-basics', title: 'JavaScript Fundamentals',
+                desc: 'Master the fundamentals of JavaScript including variables, functions, DOM manipulation, and events.',
+                image: 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                level: 'Beginner', duration: '6 hours', rating: 4.7, students: 12500, category: 'Web Development',
+                instructor: { name: 'Sarah Johnson', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80' },
+                lessons: [
+                    { id: 'l1', title: 'Introduction to JavaScript', videoUrl: 'https://www.youtube.com/embed/W6NZfCO5SIk' },
+                    { id: 'l2', title: 'Variables and Data Types', videoUrl: 'https://www.youtube.com/embed/9emXNzqCKyg' },
+                    { id: 'l3', title: 'Functions and Scope', videoUrl: 'https://www.youtube.com/embed/N8ap4k_1QEQ' },
+                    { id: 'l4', title: 'DOM Manipulation', videoUrl: 'https://www.youtube.com/embed/0ik6X4DJKCc' },
+                    { id: 'l5', title: 'Events and Event Handling', videoUrl: 'https://www.youtube.com/embed/7UstS0hsHgI' },
+                    { id: 'l6', title: 'Arrays and Array Methods', videoUrl: 'https://www.youtube.com/embed/8FmBEN0XZyI' },
+                    { id: 'l7', title: 'Objects and Object Methods', videoUrl: 'https://www.youtube.com/embed/PFmuCDHHpwk' },
+                    { id: 'l8', title: 'ES6 Features: Arrow Functions', videoUrl: 'https://www.youtube.com/embed/h33Srr5J9nY' },
+                    { id: 'l9', title: 'ES6 Features: Destructuring', videoUrl: 'https://www.youtube.com/embed/NIq3qLaHCIs' },
+                    { id: 'l10', title: 'ES6 Features: Template Literals', videoUrl: 'https://www.youtube.com/embed/sT4gXpD4B2Q' },
+                    { id: 'l11', title: 'ES6 Features: Spread Operator', videoUrl: 'https://www.youtube.com/embed/iLx4ma8ZqvQ' },
+                    { id: 'l12', title: 'ES6 Features: Modules', videoUrl: 'https://www.youtube.com/embed/cRHQNNcYf6c' },
+                    { id: 'l13', title: 'Asynchronous JavaScript: Callbacks', videoUrl: 'https://www.youtube.com/embed/kz6d6sLoh1A' },
+                    { id: 'l14', title: 'Asynchronous JavaScript: Promises', videoUrl: 'https://www.youtube.com/embed/DHvZLI7Db8E' },
+                    { id: 'l15', title: 'Asynchronous JavaScript: Async/Await', videoUrl: 'https://www.youtube.com/embed/V_Kr9OSfDeU' },
+                    { id: 'l16', title: 'Error Handling', videoUrl: 'https://www.youtube.com/embed/ye-aIwGJKNg' },
+                    { id: 'l17', title: 'Working with APIs: Fetch', videoUrl: 'https://www.youtube.com/embed/Oive66jrwBs' },
+                    { id: 'l18', title: 'Working with APIs: Axios', videoUrl: 'https://www.youtube.com/embed/7LYeGySvmj8' },
+                    { id: 'l19', title: 'Local Storage and Session Storage', videoUrl: 'https://www.youtube.com/embed/k8yJCeuP6I8' },
+                    { id: 'l20', title: 'JSON: JavaScript Object Notation', videoUrl: 'https://www.youtube.com/embed/iiADhChRriM' },
+                    { id: 'l21', title: 'Date and Time in JavaScript', videoUrl: 'https://www.youtube.com/embed/-H6xNnqj3K0' },
+                    { id: 'l22', title: 'Regular Expressions', videoUrl: 'https://www.youtube.com/embed/rhzKDrUiJVk' },
+                    { id: 'l23', title: 'Debugging JavaScript', videoUrl: 'https://www.youtube.com/embed/H0XScE08hy8' },
+                    { id: 'l24', title: 'JavaScript Best Practices', videoUrl: 'https://www.youtube.com/embed/Mus_vwhTCq0' },
+                    { id: 'l25', title: 'JavaScript Design Patterns', videoUrl: 'https://www.youtube.com/embed/tv-_1er1mWI' },
+                    { id: 'l26', title: 'Functional Programming in JS', videoUrl: 'https://www.youtube.com/embed/e-5obm1G_FY' },
+                    { id: 'l27', title: 'Object-Oriented Programming in JS', videoUrl: 'https://www.youtube.com/embed/PFmuCDHHpwk' },
+                    { id: 'l28', title: 'Modern JavaScript Tools', videoUrl: 'https://www.youtube.com/embed/3PHXvlpOkf4' },
+                    { id: 'l29', title: 'Building a Simple JavaScript App', videoUrl: 'https://www.youtube.com/embed/3PHXvlpOkf4' },
+                    { id: 'l30', title: 'JavaScript Interview Preparation', videoUrl: 'https://www.youtube.com/embed/3PHXvlpOkf4' }
+                ],
+                quiz: {
+                    questions: [
+                        { q: "Which keyword is used to declare a constant variable?", a: ["var", "let", "const", "define"], correct: 2 },
+                        { q: "What does DOM stand for?", a: ["Document Object Model", "Data Object Model", "Dynamic Object Model", "Document Order Model"], correct: 0 },
+                        { q: "Which of the following is NOT a JavaScript data type?", a: ["boolean", "string", "character", "symbol"], correct: 2 },
+                        { q: "What will 'typeof null' return?", a: ["null", "undefined", "object", "string"], correct: 2 },
+                        { q: "Which method adds one or more elements to the end of an array?", a: ["push()", "pop()", "shift()", "unshift()"], correct: 0 },
+                        { q: "What is the purpose of the 'this' keyword in JavaScript?", a: ["Refers to the current function", "Refers to the previous object", "Refers to the current object", "Refers to the global object"], correct: 2 },
+                        { q: "Which symbol is used for comments in JavaScript?", a: ["//", "", "/* */", "#"], correct: 2 },
+                        { q: "What does the `float` property do?", a: ["Floats an element to the left or right, allowing other elements to wrap around it", "Makes an element fly", "Changes the background color", "Controls the text alignment"], correct: 0 },
+                        { q: "Which of these is a benefit of using CSS Grid?", a: ["Complex 2D layouts", "Simplified 1D layouts", "Easier to manage text flow", "Better performance"], correct: 0 },
+                        { q: "What is the purpose of the `align-content` property?", a: ["To align items along the cross axis when there is extra space", "To align items along the main axis", "To align text content", "To align items at the start of the container"], correct: 0 },
+                        { q: "Which property is used to create a scrollbar?", a: ["scroll", "overflow", "scrollbar", "scroll-bar"], correct: 1 },
+                        { q: "What does `minmax()` do in CSS Grid?", a: ["Sets a minimum and maximum size for a grid track", "Sets a minimum and maximum font size", "Controls the grid's height", "Defines the max number of grid items"], correct: 0 },
+                        { q: "The `transition` property can be used for:", a: ["Smoothly changing property values over a duration", "Moving elements around the page", "Hiding elements", "Changing the layout"], correct: 0 },
+                        { q: "What is a `media type`?", a: ["The type of content being displayed", "A classification for output devices", "A type of image format", "A video file type"], correct: 1 },
+                        { q: "Which property is used to create columns in a multi-column layout?", a: ["column-count", "column-wrap", "multi-column", "columns"], correct: 0 },
+                        { q: "What is a `pseudo-class`?", a: ["A class that doesn't exist", "A keyword added to a selector to specify a special state of the element", "A special type of class", "A class used for animation"], correct: 1 },
+                        { q: "Which of these is used for responsive images?", a: ["width: 100%", "height: auto", "max-width: 100%", "All of the above"], correct: 3 },
+                        { q: "What is the purpose of the `auto` keyword in grid layouts?", a: ["To make the browser automatically determine the size", "To set the size to zero", "To make it flexible", "To align the items automatically"], correct: 0 }
+                    ]
+                }
+            },
+            {
+                id: 'python-intro', title: 'Python for Data Science',
+                desc: 'Learn Python programming with a focus on data analysis, including libraries like Pandas and NumPy.',
+                image: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                level: 'All Levels', duration: '10 hours', rating: 4.9, students: 21000, category: 'Data Science',
+                instructor: { name: 'Emily White', image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80' },
+                lessons: [
+                    { id: 'p1', title: 'Introduction to Python', videoUrl: 'https://www.youtube.com/embed/rfscVS0vtbw' },
+                    { id: 'p2', title: 'Variables and Data Types', videoUrl: 'https://www.youtube.com/embed/C-gq_X8DkX4' },
+                    { id: 'p3', title: 'Control Flow: If-Else Statements', videoUrl: 'https://www.youtube.com/embed/wX8ndg-wT2c' },
+                    { id: 'p4', title: 'Loops: For and While', videoUrl: 'https://www.youtube.com/embed/p1_g-eU4vI4' },
+                    { id: 'p5', title: 'Functions and Modules', videoUrl: 'https://www.youtube.com/embed/9Os0O1d21_I' },
+                    { id: 'p6', title: 'Lists, Tuples, and Sets', videoUrl: 'https://www.youtube.com/embed/oSPM8N5gPBY' },
+                    { id: 'p7', title: 'Dictionaries', videoUrl: 'https://www.youtube.com/embed/daK9jX2yX6E' },
+                    { id: 'p8', title: 'Introduction to NumPy', videoUrl: 'https://www.youtube.com/embed/QUT1VHiLmmI' },
+                    { id: 'p9', title: 'NumPy Arrays and Operations', videoUrl: 'https://www.youtube.com/embed/j_h2z9F3yY0' },
+                    { id: 'p10', title: 'Introduction to Pandas', videoUrl: 'https://www.youtube.com/embed/ZyhT-sWfF7I' },
+                    { id: 'p11', title: 'Pandas DataFrames', videoUrl: 'https://www.youtube.com/embed/e1S-x_B2r6w' },
+                    { id: 'p12', title: 'Data Cleaning with Pandas', videoUrl: 'https://www.youtube.com/embed/p1_g-eU4vI4' },
+                    { id: 'p13', title: 'Data Visualization with Matplotlib', videoUrl: 'https://www.youtube.com/embed/nL6rK5X-gQk' },
+                    { id: 'p14', title: 'Data Visualization with Seaborn', videoUrl: 'https://www.youtube.com/embed/p1_g-eU4vI4' },
+                    { id: 'p15', title: 'Introduction to Machine Learning', videoUrl: 'https://www.youtube.com/embed/KNA-kU139Gk' },
+                    { id: 'p16', title: 'Supervised vs. Unsupervised Learning', videoUrl: 'https://www.youtube.com/embed/d1-lX6oE_w4' },
+                    { id: 'p17', title: 'Introduction to Scikit-learn', videoUrl: 'https://www.youtube.com/embed/kG5rQ3L2-tI' },
+                    { id: 'p18', title: 'Linear Regression with Scikit-learn', videoUrl: 'https://www.youtube.com/embed/EaK6Pq_84uU' },
+                    { id: 'p19', title: 'Logistic Regression', videoUrl: 'https://www.youtube.com/embed/UeX72k1o-b8' },
+                    { id: 'p20', title: 'Decision Trees and Random Forests', videoUrl: 'https://www.youtube.com/embed/K_Ff_x8p_w0' },
+                    { id: 'p21', title: 'Clustering with K-Means', videoUrl: 'https://www.youtube.com/embed/4b5G8bNqjBc' },
+                    { id: 'p22', title: 'Introduction to SQL and Databases', videoUrl: 'https://www.youtube.com/embed/p3qvM8d6W0E' },
+                    { id: 'p23', title: 'Connecting Python to a Database', videoUrl: 'https://www.youtube.com/embed/kG5rQ3L2-tI' },
+                    { id: 'p24', title: 'Working with APIs in Python', videoUrl: 'https://www.youtube.com/embed/UeX72k1o-b8' },
+                    { id: 'p25', title: 'Web Scraping with BeautifulSoup', videoUrl: 'https://www.youtube.com/embed/XVrXG-Xw_38' },
+                    { id: 'p26', title: 'Building a Simple Data Science Project', videoUrl: 'https://www.youtube.com/embed/KNA-kU139Gk' },
+                    { id: 'p27', title: 'Python Packaging and Virtual Environments', videoUrl: 'https://www.youtube.com/embed/rfscVS0vtbw' },
+                    { id: 'p28', title: 'Advanced Pandas Techniques', videoUrl: 'https://www.youtube.com/embed/ZyhT-sWfF7I' },
+                    { id: 'p29', title: 'Introduction to Deep Learning', videoUrl: 'https://www.youtube.com/embed/d1-lX6oE_w4' },
+                    { id: 'p30', title: 'Capstone Project: End-to-End Analysis', videoUrl: 'https://www.youtube.com/embed/KNA-kU139Gk' }
+                ],
+                quiz: {
+                    questions: [
+                        { q: "What is a key feature of Python?", a: ["Static typing", "Compiled language", "Interpreted language", "Low-level language"], correct: 2 },
+                        { q: "Which library is fundamental for numerical operations in Python?", a: ["Matplotlib", "Pandas", "NumPy", "Seaborn"], correct: 2 },
+                        { q: "What is the primary data structure in Pandas?", a: ["Array", "DataFrame", "List", "Dictionary"], correct: 1 },
+                        { q: "How do you start a code block in Python?", a: ["Using curly braces `{}`", "Using parentheses `()`", "Using indentation", "Using `begin` and `end` keywords"], correct: 2 },
+                        { q: "Which of the following is an immutable data type?", a: ["list", "dictionary", "set", "tuple"], correct: 3 },
+                        { q: "What is the purpose of the `elif` keyword?", a: ["To handle multiple conditions after an `if` statement", "To create a loop", "To define a function", "To import a library"], correct: 0 },
+                        { q: "What is a `lambda` function?", a: ["A function with a long name", "An anonymous function", "A function that returns a list", "A function that takes no arguments"], correct: 1 },
+                        { q: "How do you comment a single line in Python?", a: ["//", "#", "/* */", "--"], correct: 1 },
+                        { q: "What does the `len()` function do?", a: ["Returns the length of a string or collection", "Returns a list", "Loads a file", "Changes a variable type"], correct: 0 },
+                        { q: "What is the output of `print(type([]))`?", a: ["<class 'list'>", "<class 'array'>", "<class 'tuple'>", "<class 'set'>"], correct: 0 },
+                        { q: "What is a `virtual environment`?", a: ["A simulated operating system", "An isolated environment to manage project dependencies", "A cloud server", "A type of database"], correct: 1 },
+                        { q: "Which library is used for web scraping?", a: ["Requests", "Scikit-learn", "Pandas", "BeautifulSoup"], correct: 3 },
+                        { q: "What is a `dictionary` in Python?", a: ["An ordered collection of items", "A collection of key-value pairs", "A sequence of characters", "A list of numbers"], correct: 1 },
+                        { q: "Which of these is a valid way to open a file?", a: ["open('file.txt')", "file.open()", "read('file.txt')", "load('file.txt')"], correct: 0 },
+                        { q: "What is a `module`?", a: ["A file containing Python code", "A type of variable", "A keyword", "A data structure"], correct: 0 },
+                        { q: "Which operator is used for exponentiation?", a: ["**", "^", "*", "//"], correct: 0 },
+                        { q: "What is a `list comprehension`?", a: ["A way to create a list based on an existing list", "A method for commenting code", "A type of loop", "A function for lists"], correct: 0 },
+                        { q: "How do you install a package using pip?", a: ["pip install package_name", "install pip package_name", "package install pip", "pip get package_name"], correct: 0 },
+                        { q: "Which data type stores a series of immutable values?", a: ["list", "tuple", "set", "dictionary"], correct: 1 },
+                        { q: "What is the purpose of `pip`?", a: ["A package installer for Python", "A code formatter", "A version control system", "A debugger"], correct: 0 },
+                        { q: "Which function is used to get user input?", a: ["print()", "input()", "get()", "read()"], correct: 1 },
+                        { q: "What does the `break` statement do?", a: ["Breaks the program", "Exits a loop immediately", "Breaks a function", "Starts a new line"], correct: 1 },
+                        { q: "What is the main difference between `==` and `is`?", a: ["`==` compares value, `is` compares identity", "They are identical", "They both compare value and identity", "One is a function, the other an operator"], correct: 0 },
+                        { q: "Which of these is not a loop type in Python?", a: ["for", "while", "do-while", "for-each"], correct: 2 },
+                        { q: "What does `range(5)` produce?", a: ["(0, 1, 2, 3, 4, 5)", "[0, 1, 2, 3, 4]", "[0, 1, 2, 3, 4, 5]", "A sequence of numbers from 0 to 4"], correct: 3 },
+                        { q: "What is a `tuple`?", a: ["A mutable, ordered list", "An immutable, ordered list", "A mutable, unordered collection", "An immutable, unordered collection"], correct: 1 },
+                        { q: "Which operator is used for floor division?", a: ["/", "//", "%", "**"], correct: 1 },
+                        { q: "What is a `set` in Python?", a: ["An ordered, mutable collection", "An ordered, immutable collection", "An unordered, mutable collection with no duplicates", "An unordered, immutable collection with duplicates"], correct: 2 },
+                        { q: "Which function is used to convert a string to an integer?", a: ["int()", "str()", "float()", "convert()"], correct: 0 },
+                        { q: "What is a `docstring`?", a: ["A comment for code", "A string used to document modules, functions, classes, and methods", "A type of variable", "A code block"], correct: 1 },
+                        { q: "Which of these is a Python data visualization library?", a: ["Pandas", "NumPy", "Seaborn", "Requests"], correct: 2 },
+                        { q: "What does `try-except` block do?", a: ["Tests a condition", "Handles errors and exceptions", "Creates a loop", "Defines a new function"], correct: 1 },
+                        { q: "What is the purpose of the `pass` statement?", a: ["It's a placeholder that does nothing", "It's a way to exit a loop", "It's an alias for `continue`", "It passes an argument to a function"], correct: 0 },
+                        { q: "How do you create a class?", a: ["def MyClass():", "class MyClass:", "new MyClass", "Class MyClass {}"], correct: 1 },
+                        { q: "What is `__init__` method?", a: ["A standard method for initialization", "The main function", "A method to destroy an object", "The final method of a class"], correct: 0 },
+                        { q: "What is `slicing` in Python?", a: ["A way to cut a string", "A technique to extract a part of a sequence", "A method for file I/O", "A way to remove elements"], correct: 1 },
+                        { q: "Which of these is a relational database?", a: ["MongoDB", "MySQL", "Redis", "Cassandra"], correct: 1 },
+                        { q: "What is the purpose of the `global` keyword?", a: ["To make a variable accessible in a function", "To define a global variable", "To access a global variable from inside a function", "To declare a new global variable"], correct: 2 },
+                        { q: "What is a `decorator`?", a: ["A function that modifies the behavior of another function", "A type of comment", "A way to add style to a program", "A class attribute"], correct: 0 },
+                        { q: "Which function converts a value to a string?", a: ["toString()", "str()", "stringify()", "asString()"], correct: 1 }
+                    ]
+                }
+            }
+        ];
+
+        let ENROLLED_COURSES = JSON.parse(localStorage.getItem('enrolledCourses')) || {};
+        let currentUser = localStorage.getItem('currentUser') ? JSON.parse(localStorage.getItem('currentUser')) : null;
+
+        // --- DOM ELEMENTS & CACHED SELECTORS ---
+        const views = document.querySelectorAll('.view');
+        const viewAuth = document.getElementById('view-auth');
+        const viewDashboard = document.getElementById('view-dashboard');
+        const viewCatalog = document.getElementById('view-catalog');
+        const viewCourse = document.getElementById('view-course');
+        
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const authTitle = document.getElementById('auth-title');
+        const toSignupBtn = document.getElementById('to-signup');
+        const toLoginBtn = document.getElementById('to-login');
+
+        const navLoginBtn = document.getElementById('nav-login-btn');
+        const navLogoutBtn = document.getElementById('nav-logout-btn');
+        const userInfoNav = document.querySelector('.user-info');
+        const navUserSpan = document.getElementById('nav-user');
+        const navAvatar = document.querySelector('.avatar');
+
+        const greetingH2 = document.getElementById('greeting');
+        const enrolledList = document.getElementById('enrolled-list');
+        const noEnrolledDiv = document.getElementById('no-enrolled');
+        const goCatalogBtn = document.getElementById('go-catalog');
+        const goCatalogEmptyBtn = document.getElementById('go-catalog-empty');
+
+        const catalogGrid = document.getElementById('catalog-grid');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const goDashboardBtn = document.getElementById('go-dashboard');
+        const categoryFilters = document.getElementById('category-filters');
+        
+        const courseContainer = document.getElementById('course-container');
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        // --- FUNCTIONS ---
+        const switchView = (id) => {
+            views.forEach(view => view.classList.remove('active'));
+            document.getElementById(`view-${id}`).classList.add('active');
+            window.scrollTo(0, 0);
+        };
+
+        const updateUI = () => {
+            if (currentUser) {
+                switchView('dashboard');
+                userInfoNav.style.display = 'flex';
+                navLoginBtn.style.display = 'none';
+                navLogoutBtn.style.display = 'block';
+                navUserSpan.textContent = currentUser.name;
+                navAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+                greetingH2.textContent = `Welcome back, ${currentUser.name}!`;
+                renderEnrolledCourses();
+            } else {
+                switchView('auth');
+                userInfoNav.style.display = 'none';
+                navLoginBtn.style.display = 'block';
+                navLogoutBtn.style.display = 'none';
+            }
+        };
+
+        const renderEnrolledCourses = () => {
+            enrolledList.innerHTML = '';
+            const userEnrolled = ENROLLED_COURSES[currentUser.email] || {};
+            const enrolledCourseIds = Object.keys(userEnrolled);
+
+            if (enrolledCourseIds.length === 0) {
+                noEnrolledDiv.style.display = 'block';
+            } else {
+                noEnrolledDiv.style.display = 'none';
+                enrolledCourseIds.forEach(courseId => {
+                    const course = COURSES.find(c => c.id === courseId);
+                    if (course) {
+                        const courseData = userEnrolled[courseId];
+                        const progress = (courseData.completedLessons.length / course.lessons.length) * 100;
+                        const courseCard = document.createElement('div');
+                        courseCard.classList.add('card', 'course-card');
+                        courseCard.innerHTML = `
+                            <img src="${course.image}" alt="${course.title}">
+                            <div>
+                                <h3>${course.title}</h3>
+                                <p class="text-muted">${course.desc}</p>
+                                <div class="progress-container">
+                                    <div class="progress-info">
+                                        <span>Progress:</span>
+                                        <span class="progress-percentage">${Math.round(progress)}%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: ${progress}%"></div>
+                                    </div>
+                                </div>
+                                <div class="course-actions">
+                                    <button class="btn btn-primary btn-sm" data-action="continue-learning" data-id="${course.id}">
+                                        <i class="fas fa-play-circle"></i> Continue
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                        enrolledList.appendChild(courseCard);
+                    }
+                });
+            }
+        };
+
+        const renderCatalog = (filter = '', category = 'All') => {
+            catalogGrid.innerHTML = '';
+            const filteredCourses = COURSES.filter(course => 
+                (course.title.toLowerCase().includes(filter.toLowerCase()) || course.desc.toLowerCase().includes(filter.toLowerCase())) &&
+                (category === 'All' || course.category === category)
+            );
+            
+            if (filteredCourses.length === 0) {
+                catalogGrid.innerHTML = `<p class="text-center text-muted" style="padding: 40px;">No courses found matching your criteria. 😔</p>`;
+                return;
+            }
+
+            filteredCourses.forEach(course => {
+                const isEnrolled = currentUser && ENROLLED_COURSES[currentUser.email] && ENROLLED_COURSES[currentUser.email][course.id];
+                const courseCard = document.createElement('div');
+                courseCard.classList.add('card', 'course-card');
+                courseCard.innerHTML = `
+                    <img src="${course.image}" alt="${course.title}">
+                    <span class="course-level badge ${course.level === 'Beginner' ? 'badge-success' : course.level === 'Intermediate' ? 'badge-primary' : 'badge-warning'}">${course.level}</span>
+                    <h3 class="mt-20">${course.title}</h3>
+                    <p class="text-muted">${course.desc}</p>
+                    <div class="course-stats">
+                        <span class="stat"><i class="fas fa-clock"></i> ${course.duration}</span>
+                        <span class="stat"><i class="fas fa-users"></i> ${course.students.toLocaleString()}</span>
+                    </div>
+                    <div class="rating">
+                        ${'⭐'.repeat(Math.round(course.rating))} ${course.rating}
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn btn-primary" data-action="view-course" data-id="${course.id}">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        ${isEnrolled ? `
+                            <button class="btn btn-success" disabled>
+                                <i class="fas fa-check"></i> Enrolled
+                            </button>
+                        ` : `
+                            <button class="btn btn-accent" data-action="enroll-course" data-id="${course.id}">
+                                <i class="fas fa-plus"></i> Enroll
+                            </button>
+                        `}
+                    </div>
+                `;
+                catalogGrid.appendChild(courseCard);
+            });
+        };
+
+        const renderCourseView = (courseId) => {
+            const course = COURSES.find(c => c.id === courseId);
+            if (!course) {
+                return;
+            }
+
+            const isEnrolled = currentUser && ENROLLED_COURSES[currentUser.email] && ENROLLED_COURSES[currentUser.email][courseId];
+            const courseData = isEnrolled ? ENROLLED_COURSES[currentUser.email][courseId] : null;
+            const completedLessons = courseData ? courseData.completedLessons : [];
+            const isCompleted = completedLessons.length === course.lessons.length;
+            const progress = isCompleted ? 100 : (completedLessons.length / course.lessons.length) * 100;
+            const isQuizCompleted = isEnrolled && ENROLLED_COURSES[currentUser.email][courseId].quizCompleted;
+
+            let lessonContent = '';
+            if (isEnrolled) {
+                lessonContent = `
+                    <div class="card">
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Course Progress:</span>
+                                <span class="progress-percentage">${Math.round(progress)}%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid" style="grid-template-columns: 1fr 2fr;">
+                        <div class="card">
+                            <h3>Course Curriculum</h3>
+                            <div id="lesson-list">
+                                ${course.lessons.map(lesson => `
+                                    <div class="lesson ${completedLessons.includes(lesson.id) ? 'completed' : ''}" data-lesson-id="${lesson.id}">
+                                        <span class="lesson-title">${lesson.title}</span>
+                                        <i class="fas fa-check-circle" style="color:var(--success); display: ${completedLessons.includes(lesson.id) ? 'block' : 'none'};"></i>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            ${isCompleted && !isQuizCompleted ? `<button class="btn btn-primary mt-20" id="start-quiz-btn"><i class="fas fa-question-circle"></i> Start Final Quiz</button>` : ''}
+                            ${isQuizCompleted ? `<button class="btn btn-success mt-20" id="view-cert-btn"><i class="fas fa-medal"></i> View Certificate</button>` : ''}
+                        </div>
+                        <div class="card">
+                            <div id="video-player">
+                                <div class="video-container">
+                                    <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                </div>
+                                <h3 id="video-title">Select a lesson to begin.</h3>
+                                <p id="video-desc" class="text-muted">Once you start, your progress will be tracked automatically.</p>
+                                <button class="btn btn-success mt-20" id="complete-lesson-btn" style="display:none;"><i class="fas fa-check"></i> Mark as Completed</button>
+                            </div>
+                            <div id="quiz-container" style="display:none;"></div>
+                            <div id="certificate-container" style="display:none;"></div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                lessonContent = `
+                    <div class="card">
+                        <div class="instructor">
+                            <img src="${course.instructor.image}" alt="${course.instructor.name}">
+                            <div>
+                                <p class="text-muted">Instructor</p>
+                                <h4>${course.instructor.name}</h4>
+                            </div>
+                        </div>
+                        <h2>${course.title}</h2>
+                        <p class="text-muted">${course.desc}</p>
+                        <div class="course-stats">
+                            <span class="stat"><i class="fas fa-clock"></i> ${course.duration}</span>
+                            <span class="stat"><i class="fas fa-signal"></i> ${course.level}</span>
+                            <span class="stat"><i class="fas fa-users"></i> ${course.students.toLocaleString()} students</span>
+                        </div>
+                        <div class="rating">
+                            ${'⭐'.repeat(Math.round(course.rating))} ${course.rating}
+                        </div>
+                        <button class="btn btn-primary mt-20" data-action="enroll-course" data-id="${course.id}">
+                            <i class="fas fa-plus"></i> Enroll Now
+                        </button>
+                    </div>
+                `;
+            }
+
+            courseContainer.innerHTML = `
+                <div class="flex justify-between items-center mb-20">
+                    <button class="btn btn-ghost" id="back-to-catalog">
+                        <i class="fas fa-arrow-left"></i> Back to Catalog
+                    </button>
+                    ${isEnrolled ? `
+                        <button class="btn btn-ghost" id="back-to-dashboard">
+                            <i class="fas fa-user"></i> My Dashboard
+                        </button>
+                    ` : ''}
+                </div>
+                ${lessonContent}
+            `;
+            switchView('course');
+            setupCourseViewListeners(course);
+        };
+
+        const setupCourseViewListeners = (course) => {
+            document.getElementById('back-to-catalog').addEventListener('click', () => {
+                switchView('catalog');
+            });
+            const backToDashboardBtn = document.getElementById('back-to-dashboard');
+            if (backToDashboardBtn) {
+                backToDashboardBtn.addEventListener('click', () => {
+                    switchView('dashboard');
+                });
+            }
+
+            const lessonList = document.getElementById('lesson-list');
+            if (lessonList) {
+                const videoIframe = document.querySelector('#video-player iframe');
+                const videoTitle = document.getElementById('video-title');
+                const videoDesc = document.getElementById('video-desc');
+                const completeLessonBtn = document.getElementById('complete-lesson-btn');
+                const quizContainer = document.getElementById('quiz-container');
+                const videoPlayerDiv = document.getElementById('video-player');
+
+                lessonList.addEventListener('click', (e) => {
+                    const lessonElement = e.target.closest('.lesson');
+                    if (lessonElement) {
+                        document.querySelectorAll('.lesson').forEach(el => el.classList.remove('active'));
+                        lessonElement.classList.add('active');
+
+                        const lessonId = lessonElement.dataset.lessonId;
+                        const lesson = course.lessons.find(l => l.id === lessonId);
+                        
+                        videoPlayerDiv.style.display = 'block';
+                        quizContainer.style.display = 'none';
+                        completeLessonBtn.style.display = 'block';
+
+                        if (lesson) {
+                            videoIframe.src = lesson.videoUrl;
+                            videoTitle.textContent = lesson.title;
+                            videoDesc.textContent = "Continue your learning journey with this video lesson.";
+                            completeLessonBtn.dataset.lessonId = lessonId;
+                        }
+                    }
+                });
+
+                completeLessonBtn.addEventListener('click', () => {
+                    const lessonId = completeLessonBtn.dataset.lessonId;
+                    if (currentUser && ENROLLED_COURSES[currentUser.email]) {
+                        if (!ENROLLED_COURSES[currentUser.email][course.id].completedLessons.includes(lessonId)) {
+                            ENROLLED_COURSES[currentUser.email][course.id].completedLessons.push(lessonId);
+                            localStorage.setItem('enrolledCourses', JSON.stringify(ENROLLED_COURSES));
+                            
+                            const lessonElement = document.querySelector(`.lesson[data-lesson-id="${lessonId}"]`);
+                            if (lessonElement) {
+                                lessonElement.classList.add('completed');
+                                const completedCount = ENROLLED_COURSES[currentUser.email][course.id].completedLessons.length;
+                                const progress = (completedCount / course.lessons.length) * 100;
+                                document.querySelector('.progress-fill').style.width = `${progress}%`;
+                                document.querySelector('.progress-percentage').textContent = `${Math.round(progress)}%`;
+                            }
+
+                            if (ENROLLED_COURSES[currentUser.email][course.id].completedLessons.length === course.lessons.length) {
+                                const startQuizBtn = document.createElement('button');
+                                startQuizBtn.classList.add('btn', 'btn-primary', 'mt-20');
+                                startQuizBtn.id = 'start-quiz-btn';
+                                startQuizBtn.innerHTML = `<i class="fas fa-question-circle"></i> Start Final Quiz`;
+                                lessonList.appendChild(startQuizBtn);
+                                setupQuizListener(course);
+                            }
+                        }
+                    }
+                });
+
+                const isCompleted = ENROLLED_COURSES[currentUser.email][course.id].completedLessons.length === course.lessons.length;
+                if (isCompleted && !ENROLLED_COURSES[currentUser.email][course.id].quizCompleted) {
+                    setupQuizListener(course);
+                } else if (ENROLLED_COURSES[currentUser.email][course.id].quizCompleted) {
+                    setupCertificateListener(course);
+                }
+            }
+        };
+
+        const setupQuizListener = (course) => {
+            const startQuizBtn = document.getElementById('start-quiz-btn');
+            if (startQuizBtn) {
+                startQuizBtn.addEventListener('click', () => {
+                    const videoPlayerDiv = document.getElementById('video-player');
+                    const quizContainer = document.getElementById('quiz-container');
+                    const certificateContainer = document.getElementById('certificate-container');
+                    
+                    videoPlayerDiv.style.display = 'none';
+                    quizContainer.style.display = 'block';
+                    certificateContainer.style.display = 'none';
+
+                    renderQuiz(course);
+                });
+            }
+        };
+
+        const renderQuiz = (course) => {
+            const quizContainer = document.getElementById('quiz-container');
+            const questions = course.quiz.questions;
+            const quizHtml = `
+                <div class="card">
+                    <h3>Final Quiz: ${course.title}</h3>
+                    <form id="quiz-form"></form>
+                    <button class="btn btn-primary mt-20" id="submit-quiz-btn">Submit Quiz</button>
+                    <div id="quiz-result" class="quiz-result" style="display:none;"></div>
+                </div>
+            `;
+            quizContainer.innerHTML = quizHtml;
+            const quizForm = document.getElementById('quiz-form');
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.classList.add('card');
+                questionDiv.innerHTML = `
+                    <p><strong>${index + 1}. ${q.q}</strong></p>
+                    ${q.a.map((option, i) => `
+                        <label class="quiz-option">
+                            <input type="radio" name="question-${index}" value="${i}" required>
+                            ${option}
+                        </label>
+                    `).join('')}
+                `;
+                quizForm.appendChild(questionDiv);
+            });
+
+            document.getElementById('submit-quiz-btn').addEventListener('click', () => {
+                let score = 0;
+                const totalQuestions = questions.length;
+                const quizResultDiv = document.getElementById('quiz-result');
+                const userAnswers = [];
+                let allAnswered = true;
+
+                questions.forEach((q, index) => {
+                    const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                    if (selectedOption) {
+                        const answer = parseInt(selectedOption.value);
+                        userAnswers.push(answer);
+                        if (answer === q.correct) {
+                            score++;
+                        }
+                    } else {
+                        allAnswered = false;
+                    }
+                });
+
+                if (!allAnswered) {
+                    alert('Please answer all questions before submitting.');
+                    return;
+                }
+
+                const percentage = (score / totalQuestions) * 100;
+                const passed = percentage >= 75;
+                const message = passed ? "Congratulations! You passed the quiz!" : "You did not pass. Please review the material and try again.";
+                const icon = passed ? "fas fa-medal" : "fas fa-times-circle";
+                const color = passed ? "var(--success)" : "var(--accent)";
+
+                quizResultDiv.style.display = 'block';
+                quizResultDiv.innerHTML = `
+                    <h3 style="color:${color};"><i class="${icon}"></i> Quiz Result</h3>
+                    <p>You scored ${score} out of ${totalQuestions}. (${percentage.toFixed(0)}%)</p>
+                    <p><strong>${message}</strong></p>
+                    ${passed ? `<button class="btn btn-success mt-20" id="download-cert-btn"><i class="fas fa-download"></i> Download Certificate</button>` : ''}
+                `;
+                
+                if (passed) {
+                    ENROLLED_COURSES[currentUser.email][course.id].quizCompleted = true;
+                    localStorage.setItem('enrolledCourses', JSON.stringify(ENROLLED_COURSES));
+                    setupCertificateListener(course);
+                }
+            });
+        };
+
+        const setupCertificateListener = (course) => {
+            const viewCertBtn = document.getElementById('view-cert-btn');
+            if (viewCertBtn) {
+                viewCertBtn.addEventListener('click', () => {
+                    const videoPlayerDiv = document.getElementById('video-player');
+                    const quizContainer = document.getElementById('quiz-container');
+                    const certificateContainer = document.getElementById('certificate-container');
+                    
+                    videoPlayerDiv.style.display = 'none';
+                    quizContainer.style.display = 'none';
+                    certificateContainer.style.display = 'block';
+
+                    certificateContainer.innerHTML = `
+                        <div class="certificate-preview">
+                            <h1>Certificate of Completion</h1>
+                            <p>This certifies that</p>
+                            <h2 style="font-size: 2.5rem; margin: 10px 0; color:var(--primary);">${currentUser.name}</h2>
+                            <p>has successfully completed the course</p>
+                            <h3>${course.title}</h3>
+                            <p style="margin-top: 20px;">Issued on: ${new Date().toLocaleDateString()}</p>
+                            <button class="btn btn-success mt-20" id="download-cert-btn"><i class="fas fa-download"></i> Download Certificate</button>
+                        </div>
+                    `;
+
+                    document.getElementById('download-cert-btn').addEventListener('click', () => {
+                        alert('Certificate download feature is not yet implemented. You can save this page as PDF!');
+                    });
+                });
+            }
+        };
+
+        const createCategoryFilters = () => {
+            const categories = new Set(COURSES.map(c => c.category));
+            categoryFilters.innerHTML = `
+                <button class="category active" data-category="All">All</button>
+                ${[...categories].map(cat => `<button class="category" data-category="${cat}">${cat}</button>`).join('')}
+            `;
+            categoryFilters.addEventListener('click', (e) => {
+                const button = e.target.closest('.category');
+                if (button) {
+                    document.querySelectorAll('.category').forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const category = button.dataset.category;
+                    const filter = searchInput.value;
+                    renderCatalog(filter, category);
+                }
+            });
+        };
+
+        // --- EVENT LISTENERS ---
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = e.target['login-email'].value;
+            currentUser = { name: email.split('@')[0], email: email };
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            if (!ENROLLED_COURSES[currentUser.email]) {
+                ENROLLED_COURSES[currentUser.email] = {};
+                localStorage.setItem('enrolledCourses', JSON.stringify(ENROLLED_COURSES));
+            }
+            updateUI();
+        });
+
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = e.target['signup-name'].value;
+            const email = e.target['signup-email'].value;
+            currentUser = { name: name, email: email };
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            if (!ENROLLED_COURSES[currentUser.email]) {
+                ENROLLED_COURSES[currentUser.email] = {};
+                localStorage.setItem('enrolledCourses', JSON.stringify(ENROLLED_COURSES));
+            }
+            updateUI();
+        });
+
+        toSignupBtn.addEventListener('click', () => {
+            authTitle.textContent = 'Create a New Account';
+            loginForm.style.display = 'none';
+            signupForm.style.display = 'flex';
+        });
+
+        toLoginBtn.addEventListener('click', () => {
+            authTitle.textContent = 'Login to Your Account';
+            loginForm.style.display = 'flex';
+            signupForm.style.display = 'none';
+        });
+
+        navLogoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            updateUI();
+        });
+
+        navLoginBtn.addEventListener('click', () => {
+            switchView('auth');
+        });
+
+        document.querySelector('.logo').addEventListener('click', () => {
+            if (currentUser) {
+                switchView('dashboard');
+            } else {
+                switchView('auth');
+            }
+        });
+
+        goCatalogBtn.addEventListener('click', () => switchView('catalog'));
+        goCatalogEmptyBtn.addEventListener('click', () => switchView('catalog'));
+        goDashboardBtn.addEventListener('click', () => switchView('dashboard'));
+        searchBtn.addEventListener('click', () => {
+            const filter = searchInput.value;
+            const activeCategory = document.querySelector('.category.active').dataset.category;
+            renderCatalog(filter, activeCategory);
+        });
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchBtn.click();
+            }
+        });
+
+        catalogGrid.addEventListener('click', (e) => {
+            const targetBtn = e.target.closest('.btn');
+            if (!targetBtn) return;
+            
+            const action = targetBtn.dataset.action;
+            const courseId = targetBtn.dataset.id;
+            
+            if (action === 'view-course') {
+                renderCourseView(courseId);
+            } else if (action === 'enroll-course') {
+                if (!currentUser) {
+                    alert('Please log in or sign up to enroll in a course.');
+                    return switchView('auth');
+                }
+                const course = COURSES.find(c => c.id === courseId);
+                if (course) {
+                    ENROLLED_COURSES[currentUser.email][courseId] = {
+                        completedLessons: [],
+                        quizCompleted: false
+                    };
+                    localStorage.setItem('enrolledCourses', JSON.stringify(ENROLLED_COURSES));
+                    alert(`You have successfully enrolled in ${course.title}!`);
+                    renderCourseView(courseId);
+                }
+            } else if (action === 'continue-learning') {
+                 renderCourseView(courseId);
+            }
+        });
+
+        enrolledList.addEventListener('click', (e) => {
+            const targetBtn = e.target.closest('.btn');
+            if (targetBtn && targetBtn.dataset.action === 'continue-learning') {
+                renderCourseView(targetBtn.dataset.id);
+            }
+        });
+
+        // Theme toggle logic
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            themeToggleBtn.innerHTML = isDarkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            localStorage.setItem('darkMode', isDarkMode);
+        });
+
+        // Initial setup
+        const savedTheme = localStorage.getItem('darkMode');
+        if (savedTheme === 'true') {
+            document.body.classList.add('dark-mode');
+            themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        updateUI();
+        renderCatalog();
+        createCategoryFilters();
+    });
+    </script>
+</body>
+</html>

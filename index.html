@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLearn - Learn Programming for Free</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modal-overlay"></div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal-container">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login">&times;</span>
+            <div class="modal-header">
+                <h2>Login</h2>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                    <div class="form-error" id="login-email-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                    <div class="form-error" id="login-password-error"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            <div class="modal-footer">
+                <p>Don't have an account? <a id="switch-to-signup">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signup-modal" class="modal-container">
+        <div class="modal-content">
+            <span class="close-modal" id="close-signup">&times;</span>
+            <div class="modal-header">
+                <h2>Create Your Account</h2>
+            </div>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Name</label>
+                    <input type="text" id="signup-name" placeholder="Enter your name" required>
+                    <div class="form-error" id="signup-name-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email" required>
+                    <div class="form-error" id="signup-email-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password" required>
+                    <div class="form-error" id="signup-password-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" placeholder="Confirm your password" required>
+                    <div class="form-error" id="signup-confirm-error"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+            </form>
+            <div class="modal-footer">
+                <p>Already have an account? <a id="switch-to-login">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">CodeLearn</a>
+                <div class="nav-links">
+                    <a href="courses.html" class="protected-link">Courses</a>
+                    <a href="challenge.html" class="protected-link">Challenges</a>
+               
+                    <a href="quiz.html" class="protected-link">Quiz Practice</a>
+                  
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="login-btn">Login</button>
+                    <button class="btn btn-primary" id="signup-btn">Sign Up</button>
+                    <div class="user-menu" id="user-menu" style="display: none;">
+                        <span id="user-greeting">Hello, User</span>
+                        <button class="btn btn-outline" id="logout-btn">Logout</button>
+                    </div>
+                </div>
+                <div class="mobile-menu" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    
+        </div>
+    </header>
+<!-- Mobile Navigation -->
+<div class="mobile-nav" id="mobile-nav">
+    <span class="close-nav" id="close-nav">&times;</span>
+    <div class="mobile-nav-links">
+         <a href="courses.html" class="protected-link">Courses</a>
+                    <a href="challenge.html" class="protected-link">Challenges</a>
+                   
+                    <a href="quiz.html" class="protected-link">Quiz Practice</a>
+                  
+    </div>
+    <div class="mobile-auth">
+        <!-- Changed ID to avoid duplication -->
+        <span id="mobile-user-greeting">Hello, User</span>
+        <button class="btn btn-outline" id="mobile-logout-btn">Logout</button>
+    </div>
+</div>
+
+<!-- Hero Section with Animated Banner -->
+<section class="hero">
+  <div class="container">
+    <h1>Learn to Code, Build a Future</h1>
+    <p>Master programming languages with our interactive lessons and powerful online compilers. Start your coding journey today, for free!</p>
+    
+    <!-- Auto-scrolling Banner -->
+    <div class="hero-banner">
+      <div class="banner-track">
+        <!-- Slide 1 -->
+        <div class="banner-slide slide-1">
+          <i class="fab fa-python floating-icon icon-1"></i>
+          <i class="fas fa-code floating-icon icon-2"></i>
+          <div class="banner-content">
+            <h3>Learn Python</h3>
+            <p>Start with the most beginner-friendly programming language</p>
+            <a href="learn/python.html" class="btn btn-light">Get Started</a>
+          </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="banner-slide slide-2">
+          <i class="fab fa-html5 floating-icon icon-3"></i>
+          <i class="fab fa-css3-alt floating-icon icon-4"></i>
+          <div class="banner-content">
+            <h3>Web Development</h3>
+            <p>Master HTML, CSS, and JavaScript to build amazing websites</p>
+            <a href="courses.html" class="btn btn-light">Explore Courses</a>
+          </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="banner-slide slide-3">
+          <i class="fas fa-laptop-code floating-icon icon-1"></i>
+          <i class="fas fa-terminal floating-icon icon-2"></i>
+          <div class="banner-content">
+            <h3>Practice with Compilers</h3>
+            <p>Try our online compilers for 15+ programming languages</p>
+            <a href="#compilers" class="btn btn-light">Try Now</a>
+          </div>
+        </div>
+        
+        <!-- Slide 4 -->
+        <div class="banner-slide slide-4">
+          <i class="fas fa-puzzle-piece floating-icon icon-3"></i>
+          <i class="fas fa-trophy floating-icon icon-4"></i>
+          <div class="banner-content">
+            <h3>Coding Challenges</h3>
+            <p>Test your skills with our interactive coding challenges</p>
+            <a href="challenge.html" class="btn btn-light">Take Challenges</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Indicators -->
+      <div class="banner-indicators">
+        <div class="banner-indicator"></div>
+        <div class="banner-indicator"></div>
+        <div class="banner-indicator"></div>
+        <div class="banner-indicator"></div>
+      </div>
+    </div>
+    
+   
+  </div>
+</section>
+  
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title">Why Choose CodeLearn?</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-terminal"></i></div>
+                    <h3>Interactive Compilers</h3>
+                    <p>Practice in real-time with our online compilers. No setup required, just start coding.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-book"></i></div>
+                    <h3>Comprehensive Tutorials</h3>
+                    <p>Learn step-by-step with structured courses designed for beginners to advanced programmers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Coding Challenges</h3>
+                    <p>Test your skills and challenge yourself with a variety of coding exercises and problems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section class="compilers" id="compilers">
+    <div class="container">
+        <h2 class="section-title">Practice with our Online Compilers</h2>
+        <p style="text-align: center; margin-bottom: 30px;">We believe coding should be accessible to all, so we made our own compilers for web and mobile—and they're free!</p>
+
+        <div class="compiler-grid">
+            <div class="compiler-item protected-link"><a href="compiler/python.html">Python Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/htmlcss.html">HTML CSS Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/java.html">Java Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/cs.html">C# Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/swift.html">Swift Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/c.html">C Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/c++.html">C++ Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/go.html">Go Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/javascript.html">JavaScript Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/php.html">PHP Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/r.html">R Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/ruby.html">Ruby Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/rust.html">Rust Compiler</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/sql.html">SQL Editor</a></div>
+            <div class="compiler-item protected-link"><a href="compiler/typescript.html">TypeScript Compiler</a></div>
+        </div>
+    </div>
+</section>
+
+    <!-- Languages Section -->
+<section class="languages">
+    <div class="container">
+        <h2 class="section-title">Choose Your Language</h2>
+        <p style="text-align: center; margin-bottom: 30px;">Start with any programming language and learn at your own pace with our interactive compiler</p>
+        
+        <div class="language-grid">
+            <div class="language-card protected-link">
+                <a href="learn/python.html">
+                    <h3>Python</h3>
+                    <p>Easy to learn, powerful for data science and web development</p>
+                </a>
+            </div>
+            
+            <div class="language-card protected-link">
+                <a href="learn/javascript.html">
+                    <h3>JavaScript</h3>
+                    <p>The language of the web, essential for frontend development</p>
+                </a>
+            </div>
+            
+            <div class="language-card protected-link">
+                <a href="learn/java.html">
+                    <h3>Java</h3>
+                    <p>Object-oriented programming for enterprise applications</p>
+                </a>
+            </div>
+            
+            <div class="language-card protected-link">
+                <a href="learn/c++.html">
+                    <h3>C++</h3>
+                    <p>High-performance programming for system development</p>
+                </a>
+            </div>
+            
+            <div class="language-card protected-link">
+                <a href="learn/cs.html">
+                    <h3>C#</h3>
+                    <p>Modern, versatile language for game development and web apps</p>
+                </a>
+            </div>
+
+            <div class="language-card protected-link">
+                <a href="learn/go.html">
+                    <h3>Go</h3>
+                    <p>Fast and efficient language for building scalable network services</p>
+                </a>
+            </div>
+
+            <div class="language-card protected-link">
+                <a href="learn/c.html">
+                    <h3>C</h3>
+                    <p>A foundational language for operating systems and embedded systems</p>
+                </a>
+            </div>
+
+            <div class="language-card protected-link">
+                <a href="learn/r.html">
+                    <h3>R</h3>
+                    <p>A powerful language for statistical computing and data analysis</p>
+                </a>
+            </div>
+
+            <div class="language-card protected-link">
+                <a href="learn/rust.html">
+                    <h3>Rust</h3>
+                    <p>A modern language for performance, safety, and concurrency</p>
+                </a>
+            </div>
+
+            <div class="language-card protected-link">
+                <a href="learn/sql.html">
+                    <h3>SQL</h3>
+                    <p>The standard language for managing and querying relational databases</p>
+                </a>
+            </div>
+
+            <div class="language-card protected-link">
+                <a href="learn/typescript.html">
+                    <h3>TypeScript</h3>
+                    <p>A typed superset of JavaScript that compiles to plain JavaScript</p>
+                </a>
+            </div>
+            
+            <div class="language-card protected-link">
+                <a href="learn/php.html">
+                    <h3>PHP</h3>
+                    <p>A widely-used language for web development and server-side scripting</p>
+                </a>
+            </div>
+            
+            <div class="language-card protected-link">
+                <a href="learn/ruby.html">
+                    <h3>Ruby</h3>
+                    <p>A dynamic, open-source language with a focus on simplicity and productivity</p>
+                </a>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>CodeLearn</h3>
+                    <p>Your journey to becoming a skilled programmer starts here. Join our community and build your future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact-info">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i>hiteshingale64@gmail.com</p>
+                    <p><i class="fas fa-phone"></i>9529288179</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Hitesh > > > CodeLearn. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Third-party libraries -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

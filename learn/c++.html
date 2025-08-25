@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Learning Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Basic Reset and Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f8fa 0%, #e6f0f7 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1C6793 0%, #005691 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 5px 15px;
+            width: 100%;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            padding: 8px;
+            width: 100%;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .search-bar button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #1C6793;
+        }
+
+        .search-results {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 101;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+            color: #333; /* Ensure text is visible */
+        }
+
+        .search-result-item:hover {
+            background: #f0f8ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            margin-bottom: 25px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            color: #1C6793;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .cta-button {
+            background: #FFD43B;
+            color: #333;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #FFC107;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            order: 2;
+        }
+
+        .sidebar h3 {
+            color: #1C6793;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topics-list {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .topic-item {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-item:hover {
+            background: #e9f0f7;
+        }
+
+        .topic-item.active {
+            background: #1C6793;
+            color: white;
+        }
+
+        .topic-item i {
+            font-size: 16px;
+        }
+
+        /* Content Area */
+        .content-area {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            order: 1;
+        }
+
+        .topic-content h3 {
+            color: #1C6793;
+            margin-bottom: 15px;
+            font-size: 22px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .topic-content p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .code-example {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-example pre {
+            white-space: pre-wrap;
+        }
+
+        .info-box {
+            background: #e9f7fe;
+            border-left: 4px solid #005691;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-box h4 {
+            color: #1C6793;
+            margin-bottom: 10px;
+        }
+
+        /* Navigation Buttons */
+        .content-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-button {
+            background: #f0f0f0;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-button:hover {
+            background: #e0e0e0;
+        }
+
+        .nav-button.next {
+            background: #005691;
+            color: white;
+        }
+
+        .nav-button.next:hover {
+            background: #1C6793;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+        }
+
+        .copyright {
+            color: #999;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        /* Responsive styles */
+        @media (min-width: 768px) {
+            .header-content {
+                flex-wrap: nowrap;
+            }
+            
+            .logo h1 {
+                font-size: 24px;
+            }
+            
+            .hero {
+                padding: 50px 0;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .main-content {
+                flex-direction: row;
+            }
+            
+            .sidebar {
+                flex: 0 0 280px;
+                order: 1;
+            }
+            
+            .content-area {
+                flex: 1;
+                order: 2;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .logo {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+            
+            .search-container {
+                min-width: 100%;
+            }
+            
+            .hero h2 {
+                font-size: 24px;
+            }
+            
+            .topic-content h3 {
+                font-size: 20px;
+            }
+            
+            .content-navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero {
+                padding: 30px 15px;
+            }
+            
+            .hero h2 {
+                font-size: 22px;
+            }
+            
+            .hero p {
+                font-size: 15px;
+            }
+            
+            .cta-button {
+                padding: 10px 20px;
+                font-size: 15px;
+            }
+            
+            .sidebar, .content-area {
+                padding: 15px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fab fa-cuttlefish"></i>
+                    <h1>++ Learning Portal</h1>
+                </div>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search tutorials & examples...">
+                        <button id="search-button"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="search-results" id="search-results">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h2>Getting Started with C++</h2>
+            <p>C++ is a powerful, high-performance, and versatile language. It's the foundation of many modern systems, games, and applications. Start your C++ journey with our comprehensive tutorials.</p>
+            <button class="cta-button">Try Premium Access <i class="fas fa-arrow-right"></i></button>
+        </section>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3><i class="fas fa-book"></i> C++ Full Course Content</h3>
+                <ul class="topics-list" id="topics-list">
+                    <li class="topic-item active" data-topic="intro"><i class="fas fa-play-circle"></i> Introduction to C++</li>
+                    <li class="topic-item" data-topic="basics"><i class="fas fa-code"></i> C++ Basics</li>
+                    <li class="topic-item" data-topic="datatypes"><i class="fas fa-database"></i> Data Types & Operators</li>
+                    <li class="topic-item" data-topic="flow-control"><i class="fas fa-project-diagram"></i> Flow Control</li>
+                    <li class="topic-item" data-topic="functions"><i class="fas fa-cogs"></i> Functions</li>
+                    <li class="topic-item" data-topic="arrays"><i class="fas fa-th-list"></i> Arrays & Strings</li>
+                    <li class="topic-item" data-topic="pointers"><i class="fas fa-crosshairs"></i> Pointers</li>
+                    <li class="topic-item" data-topic="structures"><i class="fas fa-sitemap"></i> Structures</li>
+                    <li class="topic-item" data-topic="classes"><i class="fas fa-object-group"></i> Classes & Objects</li>
+                    <li class="topic-item" data-topic="inheritance"><i class="fas fa-code-branch"></i> Inheritance</li>
+                    <li class="topic-item" data-topic="polymorphism"><i class="fas fa-cubes"></i> Polymorphism</li>
+                    <li class="topic-item" data-topic="templates"><i class="fas fa-layer-group"></i> Templates</li>
+                    <li class="topic-item" data-topic="file-io"><i class="fas fa-file"></i> File I/O</li>
+                    <li class="topic-item" data-topic="exceptions"><i class="fas fa-exclamation-triangle"></i> Exception Handling</li>
+                    <li class="topic-item" data-topic="stl"><i class="fas fa-book-open"></i> Standard Template Library (STL)</li>
+                    <li class="topic-item" data-topic="memory"><i class="fas fa-memory"></i> Memory Management</li>
+                </ul>
+            </aside>
+            <main class="content-area">
+                <div class="topic-content" id="topic-content">
+                    </div>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">Home</a>
+                    <a href="#">Tutorials</a>
+                    <a href="#">Examples</a>
+                    <a href="#">References</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+                <p class="copyright">© 2023 C++ Learning Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data for C++ course content
+        const courseContent = {
+            intro: {
+                title: "Introduction to C++",
+                content: `
+                    <p>C++ is a general-purpose programming language created by Bjarne Stroustrup as an extension of the C language. It is known for its performance, power, and flexibility.</p>
+                    <p>C++ is widely used in systems programming, game development, high-performance computing, and embedded systems.</p>
+                    <h4>Key Features:</h4>
+                    <ul>
+                        <li><i class="fas fa-angle-right"></i> Statically-typed language.</li>
+                        <li><i class="fas fa-angle-right"></i> Supports Object-Oriented Programming (OOP).</li>
+                        <li><i class="fas fa-angle-right"></i> Memory management (pointers).</li>
+                        <li><i class="fas fa-angle-right"></i> High performance and efficiency.</li>
+                    </ul>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+int main() {
+    std::cout << "Hello, C++ World!";
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            basics: {
+                title: "C++ Basics",
+                content: `
+                    <p>The fundamental building blocks of C++ programming include variables, comments, and the basic structure of a program.</p>
+                    <p>Every C++ program starts with the <code>main()</code> function. The <code>#include &lt;iostream&gt;</code> statement is used to include the input/output stream library.</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+
+// This is a single-line comment
+/*
+This is a
+multi-line comment
+*/
+
+int main() {
+    int myNumber = 10; // Declaring and initializing an integer variable
+    std::cout << myNumber;
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            datatypes: {
+                title: "Data Types & Operators",
+                content: `
+                    <p>Data types in C++ specify the type of data a variable can hold. Common data types include <code>int</code>, <code>double</code>, <code>char</code>, <code>string</code>, and <code>bool</code>. Operators perform operations on variables and values.</p>
+                    <h4>Arithmetic Operators:</h4>
+                    <p><code>+</code> (addition), <code>-</code> (subtraction), <code>*</code> (multiplication), <code>/</code> (division), <code>%</code> (modulus)</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    int x = 5;
+    int y = 3;
+    std::cout << "x + y = " << x + y;
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            'flow-control': {
+                title: "Flow Control",
+                content: `
+                    <p>Flow control statements, such as <code>if...else</code>, <code>switch</code>, <code>for</code>, <code>while</code>, and <code>do...while</code>, determine the order of execution of statements in a program.</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    int age = 20;
+    if (age >= 18) {
+        std::cout << "You are an adult.";
+    } else {
+        std::cout << "You are not an adult.";
+    }
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            functions: {
+                title: "Functions",
+                content: `
+                    <p>A function is a block of code that performs a specific task. Functions are used to make code more modular, reusable, and readable.</p>
+                    <h4>Function Syntax:</h4>
+                    <p><code>return_type functionName(parameter1, parameter2, ...) { // code to be executed }</code></p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+
+void greet() {
+    std::cout << "Hello from the function!";
+}
+
+int main() {
+    greet();
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            arrays: {
+                title: "Arrays & Strings",
+                content: `
+                    <p>An array is a data structure that stores a fixed-size sequential collection of elements of the same type. Strings in C++ are typically handled as character arrays.</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    int numbers[5] = {10, 20, 30, 40, 50};
+    std::string greeting = "Hello";
+
+    std::cout << "First number: " << numbers[0] << std::endl;
+    std::cout << "Greeting: " << greeting << std::endl;
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            pointers: {
+                title: "Pointers",
+                content: `
+                    <p>A pointer is a variable that stores the memory address of another variable. Pointers are fundamental to C++ and are used for dynamic memory allocation and efficient data manipulation.</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    int var = 25;
+    int* ptr; // Declare a pointer
+    ptr = &var; // Store the address of var in ptr
+
+    std::cout << "Value of var: " << var << std::endl;
+    std::cout << "Address of var: " << &var << std::endl;
+    std::cout << "Value at the address stored in ptr: " << *ptr << std::endl;
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            structures: {
+                title: "Structures",
+                content: `
+                    <p>A structure is a user-defined data type that allows you to combine items of different types into a single unit. It's similar to a class but with public members by default.</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+struct Person {
+    std::string name;
+    int age;
+};
+
+int main() {
+    Person p1;
+    p1.name = "Alice";
+    p1.age = 30;
+
+    std::cout << "Name: " << p1.name << ", Age: " << p1.age;
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            classes: {
+                title: "Classes & Objects",
+                content: `
+                    <p>C++ is an object-oriented programming language. A class is a blueprint for creating objects. An object is an instance of a class, and it can have data members and member functions.</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+
+class Car {
+public:
+    std::string brand;
+    void honk() {
+        std::cout << "Tuut, tuut!" << std::endl;
+    }
+};
+
+int main() {
+    Car myCar; // Create an object of Car
+    myCar.brand = "Ford";
+    myCar.honk();
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            inheritance: {
+                title: "Inheritance",
+                content: `
+                    <p>Inheritance is a key concept of OOP that allows a new class (derived class) to inherit properties and behaviors from an existing class (base class), promoting code reusability.</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+
+class Vehicle {
+public:
+    std::string brand = "Ford";
+    void honk() {
+        std::cout << "Tuut, tuut!" << std::endl;
+    }
+};
+
+class Car : public Vehicle {
+public:
+    std::string model = "Mustang";
+};
+
+int main() {
+    Car myCar;
+    myCar.honk();
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            polymorphism: {
+                title: "Polymorphism",
+                content: `
+                    <p>Polymorphism means "many forms" and it allows us to perform a single action in different ways. In C++, it is achieved through function overloading, operator overloading, and virtual functions.</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+
+class Animal {
+public:
+    void animalSound() {
+        std::cout << "The animal makes a sound" << std::endl;
+    }
+};
+
+class Dog : public Animal {
+public:
+    void animalSound() {
+        std::cout << "The dog says: woof woof" << std::endl;
+    }
+};
+
+int main() {
+    Animal myAnimal;
+    Dog myDog;
+    myAnimal.animalSound();
+    myDog.animalSound();
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            templates: {
+                title: "Templates",
+                content: `
+                    <p>Templates allow us to write generic programs. A single function or class template can work with different data types, saving us from writing multiple versions of the same code.</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+
+template &lt;typename T&gt;
+T myMax(T x, T y) {
+    return (x > y) ? x : y;
+}
+
+int main() {
+    std::cout << myMax(3, 7) << std::endl;
+    std::cout << myMax(3.0, 7.0) << std::endl;
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            'file-io': {
+                title: "File I/O",
+                content: `
+                    <p>C++ provides the <code>&lt;fstream&gt;</code> library to work with files. You can read from and write to files using objects of <code>ofstream</code>, <code>ifstream</code>, and <code>fstream</code>.</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+
+int main() {
+    // Writing to a file
+    std::ofstream MyFile("filename.txt");
+    MyFile << "This is some text.";
+    MyFile.close();
+
+    // Reading from a file
+    std::string myText;
+    std::ifstream MyReadFile("filename.txt");
+    while (getline (MyReadFile, myText)) {
+        std::cout << myText;
+    }
+    MyReadFile.close();
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            exceptions: {
+                title: "Exception Handling",
+                content: `
+                    <p>Exception handling is a programming construct designed to handle errors or exceptions during program execution. It uses <code>try</code>, <code>catch</code>, and <code>throw</code> keywords.</p>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    try {
+        int age = 15;
+        if (age < 18) {
+            throw 505;
+        }
+    }
+    catch (int myNum) {
+        std::cout << "Access denied - Age must be 18 or older." << std::endl;
+        std::cout << "Error code: " << myNum;
+    }
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            stl: {
+                title: "Standard Template Library (STL)",
+                content: `
+                    <p>The STL is a set of C++ template classes that provide common programming data structures and functions such as vectors, lists, queues, stacks, and algorithms like sorting and searching.</p>
+                    <h4>Key Components:</h4>
+                    <ul>
+                        <li><i class="fas fa-angle-right"></i> **Containers:** <code>vector</code>, <code>list</code>, <code>map</code>, <code>set</code>.</li>
+                        <li><i class="fas fa-angle-right"></i> **Algorithms:** <code>sort()</code>, <code>find()</code>, <code>reverse()</code>.</li>
+                        <li><i class="fas fa-angle-right"></i> **Iterators:** Pointers to elements within containers.</li>
+                    </ul>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;numeric&gt;
+
+int main() {
+    std::vector&lt;int&gt; myVector = {1, 2, 3, 4, 5};
+    int sum = std::accumulate(myVector.begin(), myVector.end(), 0);
+    std::cout << "Sum of elements: " << sum;
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            },
+            memory: {
+                title: "Memory Management",
+                content: `
+                    <p>C++ provides dynamic memory allocation and deallocation using the <code>new</code> and <code>delete</code> operators. This allows programmers to allocate memory on the heap at runtime.</p>
+                    <div class="info-box">
+                        <h4>Note:</h4>
+                        <p>It's crucial to deallocate memory using <code>delete</code> to prevent memory leaks.</p>
+                    </div>
+                    <div class="code-example">
+                        <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    // Dynamic allocation
+    int* ptr = new int;
+    *ptr = 100;
+    std::cout << "Value: " << *ptr << std::endl;
+
+    // Deallocation
+    delete ptr;
+    ptr = nullptr; // Good practice to avoid dangling pointers
+    return 0;
+}
+</code></pre>
+                    </div>
+                `
+            }
+        };
+
+        // DOM elements
+        const topicsList = document.getElementById('topics-list');
+        const topicContent = document.getElementById('topic-content');
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+
+        // Function to load content based on topic
+        function loadTopicContent(topicKey) {
+            const topic = courseContent[topicKey];
+            if (topic) {
+                topicContent.innerHTML = `
+                    <h3>${topic.title}</h3>
+                    <div class="topic-body">
+                        ${topic.content}
+                    </div>
+                    <div class="content-navigation">
+                        <button class="nav-button prev"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button class="nav-button next">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                `;
+                
+                // Add navigation event listeners
+                const navButtons = topicContent.querySelectorAll('.nav-button');
+                if (navButtons.length > 0) {
+                    navButtons[0].addEventListener('click', goToPreviousTopic);
+                    navButtons[1].addEventListener('click', goToNextTopic);
+                }
+            } else {
+                topicContent.innerHTML = `<h3>Topic Not Found</h3><p>Sorry, the content for this topic is not available yet.</p>`;
+            }
+        }
+
+        // Functions for navigation
+        function goToPreviousTopic() {
+            const currentTopic = document.querySelector('.topic-item.active');
+            const prevTopic = currentTopic.previousElementSibling;
+            
+            if (prevTopic && prevTopic.classList.contains('topic-item')) {
+                currentTopic.classList.remove('active');
+                prevTopic.classList.add('active');
+                loadTopicContent(prevTopic.getAttribute('data-topic'));
+            }
+        }
+        
+        function goToNextTopic() {
+            const currentTopic = document.querySelector('.topic-item.active');
+            const nextTopic = currentTopic.nextElementSibling;
+            
+            if (nextTopic && nextTopic.classList.contains('topic-item')) {
+                currentTopic.classList.remove('active');
+                nextTopic.classList.add('active');
+                loadTopicContent(nextTopic.getAttribute('data-topic'));
+            }
+        }
+
+        // Initial content load and event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load the initial topic
+            loadTopicContent('intro');
+
+            // Add click event listener to topic list
+            topicsList.addEventListener('click', (event) => {
+                const targetTopic = event.target.closest('.topic-item');
+                if (targetTopic) {
+                    // Remove active class from all topics
+                    topicsList.querySelectorAll('.topic-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    // Add active class to the clicked topic
+                    targetTopic.classList.add('active');
+                    // Load content for the selected topic
+                    loadTopicContent(targetTopic.getAttribute('data-topic'));
+                }
+            });
+
+            // Search functionality
+            searchInput.addEventListener('input', (event) => {
+                const query = event.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length > 0) {
+                    const matchedTopics = Object.keys(courseContent).filter(key => {
+                        return courseContent[key].title.toLowerCase().includes(query);
+                    });
+                    if (matchedTopics.length > 0) {
+                        matchedTopics.forEach(key => {
+                            const resultItem = document.createElement('div');
+                            resultItem.classList.add('search-result-item');
+                            resultItem.textContent = courseContent[key].title;
+                            resultItem.addEventListener('click', () => {
+                                // Find the corresponding list item and click it
+                                const topicItem = document.querySelector(`[data-topic="${key}"]`);
+                                if (topicItem) {
+                                    topicItem.click();
+                                    searchResults.classList.remove('active');
+                                    searchInput.value = '';
+                                }
+                            });
+                            searchResults.appendChild(resultItem);
+                        });
+                        searchResults.classList.add('active');
+                    } else {
+                        const noResultItem = document.createElement('div');
+                        noResultItem.classList.add('search-result-item');
+                        noResultItem.textContent = "No results found.";
+                        searchResults.appendChild(noResultItem);
+                        searchResults.classList.add('active');
+                    }
+                } else {
+                    searchResults.classList.remove('active');
+                }
+            });
+
+            // Hide search results when clicking outside
+            document.addEventListener('click', (event) => {
+                if (!event.target.closest('.search-container')) {
+                    searchResults.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

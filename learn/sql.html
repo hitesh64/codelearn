@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Full Course Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- General & Typography --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f8fa 0%, #e6f0f7 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(135deg, #4A90E2 0%, #68A7FF 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 5px 15px;
+            width: 100%;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            padding: 8px;
+            width: 100%;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .search-bar button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #4A90E2;
+        }
+
+        .search-results {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 101;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-result-item:hover {
+            background: #f0f8ff;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            margin-bottom: 25px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            color: #4A90E2;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        /* --- Main Content Layout --- */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            order: 2;
+        }
+
+        .sidebar h3 {
+            color: #4A90E2;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topics-list {
+            list-style: none;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .topic-item {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-item:hover {
+            background: #e9f0f7;
+        }
+
+        .topic-item.active {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .topic-item i {
+            font-size: 16px;
+        }
+
+        /* --- Content Area --- */
+        .content-area {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            order: 1;
+        }
+
+        .topic-content h3 {
+            color: #4A90E2;
+            margin-bottom: 15px;
+            font-size: 22px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .topic-content h4 {
+            color: #4A90E2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .topic-content p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .topic-content ul {
+            margin-bottom: 15px;
+            margin-left: 20px;
+        }
+
+        .code-example {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-example pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .info-box {
+            background: #e6f0f7;
+            border-left: 4px solid #4A90E2;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-box h4 {
+            color: #4A90E2;
+            margin-bottom: 10px;
+        }
+
+        .content-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-button {
+            background: #f0f0f0;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-button:hover {
+            background: #e0e0e0;
+        }
+
+        .nav-button:disabled {
+            background: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .nav-button.next {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .nav-button.next:hover {
+            background: #68A7FF;
+        }
+
+        .nav-button.next:disabled {
+            background: #c0d9f4;
+            color: #ffffff;
+            cursor: not-allowed;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+        }
+
+        .copyright {
+            color: #999;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        /* --- Responsive Styles --- */
+        @media (min-width: 768px) {
+            .header-content {
+                flex-wrap: nowrap;
+            }
+            .logo h1 {
+                font-size: 24px;
+            }
+            .hero {
+                padding: 50px 0;
+            }
+            .hero h2 {
+                font-size: 32px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .main-content {
+                flex-direction: row;
+            }
+            .sidebar {
+                flex: 0 0 280px;
+                order: 1;
+            }
+            .content-area {
+                flex: 1;
+                order: 2;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .logo {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+            .search-container {
+                min-width: 100%;
+            }
+            .hero h2 {
+                font-size: 24px;
+            }
+            .topic-content h3 {
+                font-size: 20px;
+            }
+            .content-navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-button {
+                width: 100%;
+                justify-content: center;
+            }
+            .sidebar {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fa-solid fa-database"></i>
+                <h1>SQL Full Course</h1>
+            </div>
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search topics...">
+                    <button type="button" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+                <div class="search-results" id="search-results-list"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Master the Language of Data</h2>
+            <p>Explore the full potential of SQL. Learn to design, query, and manage relational databases with our comprehensive, step-by-step guide.</p>
+        </section>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3><i class="fa-solid fa-list-ul"></i> Topics</h3>
+                <ul class="topics-list" id="topics-list"></ul>
+            </aside>
+
+            <section class="content-area">
+                <div class="topic-content" id="topic-content"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+            <p class="copyright">&copy; 2024 SQL Course Portal. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const topicsData = [
+            {
+                id: 'intro',
+                title: '1. Introduction to Databases & SQL',
+                icon: 'fa-solid fa-book-open',
+                content: `
+                    <h4>What is a Database?</h4>
+                    <p>A database is an organized collection of structured information, or data, typically stored electronically in a computer system. It's a system for storing, managing, and retrieving information efficiently.</p>
+                    <h4>Types of Databases</h4>
+                    <ul>
+                        <li><strong>Relational Databases (SQL):</strong> Store data in tables with rows and columns. They are based on the relational model and use SQL for data manipulation. Examples: MySQL, PostgreSQL, Oracle.</li>
+                        <li><strong>NoSQL Databases:</strong> Provide a flexible schema for various data models (e.g., key-value, document, graph). They are often used for handling unstructured data and scaling horizontally. Examples: MongoDB, Cassandra.</li>
+                    </ul>
+                    <h4>What is SQL?</h4>
+                    <p>SQL stands for Structured Query Language. It's the standard language for managing and manipulating relational databases. You use SQL to perform tasks like creating tables, inserting data, querying data, and more.</p>
+                `
+            },
+            {
+                id: 'basics',
+                title: '2. SQL Basics',
+                icon: 'fa-solid fa-cube',
+                content: `
+                    <h4>SQL Syntax & Structure</h4>
+                    <p>SQL is a declarative language. You describe what you want to do, and the database engine figures out how to execute it. SQL commands are often case-insensitive, but it's good practice to capitalize keywords.</p>
+                    <h4>Creating a Database and Table</h4>
+                    <p>The <code>CREATE DATABASE</code> and <code>CREATE TABLE</code> statements are used to define your database structure.</p>
+                    <div class="code-example"><pre>-- Create a database
+CREATE DATABASE university;
+
+-- Use the database
+USE university;
+
+-- Create a table for students
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    FirstName VARCHAR(50),
+    LastName VARCHAR(50),
+    DateOfBirth DATE
+);</pre></div>
+                    <h4>Inserting and Selecting Data</h4>
+                    <p>The <code>INSERT INTO</code> statement adds new rows, and the <code>SELECT</code> statement retrieves data from one or more tables.</p>
+                    <div class="code-example"><pre>-- Insert data into the Students table
+INSERT INTO Students (StudentID, FirstName, LastName, DateOfBirth)
+VALUES (1, 'John', 'Doe', '2000-01-15');
+
+-- Select all data from the Students table
+SELECT * FROM Students;
+
+-- Select specific columns and use an alias
+SELECT StudentID AS ID, FirstName AS Name FROM Students;</pre></div>
+                `
+            },
+            {
+                id: 'filtering-sorting',
+                title: '3. Filtering & Sorting Data',
+                icon: 'fa-solid fa-filter',
+                content: `
+                    <h4>The WHERE Clause</h4>
+                    <p>The <code>WHERE</code> clause is used to filter records. It specifies a condition that must be met for a row to be returned.</p>
+                    <div class="code-example"><pre>SELECT * FROM Students
+WHERE LastName = 'Doe';</pre></div>
+                    <h4>Comparison & Logical Operators</h4>
+                    <p>Use operators like <code>=</code>, <code>!=</code>, <code>></code>, <code><</code>, <code>AND</code>, <code>OR</code>, and <code>NOT</code> to build complex conditions.</p>
+                    <div class="code-example"><pre>SELECT * FROM Products
+WHERE Price > 50 AND Category = 'Electronics';</pre></div>
+                    <h4>Special Operators</h4>
+                    <p><code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>, and <code>IS NULL</code> are useful for more specific filtering.</p>
+                    <div class="code-example"><pre>SELECT * FROM Orders
+WHERE OrderDate BETWEEN '2023-01-01' AND '2023-01-31';
+
+SELECT * FROM Employees
+WHERE Department IN ('HR', 'IT', 'Sales');
+
+SELECT * FROM Customers
+WHERE Email IS NULL;
+
+SELECT * FROM Products
+WHERE ProductName LIKE 'S%'; -- Finds products starting with 'S'</pre></div>
+                    <h4>Sorting with ORDER BY</h4>
+                    <p>The <code>ORDER BY</code> clause sorts the result set in ascending (<code>ASC</code>) or descending (<code>DESC</code>) order.</p>
+                    <div class="code-example"><pre>SELECT * FROM Products
+ORDER BY Price DESC;
+
+SELECT ProductName, Price FROM Products
+ORDER BY ProductName ASC, Price DESC;</pre></div>
+                `
+            },
+            {
+                id: 'sql-functions',
+                title: '4. SQL Functions',
+                icon: 'fa-solid fa-gears',
+                content: `
+                    <h4>Aggregate Functions</h4>
+                    <p>These functions operate on a set of rows and return a single value. Common examples include <code>COUNT()</code>, <code>SUM()</code>, <code>AVG()</code>, <code>MIN()</code>, and <code>MAX()</code>.</p>
+                    <div class="code-example"><pre>SELECT COUNT(*) AS TotalProducts FROM Products;
+SELECT AVG(Price) AS AveragePrice FROM Products;</pre></div>
+                    <h4>String Functions</h4>
+                    <p>Used to manipulate strings. <code>CONCAT()</code>, <code>SUBSTRING()</code>, <code>LENGTH()</code>, <code>UPPER()</code>, and <code>LOWER()</code> are some examples.</p>
+                    <div class="code-example"><pre>SELECT CONCAT(FirstName, ' ', LastName) AS FullName FROM Employees;
+SELECT SUBSTRING(ProductName, 1, 5) FROM Products;</pre></div>
+                    <h4>Date & Time Functions</h4>
+                    <p>Used to work with date and time values. <code>NOW()</code>, <code>CURDATE()</code>, and <code>DATEDIFF()</code> are common functions.</p>
+                    <div class="code-example"><pre>SELECT NOW() AS CurrentTimestamp;
+SELECT DATEDIFF(CURDATE(), '2023-01-01') AS DaysPassed;</pre></div>
+                `
+            },
+            {
+                id: 'joins-relationships',
+                title: '5. Joins & Relationships',
+                icon: 'fa-solid fa-handshake',
+                content: `
+                    <h4>Primary Keys & Foreign Keys</h4>
+                    <p>A **Primary Key** uniquely identifies each record in a table. A **Foreign Key** is a field in one table that links to the primary key of another table, establishing a relationship between them.</p>
+                    <h4>Types of Joins</h4>
+                    <p>Joins are used to combine rows from two or more tables based on a related column between them.</p>
+                    <ul>
+                        <li><strong>INNER JOIN:</strong> Returns records that have matching values in both tables.</li>
+                        <li><strong>LEFT JOIN:</strong> Returns all records from the left table, and the matched records from the right table. The result is <code>NULL</code> for the right side if there's no match.</li>
+                        <li><strong>RIGHT JOIN:</strong> Returns all records from the right table, and the matched records from the left table.</li>
+                        <li><strong>FULL OUTER JOIN:</strong> Returns all records when there is a match in either the left or right table.</li>
+                    </ul>
+                    <div class="code-example"><pre>-- Example: INNER JOIN to get product names and their corresponding order dates
+SELECT p.ProductName, o.OrderDate
+FROM Products p
+INNER JOIN OrderDetails od ON p.ProductID = od.ProductID
+INNER JOIN Orders o ON od.OrderID = o.OrderID;</pre></div>
+                `
+            },
+            {
+                id: 'grouping-data',
+                title: '6. Grouping Data',
+                icon: 'fa-solid fa-layer-group',
+                content: `
+                    <h4>GROUP BY</h4>
+                    <p>The <code>GROUP BY</code> statement groups rows that have the same values into summary rows, like "find the number of customers in each country". It's often used with aggregate functions.</p>
+                    <div class="code-example"><pre>SELECT COUNT(CustomerID) AS NumberOfCustomers, Country
+FROM Customers
+GROUP BY Country;</pre></div>
+                    <h4>HAVING Clause</h4>
+                    <p>The <code>HAVING</code> clause is used to filter groups created by the <code>GROUP BY</code> clause. It's similar to <code>WHERE</code> but works on aggregated data.</p>
+                    <div class="code-example"><pre>SELECT COUNT(CustomerID), Country
+FROM Customers
+GROUP BY Country
+HAVING COUNT(CustomerID) > 5;</pre></div>
+                `
+            },
+            {
+                id: 'subqueries',
+                title: '7. Subqueries & Nested Queries',
+                icon: 'fa-solid fa-sitemap',
+                content: `
+                    <p>A subquery (or inner query) is a query nested inside another query (the outer query). They are useful for breaking down complex queries into smaller, more manageable parts.</p>
+                    <h4>Types of Subqueries</h4>
+                    <ul>
+                        <li><strong>Single-row Subqueries:</strong> Return a single value. Used with operators like <code>=</code>, <code>></code>, <code><</code>.</li>
+                        <li><strong>Multi-row Subqueries:</strong> Return multiple rows. Used with operators like <code>IN</code>, <code>ANY</code>, <code>ALL</code>.</li>
+                    </ul>
+                    <div class="code-example"><pre>-- Find all products with a price higher than the average price
+SELECT ProductName, Price FROM Products
+WHERE Price > (SELECT AVG(Price) FROM Products);
+
+-- Find all customers who have placed an order
+SELECT FirstName, LastName FROM Customers
+WHERE CustomerID IN (SELECT DISTINCT CustomerID FROM Orders);</pre></div>
+                `
+            },
+            {
+                id: 'data-modification',
+                title: '8. Data Modification',
+                icon: 'fa-solid fa-pencil',
+                content: `
+                    <h4>Updating Data (UPDATE)</h4>
+                    <p>The <code>UPDATE</code> statement is used to modify existing records in a table.</p>
+                    <div class="code-example"><pre>UPDATE Customers
+SET City = 'New York'
+WHERE CustomerID = 1;</pre></div>
+                    <h4>Deleting Data (DELETE)</h4>
+                    <p>The <code>DELETE</code> statement is used to delete existing records from a table.</p>
+                    <div class="code-example"><pre>DELETE FROM Customers
+WHERE CustomerID = 2;
+
+-- Deletes all records from the table
+DELETE FROM Customers;</pre></div>
+                    <h4>Truncating Data (TRUNCATE)</h4>
+                    <p><code>TRUNCATE TABLE</code> removes all rows from a table. It's faster than <code>DELETE</code> with no <code>WHERE</code> clause because it resets the table structure, but it cannot be rolled back.</p>
+                    <div class="code-example"><pre>TRUNCATE TABLE Customers;</pre></div>
+                `
+            },
+            {
+                id: 'constraints',
+                title: '9. Database Constraints',
+                icon: 'fa-solid fa-lock',
+                content: `
+                    <p>Constraints are rules enforced on data columns to limit what can be inserted into a table, ensuring data accuracy and integrity.</p>
+                    <ul>
+                        <li><strong>PRIMARY KEY:</strong> Uniquely identifies each record. Must be unique and not <code>NULL</code>.</li>
+                        <li><strong>FOREIGN KEY:</strong> A key used to link two tables.</li>
+                        <li><strong>UNIQUE:</strong> Ensures all values in a column are different. Can be <code>NULL</code>.</li>
+                        <li><strong>NOT NULL:</strong> Ensures a column cannot have a <code>NULL</code> value.</li>
+                        <li><strong>CHECK:</strong> Ensures all values in a column satisfy a specific condition.</li>
+                        <li><strong>DEFAULT:</strong> Sets a default value for a column when no value is specified.</li>
+                    </ul>
+                    <div class="code-example"><pre>CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    FirstName VARCHAR(50) NOT NULL,
+    Salary DECIMAL(10, 2) CHECK (Salary >= 0),
+    DepartmentID INT,
+    FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID)
+);</pre></div>
+                `
+            },
+            {
+                id: 'indexes',
+                title: '10. Indexes & Performance',
+                icon: 'fa-solid fa-magnifying-glass-plus',
+                content: `
+                    <h4>What are Indexes?</h4>
+                    <p>An index is a data structure that improves the speed of data retrieval operations on a database table. Think of it like an index in a book; it helps you find information quickly without reading every page.</p>
+                    <h4>Creating an Index</h4>
+                    <p>The <code>CREATE INDEX</code> statement is used to create indexes on columns that are frequently searched or used in <code>WHERE</code> clauses.</p>
+                    <div class="code-example"><pre>CREATE INDEX idx_lastname ON Students (LastName);
+
+-- A composite index on multiple columns
+CREATE INDEX idx_full_name ON Students (FirstName, LastName);</pre></div>
+                    <h4>When to use Indexes</h4>
+                    <p>Indexes are best used on columns in <code>WHERE</code>, <code>JOIN</code>, and <code>ORDER BY</code> clauses, especially on tables with a large number of rows. However, they can slow down <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code> operations.</p>
+                `
+            },
+            {
+                id: 'views',
+                title: '11. Views',
+                icon: 'fa-solid fa-eye',
+                content: `
+                    <p>A view is a virtual table based on the result-set of a SQL statement. It contains rows and columns just like a real table, but its data is not physically stored. It's useful for simplifying complex queries, restricting data access, and creating reusable queries.</p>
+                    <h4>Creating a View</h4>
+                    <p>The <code>CREATE VIEW</code> statement is used to create a view.</p>
+                    <div class="code-example"><pre>CREATE VIEW TopSellingProducts AS
+SELECT
+    p.ProductName,
+    SUM(od.Quantity) AS TotalQuantitySold
+FROM Products p
+JOIN OrderDetails od ON p.ProductID = od.ProductID
+GROUP BY p.ProductName
+ORDER BY TotalQuantitySold DESC;</pre></div>
+                    <p>You can then query the view just like a table:</p>
+                    <div class="code-example"><pre>SELECT ProductName FROM TopSellingProducts
+WHERE TotalQuantitySold > 100;</pre></div>
+                `
+            },
+            {
+                id: 'procedures-functions',
+                title: '12. Stored Procedures & Functions',
+                icon: 'fa-solid fa-code',
+                content: `
+                    <h4>What are Stored Procedures?</h4>
+                    <p>A stored procedure is a prepared SQL code that you can save and reuse. It encapsulates a series of SQL statements and can be called by name. They are often used for security, performance, and reducing network traffic.</p>
+                    <div class="code-example"><pre>CREATE PROCEDURE GetCustomerOrders (IN customerID INT)
+BEGIN
+    SELECT * FROM Orders
+    WHERE CustomerID = customerID;
+END;
+
+-- Execute the procedure
+CALL GetCustomerOrders(101);</pre></div>
+                    <h4>User-defined Functions (UDFs)</h4>
+                    <p>Similar to stored procedures, UDFs are reusable blocks of code. The main difference is that a UDF must return a single value and can be used within SQL statements like a built-in function.</p>
+                `
+            },
+            {
+                id: 'transactions',
+                title: '13. Transactions & ACID Properties',
+                icon: 'fa-solid fa-arrows-split-merge',
+                content: `
+                    <h4>What is a Transaction?</h4>
+                    <p>A transaction is a single unit of work that contains one or more SQL statements. A transaction is either fully completed (committed) or completely undone (rolled back) to ensure data integrity.</p>
+                    <div class="code-example"><pre>-- Start a transaction
+BEGIN TRANSACTION;
+
+-- Perform operations
+UPDATE Accounts SET Balance = Balance - 100 WHERE AccountID = 1;
+UPDATE Accounts SET Balance = Balance + 100 WHERE AccountID = 2;
+
+-- If all is well, commit the changes
+COMMIT;
+
+-- If an error occurs, undo the changes
+ROLLBACK;</pre></div>
+                    <h4>ACID Properties</h4>
+                    <p>ACID is an acronym for the four key properties of a database transaction: **Atomicity**, **Consistency**, **Isolation**, and **Durability**.</p>
+                    <ul>
+                        <li><strong>Atomicity:</strong> The transaction is an indivisible unit; it either succeeds completely or fails completely.</li>
+                        <li><strong>Consistency:</strong> A transaction brings the database from one valid state to another.</li>
+                        <li><strong>Isolation:</strong> Concurrent transactions are isolated from each other.</li>
+                        <li><strong>Durability:</strong> Once a transaction is committed, it remains committed even in case of system failures.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'triggers-events',
+                title: '14. Triggers & Events',
+                icon: 'fa-solid fa-hand-pointer',
+                content: `
+                    <h4>What are Triggers?</h4>
+                    <p>A trigger is a special type of stored procedure that is automatically executed in response to certain events on a table, such as <code>INSERT</code>, <code>UPDATE</code>, or <code>DELETE</code> operations.</p>
+                    <div class="code-example"><pre>-- Example: A trigger that logs updates to a table
+CREATE TRIGGER log_product_updates
+AFTER UPDATE ON Products
+FOR EACH ROW
+BEGIN
+    INSERT INTO ProductUpdateLogs (ProductID, OldPrice, NewPrice)
+    VALUES (OLD.ProductID, OLD.Price, NEW.Price);
+END;</pre></div>
+                    <h4>Scheduled Events</h4>
+                    <p>Many RDBMS allow you to schedule tasks to run at a specific time or a repeating interval. This is useful for maintenance tasks like backups or data cleanup.</p>
+                `
+            },
+            {
+                id: 'advanced',
+                title: '15. Advanced SQL Concepts',
+                icon: 'fa-solid fa-atom',
+                content: `
+                    <h4>CTE (Common Table Expressions)</h4>
+                    <p>A CTE is a temporary named result set that you can reference within a <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, or <code>DELETE</code> statement. It improves the readability of complex queries.</p>
+                    <div class="code-example"><pre>WITH MonthlySales AS (
+    SELECT
+        EXTRACT(YEAR FROM OrderDate) AS SaleYear,
+        EXTRACT(MONTH FROM OrderDate) AS SaleMonth,
+        SUM(TotalAmount) AS TotalSales
+    FROM Orders
+    GROUP BY SaleYear, SaleMonth
+)
+SELECT SaleYear, SaleMonth, TotalSales FROM MonthlySales
+WHERE TotalSales > 5000;</pre></div>
+                    <h4>Window Functions</h4>
+                    <p>Window functions perform a calculation across a set of table rows that are somehow related to the current row. They are often used for ranking, running totals, and moving averages.</p>
+                    <div class="code-example"><pre>SELECT
+    ProductName,
+    Price,
+    ROW_NUMBER() OVER (ORDER BY Price DESC) AS PriceRank
+FROM Products;</pre></div>
+                `
+            },
+            {
+                id: 'security',
+                title: '16. Security in SQL',
+                icon: 'fa-solid fa-shield-halved',
+                content: `
+                    <h4>User Management</h4>
+                    <p>Managing users and their permissions is crucial for database security. The <code>GRANT</code> statement gives a user permissions, and <code>REVOKE</code> removes them.</p>
+                    <div class="code-example"><pre>-- Grant SELECT permission on the Students table to a user
+GRANT SELECT ON Students TO 'reporter_user';
+
+-- Revoke the permission
+REVOKE SELECT ON Students FROM 'reporter_user';</pre></div>
+                    <h4>SQL Injection</h4>
+                    <p>SQL Injection is a common web security vulnerability where an attacker can execute malicious SQL statements. To prevent it, always use **prepared statements** or **parameterized queries** instead of concatenating user input directly into SQL strings.</p>
+                `
+            },
+            {
+                id: 'data-analysis',
+                title: '17. SQL for Data Analysis',
+                icon: 'fa-solid fa-chart-line',
+                content: `
+                    <p>SQL is a powerful tool for data analysis, enabling you to slice, dice, and aggregate data to gain insights. Concepts like <code>CASE</code> statements and window functions are especially useful here.</p>
+                    <h4>CASE Statements</h4>
+                    <p>The <code>CASE</code> statement goes through conditions and returns a value when the first condition is met. It's like an if-then-else statement in SQL.</p>
+                    <div class="code-example"><pre>SELECT
+    ProductName,
+    Price,
+    CASE
+        WHEN Price > 100 THEN 'Expensive'
+        WHEN Price > 50 THEN 'Moderate'
+        ELSE 'Cheap'
+    END AS PriceCategory
+FROM Products;</pre></div>
+                    <h4>Working with NULL values</h4>
+                    <p>Functions like <code>COALESCE()</code> can be used to replace <code>NULL</code> values with a specified value, which is common in data cleaning.</p>
+                    <div class="code-example"><pre>SELECT
+    ProductName,
+    COALESCE(Price, 0) AS PriceOrDefault
+FROM Products;</pre></div>
+                `
+            },
+            {
+                id: 'big-data',
+                title: '18. SQL for Big Data',
+                icon: 'fa-solid fa-server',
+                content: `
+                    <p>While often associated with relational databases, SQL has been adapted for big data systems. Techniques like **partitioning** and **sharding** help manage large datasets.</p>
+                    <ul>
+                        <li><strong>Partitioning:</strong> Dividing a single table into multiple smaller, more manageable pieces based on a defined rule (e.g., by date or region).</li>
+                        <li><strong>Sharding:</strong> Distributing different parts of a database across multiple servers to improve scalability and performance.</li>
+                    </ul>
+                    <p>Many big data platforms, like Google's BigQuery and Amazon Redshift, use SQL as their primary query language.</p>
+                `
+            },
+            {
+                id: 'projects',
+                title: '19. Projects',
+                icon: 'fa-solid fa-project-diagram',
+                content: `
+                    <p>The best way to solidify your SQL knowledge is through hands-on projects. Here are some ideas categorized by difficulty to get you started.</p>
+                    <h4>Beginner Projects:</h4>
+                    <ul>
+                        <li><strong>Employee Management System:</strong> Create a database for managing employee records, including departments and salaries. Practice <code>CREATE</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, and simple <code>SELECT</code> statements.</li>
+                        <li><strong>Library Database:</strong> Design a database for a library to track books, authors, and borrowers. Focus on using primary and foreign keys.</li>
+                    </ul>
+                    <h4>Intermediate Projects:</h4>
+                    <ul>
+                        <li><strong>E-commerce Database:</strong> Build a database for an online store, including tables for products, customers, and orders. Use multiple joins to create complex reports, such as "total sales per product category."</li>
+                        <li><strong>Hospital Management Database:</strong> Model a hospital database with tables for patients, doctors, and appointments. Use subqueries and grouping to answer questions like "which doctor has the most appointments?"</li>
+                    </ul>
+                    <h4>Advanced Projects:</h4>
+                    <ul>
+                        <li><strong>Data Warehouse Project:</strong> Create a simple data warehouse using a star or snowflake schema. Practice with advanced concepts like CTEs and window functions to generate business reports.</li>
+                        <li><strong>Business Analytics Dashboard:</strong> Use SQL to prepare and analyze data for a business intelligence tool (like Tableau or Power BI). This involves data cleaning and complex aggregation queries.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const topicsList = document.getElementById('topics-list');
+            const topicContentDiv = document.getElementById('topic-content');
+            const searchInput = document.getElementById('search-input');
+            const searchResultsList = document.getElementById('search-results-list');
+
+            // Find the index of the currently active topic
+            function getCurrentTopicIndex() {
+                const currentTopicItem = document.querySelector('.topic-item.active');
+                if (currentTopicItem) {
+                    const topicId = currentTopicItem.getAttribute('data-topic');
+                    return topicsData.findIndex(topic => topic.id === topicId);
+                }
+                return -1;
+            }
+
+            // Function to load the content of a selected topic
+            function loadTopicContent(topicId) {
+                const topic = topicsData.find(t => t.id === topicId);
+                if (topic) {
+                    topicContentDiv.innerHTML = `
+                        <h3>${topic.title}</h3>
+                        ${topic.content}
+                        <div class="content-navigation" id="content-navigation">
+                            <button id="prev-btn" class="nav-button"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                            <button id="next-btn" class="nav-button next">Next <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    `;
+
+                    // Remove active class from all topics and add to the current one
+                    document.querySelectorAll('.topic-item').forEach(item => item.classList.remove('active'));
+                    const currentTopicItem = document.querySelector(`.topic-item[data-topic="${topicId}"]`);
+                    if (currentTopicItem) {
+                        currentTopicItem.classList.add('active');
+                    }
+
+                    // Update button state based on current topic's position
+                    const currentTopicIndex = getCurrentTopicIndex();
+                    const prevButton = document.getElementById('prev-btn');
+                    const nextButton = document.getElementById('next-btn');
+
+                    if (prevButton) {
+                        prevButton.disabled = currentTopicIndex === 0;
+                        prevButton.addEventListener('click', goToPreviousTopic);
+                    }
+                    if (nextButton) {
+                        nextButton.disabled = currentTopicIndex === topicsData.length - 1;
+                        nextButton.addEventListener('click', goToNextTopic);
+                    }
+                }
+            }
+
+            // Function to render the list of topics in the sidebar
+            function renderTopicsList(filterText = '') {
+                topicsList.innerHTML = ''; // Clear previous topics
+                const filteredTopics = topicsData.filter(topic =>
+                    topic.title.toLowerCase().includes(filterText.toLowerCase())
+                );
+
+                filteredTopics.forEach(topic => {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'topic-item';
+                    listItem.setAttribute('data-topic', topic.id);
+                    listItem.innerHTML = `<i class="${topic.icon}"></i> ${topic.title}`;
+                    topicsList.appendChild(listItem);
+
+                    listItem.addEventListener('click', () => {
+                        loadTopicContent(topic.id);
+                        searchResultsList.style.display = 'none'; // Hide search results
+                        searchInput.value = ''; // Clear search input
+                    });
+                });
+            }
+
+            // Function to handle the search input and display results
+            function handleSearch() {
+                const query = searchInput.value.toLowerCase();
+                if (query.length > 0) {
+                    const results = topicsData.filter(topic =>
+                        topic.title.toLowerCase().includes(query)
+                    );
+                    renderSearchResults(results);
+                } else {
+                    searchResultsList.innerHTML = '';
+                    searchResultsList.style.display = 'none';
+                }
+            }
+
+            // Function to render search results in a dropdown
+            function renderSearchResults(results) {
+                searchResultsList.innerHTML = '';
+                if (results.length > 0) {
+                    searchResultsList.style.display = 'block';
+                    results.forEach(topic => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'search-result-item';
+                        resultItem.textContent = topic.title;
+                        resultItem.addEventListener('click', () => {
+                            loadTopicContent(topic.id);
+                            searchResultsList.style.display = 'none';
+                            searchInput.value = '';
+                        });
+                        searchResultsList.appendChild(resultItem);
+                    });
+                } else {
+                    searchResultsList.style.display = 'none';
+                }
+            }
+
+            // Handles moving to the previous topic
+            function goToPreviousTopic() {
+                const currentTopicIndex = getCurrentTopicIndex();
+                if (currentTopicIndex > 0) {
+                    const prevTopicId = topicsData[currentTopicIndex - 1].id;
+                    loadTopicContent(prevTopicId);
+                }
+            }
+
+            // Handles moving to the next topic
+            function goToNextTopic() {
+                const currentTopicIndex = getCurrentTopicIndex();
+                if (currentTopicIndex < topicsData.length - 1) {
+                    const nextTopicId = topicsData[currentTopicIndex + 1].id;
+                    loadTopicContent(nextTopicId);
+                }
+            }
+
+            // Initial load
+            renderTopicsList();
+            loadTopicContent('intro'); // Load the first topic by default
+
+            // Event listener for search input
+            searchInput.addEventListener('input', handleSearch);
+
+            // Hide search results when clicking outside
+            document.addEventListener('click', (event) => {
+                if (!event.target.closest('.search-container')) {
+                    searchResultsList.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

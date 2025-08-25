@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Learning Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f8fa 0%, #e6f0f7 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f7df1e 0%, #f0db4f 100%);
+            color: #323330;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 5px 15px;
+            width: 100%;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            padding: 8px;
+            width: 100%;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .search-bar button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #323330;
+        }
+
+        .search-results {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 101;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-result-item:hover {
+            background: #fcf6d4;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            margin-bottom: 25px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            color: #323330;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .cta-button {
+            background: #323330;
+            color: #f7df1e;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            order: 2;
+        }
+
+        .sidebar h3 {
+            color: #323330;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topics-list {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .topic-item {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-item:hover {
+            background: #fcf6d4;
+        }
+
+        .topic-item.active {
+            background: #323330;
+            color: #f7df1e;
+        }
+
+        .topic-item i {
+            font-size: 16px;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            order: 1;
+        }
+
+        .topic-content h3 {
+            color: #323330;
+            margin-bottom: 15px;
+            font-size: 22px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .topic-content p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .code-example {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-example pre {
+            white-space: pre-wrap;
+        }
+
+        .info-box {
+            background: #fcf6d4;
+            border-left: 4px solid #f7df1e;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-box h4 {
+            color: #323330;
+            margin-bottom: 10px;
+        }
+
+        .content-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-button {
+            background: #f0f0f0;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-button:hover {
+            background: #e0e0e0;
+        }
+
+        .nav-button.next {
+            background: #323330;
+            color: #f7df1e;
+        }
+
+        .nav-button.next:hover {
+            background: #000;
+        }
+
+        .example-image {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+        }
+
+        .copyright {
+            color: #999;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        /* Responsive styles */
+        @media (min-width: 768px) {
+            .header-content {
+                flex-wrap: nowrap;
+            }
+            
+            .logo h1 {
+                font-size: 24px;
+            }
+            
+            .hero {
+                padding: 50px 0;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .main-content {
+                flex-direction: row;
+            }
+            
+            .sidebar {
+                flex: 0 0 280px;
+                order: 1;
+            }
+            
+            .content-area {
+                flex: 1;
+                order: 2;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .logo {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+            
+            .search-container {
+                min-width: 100%;
+            }
+            
+            .hero h2 {
+                font-size: 24px;
+            }
+            
+            .topic-content h3 {
+                font-size: 20px;
+            }
+            
+            .content-navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero {
+                padding: 30px 15px;
+            }
+            
+            .hero h2 {
+                font-size: 22px;
+            }
+            
+            .hero p {
+                font-size: 15px;
+            }
+            
+            .cta-button {
+                padding: 10px 20px;
+                font-size: 15px;
+            }
+            
+            .sidebar, .content-area {
+                padding: 15px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fab fa-js-square"></i>
+                    <h1>JavaScript Learning Portal</h1>
+                </div>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search tutorials & examples...">
+                        <button id="search-button"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="search-results" id="search-results">
+                        <!-- Search results will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="hero">
+            <h2>Master JavaScript Programming</h2>
+            <p>JavaScript is the language of the web, powering interactive and dynamic websites. Learn JavaScript from basics to advanced concepts with our comprehensive tutorials.</p>
+            <button class="cta-button">Start Learning Journey <i class="fas fa-arrow-right"></i></button>
+        </section>
+        
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3><i class="fas fa-book"></i> JavaScript Full Course Content</h3>
+                <ul class="topics-list" id="topics-list">
+                    <li class="topic-item active" data-topic="intro"><i class="fas fa-play-circle"></i> Introduction to JavaScript</li>
+                    <li class="topic-item" data-topic="basics"><i class="fas fa-code"></i> JavaScript Basics</li>
+                    <li class="topic-item" data-topic="control"><i class="fas fa-project-diagram"></i> Control Flow</li>
+                    <li class="topic-item" data-topic="functions"><i class="fas fa-cogs"></i> Functions</li>
+                    <li class="topic-item" data-topic="objects"><i class="fas fa-cube"></i> Objects & Arrays</li>
+                    <li class="topic-item" data-topic="strings"><i class="fas fa-font"></i> Strings & Numbers</li>
+                    <li class="topic-item" data-topic="dom"><i class="fas fa-window-maximize"></i> DOM Manipulation</li>
+                    <li class="topic-item" data-topic="browser"><i class="fas fa-window-restore"></i> Browser APIs</li>
+                    <li class="topic-item" data-topic="advanced"><i class="fas fa-rocket"></i> Advanced JavaScript</li>
+                    <li class="topic-item" data-topic="async"><i class="fas fa-clock"></i> Asynchronous JavaScript</li>
+                    <li class="topic-item" data-topic="errors"><i class="fas fa-bug"></i> Error Handling</li>
+                    <li class="topic-item" data-topic="oop"><i class="fas fa-object-group"></i> JavaScript OOP</li>
+                    <li class="topic-item" data-topic="modules"><i class="fas fa-cubes"></i> Modules & Packages</li>
+                    <li class="topic-item" data-topic="functional"><i class="fas fa-sitemap"></i> Functional Programming</li>
+                    <li class="topic-item" data-topic="browser-js"><i class="fas fa-globe"></i> JavaScript in Browser</li>
+                    <li class="topic-item" data-topic="node"><i class="fas fa-server"></i> Node.js Basics</li>
+                    <li class="topic-item" data-topic="testing"><i class="fas fa-vial"></i> Testing in JavaScript</li>
+                    <li class="topic-item" data-topic="tools"><i class="fas fa-tools"></i> Development Tools</li>
+                    <li class="topic-item" data-topic="security"><i class="fas fa-shield-alt"></i> Security in JavaScript</li>
+                    <li class="topic-item" data-topic="performance"><i class="fas fa-tachometer-alt"></i> Performance Optimization</li>
+                </ul>
+            </aside>
+            
+            <main class="content-area">
+                <div class="topic-content" id="topic-content">
+                    <!-- Content will be dynamically loaded here -->
+                    
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">Home</a>
+                    <a href="#">Tutorials</a>
+                    <a href="#">Examples</a>
+                    <a href="#">References</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+                
+                <p class="copyright">© 2023 JavaScript Learning Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Course content data
+        const courseContent = {
+            intro: {
+                title: "Introduction to JavaScript",
+                content: `
+                    <p>JavaScript is a high-level, interpreted programming language that conforms to the ECMAScript specification. It is a language that is also characterized as dynamic, weakly typed, prototype-based and multi-paradigm.</p>
+                    
+                    <div class="info-box">
+                        <h4>Did You Know?</h4>
+                        <p>JavaScript was created in just 10 days by Brendan Eich in 1995 while he was working at Netscape!</p>
+                    </div>
+                    
+                    <h4>Key Features of JavaScript:</h4>
+                    <ul>
+                        <li>Client-side execution in web browsers</li>
+                        <li>Event-driven programming model</li>
+                        <li>Support for object-oriented, imperative, and functional programming styles</li>
+                        <li>Wide browser support and compatibility</li>
+                        <li>Extensive ecosystem of libraries and frameworks</li>
+                    </ul>
+                    
+                    <h4>JavaScript in Action</h4>
+                    <p>Here's what JavaScript can do in a web browser:</p>
+                    <img src="https://placehold.co/600x300/323330/f7df1e?text=JavaScript+Web+Interactions" alt="JavaScript Web Interactions" class="example-image">
+                    
+                    <h4>Your First JavaScript Code</h4>
+                    <div class="code-example">
+                        <pre>// Simple JavaScript example
+console.log("Hello, World!");
+
+// Display alert in browser
+alert("Welcome to JavaScript!");
+
+// Change HTML content dynamically
+document.getElementById("demo").innerHTML = "Hello JavaScript!";</pre>
+                    </div>
+                    
+                    <h4>JavaScript Runtime Environments</h4>
+                    <p>JavaScript can run in different environments:</p>
+                    <ol>
+                        <li>Web Browsers (Chrome, Firefox, Safari, Edge)</li>
+                        <li>Server-side with Node.js</li>
+                        <li>Mobile apps with React Native, Ionic</li>
+                        <li>Desktop apps with Electron</li>
+                    </ol>
+                `
+            },
+            basics: {
+                title: "JavaScript Basics",
+                content: `
+                    <p>JavaScript syntax is similar to other C-style languages but has its own unique features and behaviors.</p>
+                    
+                    <h4>Variables and Data Types</h4>
+                    <p>JavaScript is dynamically typed, meaning variables can hold values of any type without explicit type declaration.</p>
+                    
+                    <div class="code-example">
+                        <pre>// Variables declaration
+var oldVariable = "I'm a var"; // Function scoped
+let changeable = "I can change"; // Block scoped
+const constant = "I cannot change"; // Block scoped, immutable reference
+
+// Data Types
+let name = "John"; // String
+let age = 30; // Number
+let isStudent = true; // Boolean
+let empty = null; // Null
+let notDefined; // Undefined
+let person = { // Object
+    name: "John",
+    age: 30
+};
+let numbers = [1, 2, 3]; // Array</pre>
+                    </div>
+                    
+                    <h4>Type Conversion and Operators</h4>
+                    <p>JavaScript performs automatic type conversion (coercion) and provides various operators.</p>
+                    <div class="code-example">
+                        <pre>// Type conversion
+let stringNum = "123";
+let actualNum = Number(stringNum); // Explicit conversion to number
+
+// Operators
+let a = 10, b = 5;
+
+// Arithmetic
+console.log(a + b); // 15
+console.log(a - b); // 5
+console.log(a * b); // 50
+console.log(a / b); // 2
+
+// Comparison
+console.log(a == "10"); // true (loose equality)
+console.log(a === "10"); // false (strict equality)
+
+// Logical
+console.log(a > 5 && b < 10); // true
+console.log(a > 10 || b === 5); // true</pre>
+                    </div>
+                    
+                    <h4>JavaScript Data Types Visualization</h4>
+                    <img src="https://placehold.co/600x200/323330/f7df1e?text=JavaScript+Data+Types" alt="JavaScript Data Types" class="example-image">
+                `
+            },
+            control: {
+                title: "Control Flow",
+                content: `
+                    <p>Control flow statements allow you to control the execution flow of your JavaScript code.</p>
+                    
+                    <h4>Conditional Statements</h4>
+                    <p>JavaScript uses if, else if, else, and switch statements for decision making.</p>
+                    <div class="code-example">
+                        <pre>// If-else statement
+let age = 18;
+if (age < 13) {
+    console.log("Child");
+} else if (age < 20) {
+    console.log("Teenager");
+} else {
+    console.log("Adult");
+}
+
+// Switch statement
+let day = 3;
+let dayName;
+switch(day) {
+    case 1:
+        dayName = "Monday";
+        break;
+    case 2:
+        dayName = "Tuesday";
+        break;
+    case 3:
+        dayName = "Wednesday";
+        break;
+    default:
+        dayName = "Unknown";
+}</pre>
+                    </div>
+                    
+                    <h4>Loops</h4>
+                    <p>JavaScript provides for, while, and do-while loops for iteration.</p>
+                    <div class="code-example">
+                        <pre>// For loop
+for (let i = 0; i < 5; i++) {
+    console.log(i);
+}
+
+// While loop
+let count = 0;
+while (count < 5) {
+    console.log(count);
+    count++;
+}
+
+// Do-while loop
+let i = 0;
+do {
+    console.log(i);
+    i++;
+} while (i < 5);</pre>
+                    </div>
+                    
+                    <h4>Loop Control Statements</h4>
+                    <p>Use break, continue, and labels to control loop execution.</p>
+                    <div class="code-example">
+                        <pre>// Break and continue
+for (let i = 0; i < 10; i++) {
+    if (i === 3) {
+        continue; // Skip the rest of the loop for 3
+    }
+    if (i === 8) {
+        break; // Exit the loop when i is 8
+    }
+    console.log(i);
+}
+
+// Labeled statements
+outerLoop: for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 3; j++) {
+        if (i === 1 && j === 1) {
+            break outerLoop; // Break out of both loops
+        }
+        console.log(i, j);
+    }
+}</pre>
+                    </div>
+                    
+                    <h4>Control Flow Diagram</h4>
+                    <img src="https://placehold.co/600x300/323330/f7df1e?text=Control+Flow+Diagram" alt="Control Flow Diagram" class="example-image">
+                `
+            },
+            functions: {
+                title: "Functions",
+                content: `
+                    <p>Functions are one of the fundamental building blocks in JavaScript. They are procedures that perform a task or calculate a value.</p>
+                    
+                    <h4>Function Declarations vs Expressions</h4>
+                    <p>JavaScript provides multiple ways to define functions.</p>
+                    <div class="code-example">
+                        <pre>// Function declaration (hoisted)
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+// Function expression (not hoisted)
+const square = function(x) {
+    return x * x;
+};
+
+// Arrow function (ES6+)
+const multiply = (a, b) => a * b;
+
+// Calling functions
+console.log(greet("Alice")); // "Hello, Alice!"
+console.log(square(5)); // 25
+console.log(multiply(4, 7)); // 28</pre>
+                    </div>
+                    
+                    <h4>Parameters and Arguments</h4>
+                    <p>JavaScript functions can handle parameters in flexible ways.</p>
+                    <div class="code-example">
+                        <pre>// Default parameters
+function greet(name = "Guest") {
+    return "Hello, " + name + "!";
+}
+
+// Rest parameters
+function sum(...numbers) {
+    return numbers.reduce((total, num) => total + num, 0);
+}
+
+// Arguments object (available in regular functions)
+function showArgs() {
+    console.log(arguments);
+}
+
+console.log(greet()); // "Hello, Guest!"
+console.log(sum(1, 2, 3, 4)); // 10
+showArgs(1, "hello", true); // Arguments(3) [1, "hello", true]</pre>
+                    </div>
+                    
+                    <h4>Function Scope and Closures</h4>
+                    <p>JavaScript has function-level scope, and functions can form closures.</p>
+                    <div class="code-example">
+                        <pre>// Function scope
+function outer() {
+    let outerVar = "I'm outside!";
+    function inner() {
+        let innerVar = "I'm inside!";
+        console.log(outerVar); // Can access outerVar (closure)
+    }
+    inner();
+    // console.log(innerVar); // Error: innerVar is not defined
+}
+outer();
+
+// Closure example
+function createCounter() {
+    let count = 0;
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+const counter = createCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2
+console.log(counter()); // 3</pre>
+                    </div>
+                    
+                    <h4>Functions Visualization</h4>
+                    <img src="https://placehold.co/600x200/323330/f7df1e?text=JavaScript+Functions" alt="JavaScript Functions" class="example-image">
+                `
+            },
+            objects: {
+                title: "Objects & Arrays",
+                content: `
+                    <p>Objects and arrays are fundamental data structures in JavaScript for storing and organizing data.</p>
+                    
+                    <h4>Objects</h4>
+                    <p>Objects are collections of key-value pairs where values can be properties or methods.</p>
+                    <div class="code-example">
+                        <pre>// Object creation
+let person = {
+    firstName: "John",
+    lastName: "Doe",
+    age: 30,
+    fullName: function() {
+        return this.firstName + " " + this.lastName;
+    }
+};
+
+// Accessing properties
+console.log(person.firstName); // "John"
+console.log(person["lastName"]); // "Doe"
+console.log(person.fullName()); // "John Doe"
+
+// Adding properties
+person.email = "john@example.com";
+person.greet = function() {
+    return "Hello, " + this.firstName;
+};
+console.log(person.greet()); // "Hello, John"</pre>
+                    </div>
+                    
+                    <h4>Arrays</h4>
+                    <p>Arrays are ordered lists of values that can be of any type.</p>
+                    <div class="code-example">
+                        <pre>// Array creation
+let fruits = ["apple", "banana", "orange", "grape"];
+console.log(fruits[0]); // "apple"
+console.log(fruits.length); // 4
+
+// Array methods
+fruits.push("mango"); // Add to the end
+fruits.pop(); // Remove from the end
+fruits.unshift("strawberry"); // Add to the beginning
+fruits.shift(); // Remove from the beginning
+
+// Iterating over an array
+fruits.forEach(function(fruit) {
+    console.log(fruit);
+});</pre>
+                    </div>
+                    
+                    <h4>Destructuring and Spread/Rest Operators</h4>
+                    <div class="code-example">
+                        <pre>// Object Destructuring
+const { firstName, age } = person;
+console.log(firstName); // "John"
+
+// Array Destructuring
+const [firstFruit, secondFruit] = fruits;
+console.log(firstFruit); // "apple"
+
+// Spread operator
+const moreFruits = ["pineapple", ...fruits];
+console.log(moreFruits); // ["pineapple", "apple", "banana", "orange", "grape"]</pre>
+                    </div>
+                    
+                    <h4>Objects vs Arrays Visualization</h4>
+                    <img src="https://placehold.co/600x250/323330/f7df1e?text=Objects+vs+Arrays" alt="Objects vs Arrays" class="example-image">
+                `
+            },
+            strings: {
+                title: "Strings & Numbers",
+                content: `
+                    <p>Strings and Numbers are two of the most commonly used primitive data types in JavaScript.</p>
+                    
+                    <h4>String Manipulation</h4>
+                    <p>Strings are a sequence of characters, and JavaScript provides many built-in methods to work with them.</p>
+                    <div class="code-example">
+                        <pre>// String creation
+let message = "Hello, World!";
+
+// Basic methods
+console.log(message.length); // 13
+console.log(message.toUpperCase()); // "HELLO, WORLD!"
+console.log(message.indexOf("World")); // 7
+console.log(message.slice(0, 5)); // "Hello"
+
+// Template literals (ES6+)
+let name = "Alice";
+let greeting = \`Hello, \${name}!\`;
+console.log(greeting); // "Hello, Alice!"</pre>
+                    </div>
+                    
+                    <h4>Number Operations</h4>
+                    <p>JavaScript numbers are 64-bit floating point, but you can work with integers and decimals easily.</p>
+                    <div class="code-example">
+                        <pre>// Number creation
+let integer = 100;
+let decimal = 3.14;
+
+// Arithmetic
+console.log(integer + decimal); // 103.14
+console.log(Math.floor(decimal)); // 3
+
+// BigInt (ES11+)
+const bigNumber = 123456789012345678901234567890n;
+console.log(bigNumber);</pre>
+                    </div>
+                    
+                    <h4>String and Number Conversion</h4>
+                    <div class="code-example">
+                        <pre>// String to Number
+let str = "42";
+let num = parseInt(str); // 42
+let floatNum = parseFloat("3.14"); // 3.14
+
+// Number to String
+let numToStr = num.toString(); // "42"
+console.log(typeof numToStr); // "string"</pre>
+                    </div>
+                `
+            },
+            dom: {
+                title: "DOM Manipulation",
+                content: `
+                    <p>The Document Object Model (DOM) is a programming interface for HTML and XML documents. It represents the page so that programs can change the document structure, style, and content.</p>
+                    
+                    <h4>Selecting Elements</h4>
+                    <p>You can select elements from the DOM using various methods.</p>
+                    <div class="code-example">
+                        <pre>// Get a single element by ID
+const myElement = document.getElementById("my-id");
+
+// Get a list of elements by class name
+const buttons = document.getElementsByClassName("my-button");
+
+// Get a single element using a CSS selector
+const firstButton = document.querySelector(".my-button");
+
+// Get all elements using a CSS selector
+const allButtons = document.querySelectorAll(".my-button");</pre>
+                    </div>
+                    
+                    <h4>Modifying Elements</h4>
+                    <p>Once you have an element, you can change its content, style, and attributes.</p>
+                    <div class="code-example">
+                        <pre>// Change inner HTML
+myElement.innerHTML = "<h2>New Content</h2>";
+
+// Change text content
+myElement.textContent = "New Text";
+
+// Change style
+myElement.style.color = "red";
+myElement.style.backgroundColor = "yellow";
+
+// Add/remove classes
+myElement.classList.add("highlight");
+myElement.classList.remove("hidden");</pre>
+                    </div>
+                    
+                    <h4>Handling Events</h4>
+                    <p>Events are actions or occurrences that happen in the system you are programming, which the system tells you about so you can respond to them.</p>
+                    <div class="code-example">
+                        <pre>// Event listener for a click
+firstButton.addEventListener("click", function() {
+    alert("Button clicked!");
+});
+
+// Event handler with an arrow function
+myElement.addEventListener("mouseover", () => {
+    console.log("Mouse is over the element.");
+});</pre>
+                    </div>
+                `
+            },
+            browser: {
+                title: "Browser APIs",
+                content: `
+                    <p>Browser APIs are built-in web APIs that allow JavaScript to interact with the browser and the user's computer.</p>
+                    
+                    <h4>Fetch API</h4>
+                    <p>The Fetch API provides a simple interface for fetching resources asynchronously across the network.</p>
+                    <div class="code-example">
+                        <pre>// Fetching data from an API
+fetch('https://api.github.com/users/octocat')
+    .then(response => response.json())
+    .then(data => {
+        console.log(data.login); // octocat
+    })
+    .catch(error => console.error('Error:', error));</pre>
+                    </div>
+                    
+                    <h4>Geolocation API</h4>
+                    <p>The Geolocation API allows you to access a user's geographical location.</p>
+                    <div class="code-example">
+                        <pre>// Get user's current location
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(position => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        console.log(\`Latitude: \${lat}, Longitude: \${lon}\`);
+    });
+} else {
+    console.log("Geolocation is not supported by this browser.");
+}</pre>
+                    </div>
+                    
+                    <h4>Web Storage API (localStorage)</h4>
+                    <p>The Web Storage API allows applications to store data in the browser.</p>
+                    <div class="code-example">
+                        <pre>// Storing data
+localStorage.setItem('username', 'Alice');
+
+// Retrieving data
+let user = localStorage.getItem('username');
+console.log(user); // Alice
+
+// Removing data
+localStorage.removeItem('username');</pre>
+                    </div>
+                `
+            },
+            advanced: {
+                title: "Advanced JavaScript",
+                content: `
+                    <p>Once you have a solid grasp of the basics, you can move on to more advanced concepts that are crucial for modern web development.</p>
+                    
+                    <h4>Promises</h4>
+                    <p>Promises are a way to handle asynchronous operations. They represent a value that may be available in the future, either as a successful result or an error.</p>
+                    <div class="code-example">
+                        <pre>// Creating a Promise
+const myPromise = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        const success = true;
+        if (success) {
+            resolve("Operation successful!");
+        } else {
+            reject("Operation failed.");
+        }
+    }, 1000);
+});
+
+// Using a Promise
+myPromise
+    .then(result => console.log(result)) // "Operation successful!"
+    .catch(error => console.error(error));</pre>
+                    </div>
+                    
+                    <h4>Async/Await (ES2017)</h4>
+                    <p>Async/Await is a modern syntax built on top of Promises that makes asynchronous code look and feel synchronous.</p>
+                    <div class="code-example">
+                        <pre>// Using async/await with Fetch
+async function fetchAndLogUser() {
+    try {
+        const response = await fetch('https://api.github.com/users/octocat');
+        const data = await response.json();
+        console.log(data.name); // Octocat
+    } catch (error) {
+        console.error("Failed to fetch user:", error);
+    }
+}
+fetchAndLogUser();</pre>
+                    </div>
+                    
+                    <h4>Generators</h4>
+                    <p>Generators are functions that can be paused and resumed, allowing for more flexible iteration.</p>
+                    <div class="code-example">
+                        <pre>// A simple generator function
+function* idMaker() {
+    let index = 0;
+    while(index < 3)
+        yield index++;
+}
+
+let gen = idMaker();
+console.log(gen.next().value); // 0
+console.log(gen.next().value); // 1
+console.log(gen.next().value); // 2
+console.log(gen.next().done); // true</pre>
+                    </div>
+                `
+            },
+            async: {
+                title: "Asynchronous JavaScript",
+                content: `
+                    <p>Asynchronous operations are a cornerstone of modern JavaScript, allowing non-blocking code execution, especially for tasks like data fetching and timers.</p>
+
+                    <h4>The Event Loop</h4>
+                    <p>The event loop is a mechanism that allows JavaScript to perform non-blocking operations by offloading tasks to the browser's APIs and then placing them back on the call stack when they are ready to be executed.</p>
+                    <div class="info-box">
+                        <h4>Visualization of the Event Loop</h4>
+                        <p>The Call Stack, Web APIs, and Callback Queue work together to manage asynchronous tasks.</p>
+                    </div>
+                    <img src="https://placehold.co/600x300/323330/f7df1e?text=JavaScript+Event+Loop+Diagram" alt="JavaScript Event Loop Diagram" class="example-image">
+
+                    <h4>Callbacks</h4>
+                    <p>Callbacks are functions passed as arguments to other functions, to be executed later when an asynchronous task completes.</p>
+                    <div class="code-example">
+                        <pre>// A function that accepts a callback
+function greetAsync(callback) {
+    setTimeout(() => {
+        console.log("Hello after 2 seconds!");
+        callback();
+    }, 2000);
+}
+
+function finishMessage() {
+    console.log("I'm done!");
+}
+
+greetAsync(finishMessage);</pre>
+                    </div>
+
+                    <h4>The Pitfalls of Callback Hell</h4>
+                    <p>Nested callbacks can lead to difficult-to-read and maintain code, often referred to as "Callback Hell." Promises and Async/Await were introduced to solve this.</p>
+                    <div class="code-example">
+                        <pre>// Example of Callback Hell
+getData(function(a) {
+    getMoreData(a, function(b) {
+        getEvenMoreData(b, function(c) {
+            console.log(c);
+        });
+    });
+});</pre>
+                    </div>
+                `
+            },
+            errors: {
+                title: "Error Handling",
+                content: `
+                    <p>Robust applications require effective error handling to gracefully manage unexpected issues and prevent crashes.</p>
+
+                    <h4>The try...catch Statement</h4>
+                    <p>The <code>try...catch</code> block is the most common way to handle errors in synchronous code. Code inside the <code>try</code> block is executed, and if an error occurs, the <code>catch</code> block is triggered.</p>
+                    <div class="code-example">
+                        <pre>// Basic try...catch
+try {
+    // Code that might throw an error
+    let result = nonExistentVariable;
+    console.log(result);
+} catch (error) {
+    // This code runs if an error occurs
+    console.error("An error occurred:", error.message);
+} finally {
+    // Optional: This code always runs, regardless of an error
+    console.log("Execution finished.");
+}</pre>
+                    </div>
+
+                    <h4>Throwing Custom Errors</h4>
+                    <p>You can create and throw your own errors to provide more specific and helpful information when something goes wrong.</p>
+                    <div class="code-example">
+                        <pre>// Function that validates input
+function checkNumber(num) {
+    if (typeof num !== 'number') {
+        throw new TypeError("Input must be a number.");
+    }
+    if (num < 0) {
+        throw new Error("Number cannot be negative.");
+    }
+    return num;
+}
+
+try {
+    checkNumber("hello");
+} catch (error) {
+    console.error(error.name + ": " + error.message);
+}</pre>
+                    </div>
+                    
+                    <h4>Error Handling with Promises</h4>
+                    <p>Promises handle errors using the <code>.catch()</code> method. Async/Await uses a standard <code>try...catch</code> block for error management.</p>
+                    <div class="code-example">
+                        <pre>// Promise error handling
+const failedPromise = Promise.reject("Something went wrong!");
+failedPromise.catch(error => {
+    console.error(error);
+});
+
+// Async/Await error handling (same as basic try...catch)
+async function fetchData() {
+    try {
+        await fetch('invalid-url');
+    } catch (e) {
+        console.error("Fetch failed:", e.message);
+    }
+}
+fetchData();</pre>
+                    </div>
+                `
+            },
+            oop: {
+                title: "JavaScript OOP",
+                content: `
+                    <p>Object-Oriented Programming (OOP) is a programming paradigm based on the concept of "objects," which can contain data and code. While historically prototype-based, modern JavaScript has class syntax that makes it feel like other OOP languages.</p>
+
+                    <h4>Classes and Objects</h4>
+                    <p>A class is a blueprint for creating objects, and an object is an instance of a class.</p>
+                    <div class="code-example">
+                        <pre>// Class declaration
+class Car {
+    // Constructor method
+    constructor(make, model) {
+        this.make = make;
+        this.model = model;
+    }
+
+    // A method
+    honk() {
+        return \`The \${this.make} \${this.model} is honking!\`;
+    }
+}
+
+// Creating an object (instantiation)
+const myCar = new Car("Honda", "Civic");
+console.log(myCar.honk()); // "The Honda Civic is honking!"</pre>
+                    </div>
+
+                    <h4>Inheritance</h4>
+                    <p>Inheritance allows a new class (subclass) to inherit properties and methods from an existing class (superclass).</p>
+                    <div class="code-example">
+                        <pre>// Subclass extending Car
+class ElectricCar extends Car {
+    constructor(make, model, batteryLife) {
+        super(make, model); // Call the parent constructor
+        this.batteryLife = batteryLife;
+    }
+
+    // New method specific to ElectricCar
+    charge() {
+        return \`Charging the \${this.make} \${this.model} for \${this.batteryLife} hours.\`;
+    }
+}
+
+const tesla = new ElectricCar("Tesla", "Model S", 8);
+console.log(tesla.honk()); // Inherited method
+console.log(tesla.charge()); // New method</pre>
+                    </div>
+                    
+                    <h4>Encapsulation and Abstraction</h4>
+                    <p>Encapsulation involves bundling data and methods that operate on the data into a single unit. Abstraction means hiding complex implementation details and showing only the necessary features of an object.</p>
+                    <div class="info-box">
+                        <h4>Private fields (ES2022)</h4>
+                        <p>Use a <code>#</code> prefix to define a private field that cannot be accessed from outside the class.</p>
+                    </div>
+                    <div class="code-example">
+                        <pre>class BankAccount {
+    #balance; // Private field
+    constructor(initialBalance) {
+        this.#balance = initialBalance;
+    }
+
+    deposit(amount) {
+        this.#balance += amount;
+        console.log(\`Deposited: \${amount}. New balance: \${this.#balance}\`);
+    }
+}</pre>
+                    </div>
+                `
+            },
+            modules: {
+                title: "Modules & Packages",
+                content: `
+                    <p>JavaScript modules allow you to break down your code into separate files for better organization, reusability, and maintainability.</p>
+                    
+                    <h4>ES Modules (ESM)</h4>
+                    <p>The standard way to work with modules in modern JavaScript environments (browsers and Node.js).</p>
+                    <div class="info-box">
+                        <h4>File 1: \`utils.js\`</h4>
+                        <p>Contains functions to be exported.</p>
+                    </div>
+                    <div class="code-example">
+                        <pre>// utils.js
+export function add(a, b) {
+    return a + b;
+}
+
+export const PI = 3.14159;
+
+export default function greet(name) {
+    return \`Hello, \${name}!\`;
+}</pre>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h4>File 2: \`app.js\`</h4>
+                        <p>Imports and uses the exported content.</p>
+                    </div>
+                    <div class="code-example">
+                        <pre>// app.js
+import greet, { add, PI } from './utils.js';
+
+console.log(add(5, 3)); // 8
+console.log(PI); // 3.14159
+console.log(greet("Alice")); // Hello, Alice!</pre>
+                    </div>
+                    
+                    <h4>CommonJS (Node.js)</h4>
+                    <p>The original module system used in Node.js before ES Modules became standard.</p>
+                    <div class="info-box">
+                        <h4>File 1: \`math.js\`</h4>
+                        <p>Using <code>module.exports</code> to export functions.</p>
+                    </div>
+                    <div class="code-example">
+                        <pre>// math.js
+function multiply(a, b) {
+    return a * b;
+}
+module.exports = { multiply };</pre>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h4>File 2: \`server.js\`</h4>
+                        <p>Using <code>require()</code> to import the module.</p>
+                    </div>
+                    <div class="code-example">
+                        <pre>// server.js
+const math = require('./math.js');
+console.log(math.multiply(4, 5)); // 20</pre>
+                    </div>
+                `
+            },
+            functional: {
+                title: "Functional Programming",
+                content: `
+                    <p>Functional Programming (FP) is a paradigm that treats computation as the evaluation of mathematical functions and avoids changing state and mutable data.</p>
+                    
+                    <h4>Pure Functions</h4>
+                    <p>A pure function is a function that has no side effects and its return value is the same for the same inputs.</p>
+                    <div class="code-example">
+                        <pre>// Pure function
+function add(a, b) {
+    return a + b;
+}
+
+// Impure function (modifies an external variable)
+let total = 0;
+function addToTotal(num) {
+    total += num;
+}</pre>
+                    </div>
+                    
+                    <h4>Immutability</h4>
+                    <p>Immutability means data cannot be changed after creation. Instead of modifying an existing array or object, you create a new one.</p>
+                    <div class="code-example">
+                        <pre>// Mutable approach
+let numbers = [1, 2, 3];
+numbers.push(4); // numbers is now [1, 2, 3, 4]
+
+// Immutable approach
+let immutableNumbers = [1, 2, 3];
+const newNumbers = [...immutableNumbers, 4]; // newNumbers is [1, 2, 3, 4]
+console.log(immutableNumbers); // Still [1, 2, 3]</pre>
+                    </div>
+                    
+                    <h4>Higher-Order Functions</h4>
+                    <p>A higher-order function is a function that takes one or more functions as arguments or returns a function as its result.</p>
+                    <div class="code-example">
+                        <pre>// Array methods are higher-order functions
+const numbers = [1, 2, 3, 4, 5];
+
+// map() - transforms each element
+const doubled = numbers.map(num => num * 2); // [2, 4, 6, 8, 10]
+
+// filter() - creates a new array with elements that pass a test
+const evens = numbers.filter(num => num % 2 === 0); // [2, 4]
+
+// reduce() - reduces an array to a single value
+const sum = numbers.reduce((acc, num) => acc + num, 0); // 15</pre>
+                    </div>
+                `
+            },
+            "browser-js": {
+                title: "JavaScript in Browser",
+                content: `
+                    <p>This section explores how JavaScript interacts with the browser environment to create dynamic and interactive web pages.</p>
+                    
+                    <h4>The Browser Environment</h4>
+                    <p>The browser provides a global <code>window</code> object that contains all browser-related APIs and properties, including the <code>document</code> object (the DOM).</p>
+                    <div class="info-box">
+                        <h4>Common Global Browser Objects</h4>
+                        <ul>
+                            <li><code>window</code>: The global object, representing the browser window.</li>
+                            <li><code>document</code>: The DOM object, representing the HTML document.</li>
+                            <li><code>navigator</code>: Provides information about the browser.</li>
+                            <li><code>location</code>: Contains information about the current URL.</li>
+                        </ul>
+                    </div>
+
+                    <h4>The Call Stack and Event Loop</h4>
+                    <p>As covered in the async section, the event loop is crucial for handling asynchronous tasks. It ensures that the main thread (the call stack) remains responsive to user interactions.</p>
+                    <img src="https://placehold.co/600x300/323330/f7df1e?text=Browser+JavaScript+Architecture" alt="Browser JavaScript Architecture" class="example-image">
+
+                    <h4>Manipulating the URL and History</h4>
+                    <p>You can use the <code>location</code> and <code>history</code> objects to change the user's current URL and navigate through their browsing history without a full page reload.</p>
+                    <div class="code-example">
+                        <pre>// Change the URL to a new page
+window.location.href = "https://www.example.com";
+
+// Add a new state to the history stack
+history.pushState({ page: "about" }, "About Page", "/about");
+
+// Go back in history
+history.back();</pre>
+                    </div>
+                `
+            },
+            node: {
+                title: "Node.js Basics",
+                content: `
+                    <p>Node.js is a server-side JavaScript runtime built on Chrome's V8 JavaScript engine. It allows you to run JavaScript on the server, opening up a world of possibilities for full-stack development.</p>
+
+                    <h4>The Node.js Environment</h4>
+                    <p>Unlike the browser, Node.js doesn't have a <code>window</code> or <code>document</code> object. Instead, it has its own global objects like <code>global</code> and built-in modules like <code>fs</code> (file system) and <code>http</code>.</p>
+                    <div class="info-box">
+                        <h4>Common Node.js Modules</h4>
+                        <ul>
+                            <li><code>fs</code>: File System module for reading and writing files.</li>
+                            <li><code>http</code>: HTTP module for creating web servers.</li>
+                            <li><code>path</code>: Utilities for working with file and directory paths.</li>
+                            <li><code>os</code>: Provides information about the operating system.</li>
+                        </ul>
+                    </div>
+
+                    <h4>Creating a Simple Web Server</h4>
+                    <p>Here's how you can create a basic HTTP server using Node.js.</p>
+                    <div class="code-example">
+                        <pre>// server.js
+const http = require('http');
+
+const hostname = '127.0.0.1';
+const port = 3000;
+
+const server = http.createServer((req, res) => {
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/plain');
+    res.end('Hello from Node.js!\n');
+});
+
+server.listen(port, hostname, () => {
+    console.log(\`Server running at http://\${hostname}:\${port}/\`);
+});</pre>
+                    </div>
+
+                    <h4>Working with the File System</h4>
+                    <p>The <code>fs</code> module allows you to interact with files on the server's hard drive.</p>
+                    <div class="code-example">
+                        <pre>// Reading a file asynchronously
+const fs = require('fs');
+
+fs.readFile('message.txt', 'utf8', (err, data) => {
+    if (err) throw err;
+    console.log(data); // "This is a message from a file."
+});
+
+// Writing to a file
+fs.writeFile('log.txt', 'Log entry: success!', (err) => {
+    if (err) throw err;
+    console.log('File has been saved!');
+});</pre>
+                    </div>
+                `
+            },
+            testing: {
+                title: "Testing in JavaScript",
+                content: `
+                    <p>Testing is a critical part of the software development lifecycle. It helps ensure your code works as expected and prevents bugs from appearing.</p>
+
+                    <h4>Types of Tests</h4>
+                    <ul>
+                        <li><strong>Unit Tests:</strong> Test individual functions or components in isolation.</li>
+                        <li><strong>Integration Tests:</strong> Test how different parts of your application work together.</li>
+                        <li><strong>End-to-End (E2E) Tests:</strong> Simulate a user's journey through the application to ensure everything works from start to finish.</li>
+                    </ul>
+                    <img src="https://placehold.co/600x300/323330/f7df1e?text=JavaScript+Testing+Pyramid" alt="JavaScript Testing Pyramid" class="example-image">
+                    
+                    <h4>Jest Example</h4>
+                    <p>Jest is a popular JavaScript testing framework. Here's a simple example of a test for a function.</p>
+                    <div class="info-box">
+                        <h4>File: \`math.js\`</h4>
+                    </div>
+                    <div class="code-example">
+                        <pre>// math.js
+function sum(a, b) {
+    return a + b;
+}
+module.exports = sum;</pre>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>File: \`math.test.js\`</h4>
+                    </div>
+                    <div class="code-example">
+                        <pre>// math.test.js
+const sum = require('./math');
+
+test('adds 1 + 2 to equal 3', () => {
+    expect(sum(1, 2)).toBe(3);
+});
+
+test('adds negative numbers correctly', () => {
+    expect(sum(-1, -2)).toBe(-3);
+});</pre>
+                    </div>
+                    
+                    <h4>Setup and Running Tests</h4>
+                    <p>To run this example, you would need to install Jest: <code>npm install --save-dev jest</code>, and then add a script to your <code>package.json</code>: <code>"test": "jest"</code>.</p>
+                `
+            },
+            tools: {
+                title: "Development Tools",
+                content: `
+                    <p>JavaScript development is supported by a rich ecosystem of tools that automate tasks, improve code quality, and simplify the development process.</p>
+
+                    <h4>Build Tools & Bundlers</h4>
+                    <p>Tools like Webpack, Vite, and Parcel bundle your JavaScript files and their dependencies into a single file for efficient loading in the browser.</p>
+                    <img src="https://placehold.co/600x300/323330/f7df1e?text=Webpack+Bundling+Diagram" alt="Webpack Bundling Diagram" class="example-image">
+
+                    <h4>Transpilers</h4>
+                    <p>Babel is a popular transpiler that converts modern JavaScript code (like ES6+) into an older version that is compatible with more browsers.</p>
+                    <div class="code-example">
+                        <pre>// ES6+ code
+const numbers = [1, 2, 3];
+const doubled = numbers.map(n => n * 2);
+
+// Babel transpiles this to:
+// var numbers = [1, 2, 3];
+// var doubled = numbers.map(function(n) {
+//   return n * 2;
+// });</pre>
+                    </div>
+
+                    <h4>Linters & Formatters</h4>
+                    <p>ESLint is a linter that analyzes code to find potential errors and enforce code style. Prettier is a code formatter that automatically formats your code to a consistent style.</p>
+                    <div class="info-box">
+                        <h4>Why Use Them?</h4>
+                        <p>Linters and formatters improve code quality, reduce bugs, and help maintain a consistent coding style across a team.</p>
+                    </div>
+                `
+            },
+            security: {
+                title: "Security in JavaScript",
+                content: `
+                    <p>Client-side JavaScript security is crucial to protect users from vulnerabilities like Cross-Site Scripting (XSS) and Cross-Site Request Forgery (CSRF).</p>
+                    
+                    <h4>Cross-Site Scripting (XSS)</h4>
+                    <p>XSS attacks occur when an attacker injects malicious scripts into a trusted website, which are then executed by a user's browser.</p>
+                    <div class="info-box">
+                        <h4>Preventing XSS</h4>
+                        <p>Always sanitize user input. Don't insert untrusted data directly into the HTML using <code>innerHTML</code>. Instead, use <code>textContent</code>.</p>
+                    </div>
+                    <div class="code-example">
+                        <pre>// DANGEROUS - Vulnerable to XSS
+const maliciousInput = "<img src=x onerror=alert('XSS_Attack')>";
+document.getElementById("comment-section").innerHTML = maliciousInput;
+
+// SAFE - Use textContent
+const safeInput = "<img src=x onerror=alert('XSS_Attack')>";
+document.getElementById("comment-section").textContent = safeInput;</pre>
+                    </div>
+
+                    <h4>Cross-Site Request Forgery (CSRF)</h4>
+                    <p>CSRF attacks trick a user into performing an action on a trusted site without their consent. The attacker exploits the trust the site has in the user's browser.</p>
+                    <img src="https://placehold.co/600x300/323330/f7df1e?text=CSRF+Attack+Flow" alt="CSRF Attack Flow" class="example-image">
+                    
+                    <h4>Preventing CSRF</h4>
+                    <p>Use CSRF tokens. A unique, unpredictable token is included in web forms, and the server verifies it upon submission. This prevents attackers from forging requests.</p>
+                `
+            },
+            performance: {
+                title: "Performance Optimization",
+                content: `
+                    <p>Optimizing JavaScript performance is essential for creating fast and responsive web applications, especially on mobile devices.</p>
+
+                    <h4>Minimize DOM Manipulation</h4>
+                    <p>DOM manipulation is expensive. Instead of repeatedly modifying the DOM, group your changes and apply them in one go.</p>
+                    <div class="code-example">
+                        <pre>// Inefficient: Repeatedly appending elements
+const list = document.getElementById('my-list');
+for (let i = 0; i < 1000; i++) {
+    const item = document.createElement('li');
+    item.textContent = \`Item \${i}\`;
+    list.appendChild(item);
+}
+
+// Efficient: Use a DocumentFragment
+const fragment = document.createDocumentFragment();
+for (let i = 0; i < 1000; i++) {
+    const item = document.createElement('li');
+    item.textContent = \`Item \${i}\`;
+    fragment.appendChild(item);
+}
+list.appendChild(fragment);</pre>
+                    </div>
+
+                    <h4>Debouncing and Throttling</h4>
+                    <p>These techniques help control how often an event handler is called, which is useful for events that fire frequently, like <code>scroll</code> or <code>resize</code>.</p>
+                    <div class="info-box">
+                        <h4>Debounce vs. Throttle</h4>
+                        <ul>
+                            <li><strong>Debounce:</strong> Only runs a function after a specified delay since the last call.</li>
+                            <li><strong>Throttle:</strong> Runs a function at most once every specified time period.</li>
+                        </ul>
+                    </div>
+                    <div class="code-example">
+                        <pre>// Simple debounce function
+function debounce(func, delay) {
+    let timeout;
+    return function(...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            func.apply(this, args);
+        }, delay);
+    };
+}
+
+const handleResize = () => console.log('Resized!');
+window.addEventListener('resize', debounce(handleResize, 200));</pre>
+                    </div>
+
+                    <h4>Web Workers</h4>
+                    <p>Web Workers allow you to run scripts in a separate background thread, preventing long-running tasks from blocking the main UI thread and keeping the application responsive.</p>
+                `
+            }
+        };
+
+        const topicsList = document.getElementById('topics-list');
+        const topicContent = document.getElementById('topic-content');
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+        const ctaButton = document.querySelector('.cta-button');
+
+        let currentTopic = 'intro';
+
+        // Function to render content
+        function renderContent(topicId) {
+            const topic = courseContent[topicId];
+            if (topic) {
+                topicContent.innerHTML = `
+                    <h3>${topic.title}</h3>
+                    ${topic.content}
+                `;
+                currentTopic = topicId;
+                updateActiveTopic();
+            } else {
+                topicContent.innerHTML = `
+                    <h3>Content Not Found</h3>
+                    <p>The selected topic could not be found. Please choose another one from the sidebar.</p>
+                `;
+            }
+        }
+
+        // Function to update active topic in sidebar
+        function updateActiveTopic() {
+            const items = document.querySelectorAll('.topic-item');
+            items.forEach(item => {
+                if (item.dataset.topic === currentTopic) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // Event listener for sidebar clicks
+        topicsList.addEventListener('click', function(e) {
+            const topicItem = e.target.closest('.topic-item');
+            if (topicItem) {
+                const topicId = topicItem.dataset.topic;
+                renderContent(topicId);
+            }
+        });
+
+        // Event listener for CTA button
+        ctaButton.addEventListener('click', function() {
+            renderContent('intro');
+            document.querySelector('.hero').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', function() {
+            const query = searchInput.value.toLowerCase();
+            searchResults.innerHTML = '';
+            searchResults.classList.remove('active');
+
+            if (query.length > 1) {
+                const results = [];
+                for (const key in courseContent) {
+                    const topic = courseContent[key];
+                    if (topic.title.toLowerCase().includes(query) || topic.content.toLowerCase().includes(query)) {
+                        results.push({ id: key, title: topic.title });
+                    }
+                }
+
+                if (results.length > 0) {
+                    results.forEach(result => {
+                        const item = document.createElement('div');
+                        item.classList.add('search-result-item');
+                        item.textContent = result.title;
+                        item.dataset.topic = result.id;
+                        item.addEventListener('click', () => {
+                            renderContent(result.id);
+                            searchResults.classList.remove('active');
+                            searchInput.value = '';
+                        });
+                        searchResults.appendChild(item);
+                    });
+                    searchResults.classList.add('active');
+                }
+            }
+        });
+
+        // Hide search results when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-container')) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // Initial content load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderContent(currentTopic);
+        });
+
+        // Note: The `alert()` function is used here for instructional purposes,
+        // but in a production environment, a custom modal or message box
+        // should be used instead.
+    </script>
+</body>
+</html>

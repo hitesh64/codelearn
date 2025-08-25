@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeScript Online Compiler</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2a3a7c, #3a4a8c);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .compiler-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .compiler-container {
+                flex-direction: row;
+            }
+        }
+        
+        .editor-panel, .output-panel {
+            flex: 1;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .panel-header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .panel-header h2 {
+            font-size: 1.5rem;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .run-btn {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .run-btn:hover {
+            background: #219653;
+        }
+        
+        .clear-btn {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .clear-btn:hover {
+            background: #c0392b;
+        }
+        
+        .download-btn {
+            background: #3498db;
+            color: white;
+        }
+        
+        .download-btn:hover {
+            background: #2980b9;
+        }
+        
+        .editor {
+            height: 400px;
+            padding: 15px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 16px;
+            line-height: 1.5;
+            border: none;
+            width: 100%;
+            resize: none;
+            outline: none;
+            background: #f8f9fa;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .output {
+            padding: 20px;
+            height: 400px;
+            overflow-y: auto;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 16px;
+            line-height: 1.5;
+            background: #272822;
+            color: #f8f8f2;
+            white-space: pre-wrap;
+        }
+        
+        .output.success {
+            border-left: 5px solid #27ae60;
+        }
+        
+        .output.error {
+            border-left: 5px solid #e74c3c;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature i {
+            color: #3498db;
+        }
+        
+        .feature ul {
+            margin-left: 20px;
+        }
+        
+        .feature li {
+            margin-bottom: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            padding: 20px;
+            opacity: 0.8;
+        }
+        
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loader .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #3498db;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 767px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .panel-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .button-group {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            button {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 15px;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .js-output {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+        
+        .js-output h4 {
+            color: #9ece6a;
+            margin-bottom: 10px;
+        }
+        
+        .js-code {
+            background: #1a1c1d;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            color: #7dcfff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-js-square"></i> TypeScript Online Compiler</h1>
+            <p>Write, compile, and run TypeScript code directly in your browser</p>
+        </header>
+        
+        <div class="compiler-container">
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-code"></i> TypeScript Editor</h2>
+                    <div class="button-group">
+                        <button class="run-btn" id="runBtn"><i class="fas fa-play"></i> Run</button>
+                        <button class="clear-btn" id="clearBtn"><i class="fas fa-broom"></i> Clear</button>
+                        <button class="download-btn" id="downloadBtn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <textarea class="editor" id="codeEditor" placeholder="Write your TypeScript code here...">// TypeScript Online Compiler
+// Write TypeScript code and see the compiled JavaScript output
+
+interface Person {
+  firstName: string;
+  lastName: string;
+}
+
+class Student implements Person {
+  fullName: string;
+  
+  constructor(public firstName: string, public middleInitial: string, public lastName: string) {
+    this.fullName = firstName + " " + middleInitial + " " + lastName;
+  }
+}
+
+function greeter(person: Person): string {
+  return "Hello, " + person.firstName + " " + person.lastName;
+}
+
+let user = new Student("Jane", "M.", "Doe");
+console.log(greeter(user));
+
+// Example with generics
+function identity<T>(arg: T): T {
+  return arg;
+}
+
+console.log("Identity function result:", identity<string>("TypeScript is great!"));
+
+// Example with async/await
+async function exampleAsync(): Promise<string> {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve("Async/Await works!");
+    }, 1000);
+  });
+}
+
+(async () => {
+  const result = await exampleAsync();
+  console.log(result);
+})();
+</textarea>
+            </div>
+            
+            <div class="output-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-terminal"></i> Output</h2>
+                    <div class="button-group">
+                        <button class="clear-btn" id="clearOutputBtn"><i class="fas fa-trash"></i> Clear Output</button>
+                    </div>
+                </div>
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                    <p>Compiling and running your code...</p>
+                </div>
+                <pre class="output" id="output"></pre>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <h3><i class="fas fa-bolt"></i> Features</h3>
+                <ul>
+                    <li>Live TypeScript compilation and execution</li>
+                    <li>Real-time output display</li>
+                    <li>Error highlighting with line numbers</li>
+                    <li>Compiled JavaScript output view</li>
+                    <li>Responsive design</li>
+                    <li>Download code as .ts file</li>
+                </ul>
+            </div>
+            
+            <div class="feature">
+                <h3><i class="fas fa-lightbulb"></i> Tips</h3>
+                <ul>
+                    <li>Click 'Run' to compile and execute your code</li>
+                    <li>Use 'Clear' to reset the editor</li>
+                    <li>Try the example code to get started</li>
+                    <li>All standard TypeScript features are supported</li>
+                    <li>Download your code to save it locally</li>
+                </ul>
+            </div>
+            
+            <div class="feature">
+                <h3><i class="fas fa-code"></i> TypeScript Examples</h3>
+                <ul>
+                    <li>Interfaces and type annotations</li>
+                    <li>Classes and inheritance</li>
+                    <li>Generics</li>
+                    <li>Async/await operations</li>
+                    <li>Modules and namespaces</li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 TypeScript Online Compiler | Built with HTML, CSS, JavaScript and TypeScript</p>
+        </footer>
+    </div>
+
+    <!-- TypeScript compiler -->
+    <script src="https://unpkg.com/typescript@latest/lib/typescriptServices.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const codeEditor = document.getElementById('codeEditor');
+            const output = document.getElementById('output');
+            const runBtn = document.getElementById('runBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const clearOutputBtn = document.getElementById('clearOutputBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const loader = document.getElementById('loader');
+            
+            // Initialize with sample output
+            output.textContent = "Output will be shown here after running the code.";
+            
+            // Function to compile and run the TypeScript code
+            function runCode() {
+                loader.style.display = 'block';
+                output.textContent = '';
+                output.classList.remove('success', 'error');
+                
+                try {
+                    // Get the TypeScript code from the editor
+                    const tsCode = codeEditor.value;
+                    
+                    // Transpile TypeScript to JavaScript
+                    const jsResult = ts.transpileModule(tsCode, {
+                        compilerOptions: {
+                            target: ts.ScriptTarget.ES2015,
+                            module: ts.ModuleKind.CommonJS,
+                            strict: true,
+                            esModuleInterop: true
+                        }
+                    });
+                    
+                    const jsCode = jsResult.outputText;
+                    
+                    // Display the compiled JavaScript
+                    output.innerHTML = `<div class="js-output">
+                        <h4>Compiled JavaScript:</h4>
+                        <div class="js-code">${jsCode.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>').replace(/ /g, '&nbsp;')}</div>
+                    </div>
+                    <h4>Execution Output:</h4>`;
+                    
+                    // Execute the JavaScript code
+                    const originalConsoleLog = console.log;
+                    const logs = [];
+                    
+                    // Override console.log to capture output
+                    console.log = function() {
+                        logs.push(Array.from(arguments).join(' '));
+                        originalConsoleLog.apply(console, arguments);
+                    };
+                    
+                    // Execute the code
+                    try {
+                        eval(jsCode);
+                        
+                        // Display the captured output
+                        if (logs.length > 0) {
+                            output.innerHTML += logs.join('\n');
+                        } else {
+                            output.innerHTML += "Code executed successfully (no output)";
+                        }
+                        
+                        output.classList.add('success');
+                    } catch (e) {
+                        output.innerHTML += "Runtime Error: " + e.toString();
+                        output.classList.add('error');
+                    } finally {
+                        // Restore original console.log
+                        console.log = originalConsoleLog;
+                    }
+                    
+                } catch (e) {
+                    output.textContent = "Compilation Error: " + e.toString();
+                    output.classList.add('error');
+                } finally {
+                    loader.style.display = 'none';
+                }
+            }
+            
+            // Function to clear the editor
+            function clearEditor() {
+                if (confirm("Are you sure you want to clear the editor?")) {
+                    codeEditor.value = '';
+                    output.textContent = '';
+                    output.classList.remove('success', 'error');
+                }
+            }
+            
+            // Function to clear only the output
+            function clearOutput() {
+                output.textContent = '';
+                output.classList.remove('success', 'error');
+            }
+            
+            // Function to download code as .ts file
+            function downloadCode() {
+                const code = codeEditor.value;
+                if (!code.trim()) {
+                    alert("Editor is empty. Please write some code before downloading.");
+                    return;
+                }
+                
+                const blob = new Blob([code], { type: 'text/x-typescript' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'typescript_code.ts';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+            
+            // Event listeners
+            runBtn.addEventListener('click', runCode);
+            clearBtn.addEventListener('click', clearEditor);
+            clearOutputBtn.addEventListener('click', clearOutput);
+            downloadBtn.addEventListener('click', downloadCode);
+            
+            // Add Ctrl+Enter shortcut to run code
+            codeEditor.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'Enter') {
+                    runCode();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

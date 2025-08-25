@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C Programming Full Course</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+background: linear-gradient(135deg, #f5f8fa 0%, #e6f0f7 100%);
+color: #333;
+line-height: 1.6;
+min-height: 100vh;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+header {
+background: linear-gradient(135deg, #005691 0%, #007bff 100%);
+color: white;
+padding: 15px 0;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+.header-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.logo i {
+font-size: 28px;
+}
+
+.logo h1 {
+font-size: 22px;
+font-weight: 700;
+}
+
+.search-container {
+position: relative;
+flex: 1;
+min-width: 250px;
+max-width: 400px;
+}
+
+.search-bar {
+display: flex;
+align-items: center;
+background: rgba(255, 255, 255, 0.9);
+border-radius: 20px;
+padding: 5px 15px;
+width: 100%;
+}
+
+.search-bar input {
+border: none;
+outline: none;
+padding: 8px;
+width: 100%;
+font-size: 14px;
+background: transparent;
+}
+
+.search-bar button {
+background: transparent;
+border: none;
+cursor: pointer;
+color: #005691;
+}
+
+.search-results {
+display: none;
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+background: white;
+border-radius: 0 0 10px 10px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+max-height: 300px;
+overflow-y: auto;
+z-index: 101;
+}
+
+.search-results.active {
+display: block;
+}
+
+.search-result-item {
+padding: 12px 20px;
+border-bottom: 1px solid #eee;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.search-result-item:hover {
+background: #e9f7fe;
+}
+
+.hero {
+text-align: center;
+padding: 40px 20px;
+background: white;
+margin-bottom: 25px;
+border-radius: 0 0 10px 10px;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.hero h2 {
+font-size: 28px;
+color: #005691;
+margin-bottom: 15px;
+}
+
+.hero p {
+font-size: 16px;
+color: #666;
+max-width: 800px;
+margin: 0 auto 20px;
+}
+
+.cta-button {
+background: #FFD43B;
+color: #333;
+border: none;
+padding: 12px 25px;
+border-radius: 25px;
+font-weight: 600;
+font-size: 16px;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+background: #FFC107;
+transform: translateY(-2px);
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.main-content {
+display: flex;
+flex-direction: column;
+gap: 20px;
+margin-bottom: 30px;
+}
+
+.sidebar {
+background: white;
+border-radius: 10px;
+padding: 20px;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+order: 2;
+}
+
+.sidebar h3 {
+color: #005691;
+margin-bottom: 15px;
+padding-bottom: 10px;
+border-bottom: 2px solid #f0f0f0;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.topics-list {
+list-style: none;
+max-height: 500px;
+overflow-y: auto;
+}
+
+.topic-item {
+padding: 12px 15px;
+border-radius: 8px;
+margin-bottom: 8px;
+cursor: pointer;
+transition: all 0.2s ease;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.topic-item:hover {
+background: #e9f0f7;
+}
+
+.topic-item.active {
+background: #007bff;
+color: white;
+}
+
+.topic-item i {
+font-size: 16px;
+}
+
+.content-area {
+background: white;
+border-radius: 10px;
+padding: 20px;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+order: 1;
+}
+
+.topic-content h3 {
+color: #005691;
+margin-bottom: 15px;
+font-size: 22px;
+padding-bottom: 10px;
+border-bottom: 2px solid #f0f0f0;
+}
+
+.topic-content p {
+margin-bottom: 15px;
+color: #555;
+}
+
+.code-example {
+background: #272822;
+color: #f8f8f2;
+padding: 15px;
+border-radius: 8px;
+margin-bottom: 20px;
+overflow-x: auto;
+font-family: 'Courier New', monospace;
+}
+
+.code-example pre {
+white-space: pre-wrap;
+}
+
+.info-box {
+background: #e9f7fe;
+border-left: 4px solid #007bff;
+padding: 15px;
+margin-bottom: 20px;
+border-radius: 0 8px 8px 0;
+}
+
+.info-box h4 {
+color: #005691;
+margin-bottom: 10px;
+}
+
+.content-navigation {
+display: flex;
+justify-content: space-between;
+margin-top: 25px;
+padding-top: 15px;
+border-top: 1px solid #eee;
+}
+
+.nav-button {
+background: #f0f0f0;
+border: none;
+padding: 10px 15px;
+border-radius: 6px;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: all 0.2s ease;
+}
+
+.nav-button:hover {
+background: #e0e0e0;
+}
+
+.nav-button.next {
+background: #007bff;
+color: white;
+}
+
+.nav-button.next:hover {
+background: #005691;
+}
+
+footer {
+background: #333;
+color: white;
+padding: 30px 0;
+text-align: center;
+margin-top: 40px;
+}
+
+.footer-content {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 20px;
+}
+
+.footer-links {
+display: flex;
+flex-wrap: wrap;
+gap: 15px;
+justify-content: center;
+}
+
+.footer-links a {
+color: #ccc;
+text-decoration: none;
+transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+color: white;
+}
+
+.social-icons {
+display: flex;
+gap: 15px;
+}
+
+.social-icons a {
+color: white;
+font-size: 20px;
+}
+
+.copyright {
+color: #999;
+font-size: 14px;
+margin-top: 20px;
+}
+
+/* Responsive styles */
+@media (min-width: 768px) {
+.header-content {
+flex-wrap: nowrap;
+}
+
+.logo h1 {
+font-size: 24px;
+}
+
+.hero {
+padding: 50px 0;
+}
+
+.hero h2 {
+font-size: 32px;
+}
+
+.hero p {
+font-size: 18px;
+}
+
+.main-content {
+flex-direction: row;
+}
+
+.sidebar {
+flex: 0 0 280px;
+order: 1;
+}
+
+.content-area {
+flex: 1;
+order: 2;
+}
+
+}
+
+@media (max-width: 767px) {
+.header-content {
+flex-direction: column;
+align-items: stretch;
+}
+
+.logo {
+justify-content: center;
+margin-bottom: 10px;
+}
+
+.search-container {
+min-width: 100%;
+}
+
+.hero h2 {
+font-size: 24px;
+}
+
+.topic-content h3 {
+font-size: 20px;
+}
+
+.content-navigation {
+flex-direction: column;
+gap: 10px;
+}
+
+.nav-button {
+width: 100%;
+justify-content: center;
+}
+
+}
+
+@media (max-width: 480px) {
+.container {
+padding: 0 15px;
+}
+
+.hero {
+padding: 30px 15px;
+}
+
+.hero h2 {
+font-size: 22px;
+}
+
+.hero p {
+font-size: 15px;
+}
+
+.cta-button {
+padding: 10px 20px;
+font-size: 15px;
+}
+
+.sidebar, .content-area {
+padding: 15px;
+}
+
+.footer-links {
+flex-direction: column;
+gap: 10px;
+}
+
+}
+</style>
+
+</head>
+<body>
+<header>
+<div class="container">
+<div class="header-content">
+<div class="logo">
+<i class="fas fa-c"></i>
+<h1> Programming Course</h1>
+</div>
+<div class="search-container">
+<div class="search-bar">
+<input type="text" id="search-input" placeholder="Search topics...">
+<button id="search-button"><i class="fas fa-search"></i></button>
+</div>
+<div class="search-results" id="search-results">
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<div class="container">
+<section class="hero">
+<h2>Master the Fundamentals of C Programming</h2>
+<p>Dive deep into C, a powerful and efficient language used for system programming, game development, and more. This comprehensive course covers everything from basic syntax to advanced data structures.</p>
+<button class="cta-button">Start Learning <i class="fas fa-arrow-right"></i></button>
+</section>
+
+<div class="main-content">
+<aside class="sidebar">
+<h3><i class="fas fa-book"></i> C Course Content</h3>
+<ul class="topics-list" id="topics-list">
+<li class="topic-item active" data-topic="intro"><i class="fas fa-play-circle"></i> 1. Introduction to C</li>
+<li class="topic-item" data-topic="basics"><i class="fas fa-code"></i> 2. C Basics: Keywords & Data Types</li>
+<li class="topic-item" data-topic="io"><i class="fas fa-keyboard"></i> 3. Input & Output</li>
+<li class="topic-item" data-topic="operators"><i class="fas fa-calculator"></i> 4. Operators and Expressions</li>
+<li class="topic-item" data-topic="control-flow"><i class="fas fa-project-diagram"></i> 5. Control Flow: If-Else & Switch</li>
+<li class="topic-item" data-topic="loops"><i class="fas fa-sync-alt"></i> 6. Loops: While, For & Do-While</li>
+<li class="topic-item" data-topic="functions"><i class="fas fa-cogs"></i> 7. Functions and Scope</li>
+<li class="topic-item" data-topic="arrays"><i class="fas fa-th-list"></i> 8. Arrays and Strings</li>
+<li class="topic-item" data-topic="pointers"><i class="fas fa-location-arrow"></i> 9. Pointers in C</li>
+<li class="topic-item" data-topic="structures"><i class="fas fa-puzzle-piece"></i> 10. Structures and Unions</li>
+<li class="topic-item" data-topic="memory-management"><i class="fas fa-memory"></i> 11. Dynamic Memory Allocation</li>
+<li class="topic-item" data-topic="files"><i class="fas fa-file-code"></i> 12. File I/O</li>
+<li class="topic-item" data-topic="preprocessor"><i class="fas fa-magic"></i> 13. C Preprocessor</li>
+<li class="topic-item" data-topic="enums-typedef"><i class="fas fa-list-ol"></i> 14. Enums and Typedef</li>
+<li class="topic-item" data-topic="advanced"><i class="fas fa-rocket"></i> 15. Advanced Topics & Best Practices</li>
+</ul>
+</aside>
+<main class="content-area">
+<div class="topic-content" id="topic-content">
+</div>
+</main>
+</div>
+</div>
+
+<footer>
+<div class="container">
+<div class="footer-content">
+<div class="footer-links">
+<a href="#">Home</a>
+<a href="#">Tutorials</a>
+<a href="#">Examples</a>
+<a href="#">References</a>
+<a href="#">About Us</a>
+<a href="#">Contact</a>
+</div>
+<div class="social-icons">
+<a href="#"><i class="fab fa-facebook"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+<a href="#"><i class="fab fa-github"></i></a>
+</div>
+<p class="copyright">© 2023 C Programming Course. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+<script>
+// Course content data
+const courseContent = {
+intro: {
+title: "1. Introduction to C",
+content: `
+<p>C is a powerful and general-purpose programming language. It's a high-level language that's close to low-level machine code, which gives programmers fine-grained control over system resources. It was developed by <strong>Dennis Ritchie</strong> at Bell Labs in the early 1970s.</p>
+<div class="info-box">
+<h4>Why Learn C?</h4>
+<p>C is a foundational language for many others, including C++, C#, Java, and Python. Understanding C helps you grasp core programming concepts like pointers, memory management, and data structures. It's used in operating systems (like Linux and Windows), databases, embedded systems, and device drivers.</p>
+</div>
+<h4>Hello, World! Program</h4>
+<p>Every journey begins with a first step. The "Hello, World!" program is a classic introduction to C. Here’s what it looks like and what each part does:</p>
+<div class="code-example">
+<pre>#include &lt;stdio.h&gt;
+int main() {
+// printf() displays the string inside the quotation marks
+printf("Hello, World!");
+return 0;
+}</pre>
+</div>
+<p><strong>Code Breakdown:</strong></p>
+<ul>
+<li><code>#include &lt;stdio.h&gt;</code>: This is a preprocessor directive. It includes the standard input/output library, which contains functions like <code>printf()</code>.</li>
+<li><code>int main()</code>: This is the <strong>main function</strong>. Program execution begins here. The <code>int</code> means the function will return an integer value to the operating system.</li>
+<li><code>printf("Hello, World!");</code>: This statement is a function call. <code>printf()</code> is a standard library function that displays output on the console. The text inside the quotes is called a string literal.</li>
+<li><code>return 0;</code>: This statement exits the main function and returns a value of 0 to the operating system, which typically indicates that the program executed successfully.</li>
+</ul>
+`
+},
+basics: {
+title: "2. C Basics: Keywords & Data Types",
+content: `
+<p>C has a small but powerful set of basic building blocks. Let's explore some fundamental concepts.</p>
+<div class="info-box">
+<h4>Keywords vs. Identifiers</h4>
+<p><strong>Keywords</strong> are reserved words that have a predefined meaning and cannot be used for any other purpose (e.g., <code>int</code>, <code>if</code>, <code>return</code>). <strong>Identifiers</strong> are names given to variables, functions, and other program elements.</p>
+</div>
+<h4>C Data Types</h4>
+<p>Data types specify the size and type of values that a variable can hold. Here are the most common ones:</p>
+<ul>
+<li><code>int</code>: Used for storing integers (whole numbers). Example: <code>int age = 30;</code></li>
+<li><code>float</code>: Used for storing single-precision floating-point numbers. Example: <code>float pi = 3.14;</code></li>
+<li><code>double</code>: Used for storing double-precision floating-point numbers. Example: <code>double large_number = 12345.6789;</code></li>
+<li><code>char</code>: Used for storing a single character. Example: <code>char initial = 'A';</code></li>
+</ul>
+<h4>Variables</h4>
+<p>A variable is a named storage location that can hold a value. Before you use a variable, you must declare it.</p>
+<div class="code-example">
+<pre>// Variable declaration
+int score;
+
+// Variable initialization
+score = 100;
+
+// Declaration and initialization in one line
+float price = 9.99;
+char grade = 'B';</pre>
+</div>
+<p><strong>Rules for Naming Variables:</strong></p>
+<ul>
+<li>Names can contain letters, digits, and underscores.</li>
+<li>The first character must be a letter or an underscore.</li>
+<li>Keywords cannot be used as variable names.</li>
+<li>Names are case-sensitive (e.g., <code>age</code> and <code>Age</code> are different).</li>
+</ul>
+`
+},
+io: {
+title: "3. Input & Output",
+content: `
+<p>Input/Output (I/O) functions are essential for a program to interact with the user and the external environment. The most common I/O functions are part of the <code>&lt;stdio.h&gt;</code> library.</p>
+<h4>Standard Output with <code>printf()</code></h4>
+<p>The <code>printf()</code> function is used to print formatted output to the console. You use format specifiers to tell <code>printf()</code> what kind of data you are printing.</p>
+<div class="code-example">
+<pre>#include &lt;stdio.h&gt;
+
+int main() {
+    int num = 10;
+    float pi = 3.14;
+    char letter = 'C';
+    char name[] = "John"; // A string is an array of characters
+
+    printf("The number is %d.\n", num);
+    printf("The value of pi is %f.\n", pi);
+    printf("The letter is %c.\n", letter);
+    printf("The name is %s.\n", name);
+    return 0;
+}</pre>
+</div>
+<p><strong>Common Format Specifiers:</strong></p>
+<ul>
+<li><code>%d</code> or <code>%i</code>: int</li>
+<li><code>%f</code>: float</li>
+<li><code>%lf</code>: double</li>
+<li><code>%c</code>: char</li>
+<li><code>%s</code>: string</li>
+</ul>
+<h4>Standard Input with <code>scanf()</code></h4>
+<p>The <code>scanf()</code> function is used to read formatted input from the user. It requires the address of the variable where the input should be stored, using the <code>&amp;</code> operator.</p>
+<div class="code-example">
+<pre>#include &lt;stdio.h&gt;
+
+int main() {
+    int age;
+    printf("Enter your age: ");
+    scanf("%d", &age);
+    printf("You are %d years old.\n", age);
+    return 0;
+}</pre>
+</div>
+<div class="info-box">
+<h4>Reading a String</h4>
+<p>When reading a string with <code>scanf()</code>, you do not need to use the <code>&amp;</code> operator because the array name itself acts as a pointer to the first element.</p>
+<div class="code-example">
+<pre>char full_name[50];
+printf("Enter your full name: ");
+scanf("%s", full_name); // Note: scanf stops at the first space</pre>
+</div>
+</div>
+`
+},
+operators: {
+title: "4. Operators and Expressions",
+content: `
+<p>Operators are symbols that perform operations on variables and values. Together, variables, values, and operators form expressions.</p>
+<h4>Arithmetic Operators</h4>
+<p>These are used for mathematical operations.</p>
+<ul>
+<li><code>+</code> (Addition)</li>
+<li><code>-</code> (Subtraction)</li>
+<li><code>*</code> (Multiplication)</li>
+<li><code>/</code> (Division)</li>
+<li><code>%</code> (Modulus - remainder of a division)</li>
+</ul>
+<div class="code-example">
+<pre>int a = 10, b = 3;
+printf("a + b = %d\n", a + b); // 13
+printf("a - b = %d\n", a - b); // 7
+printf("a * b = %d\n", a * b); // 30
+printf("a / b = %d\n", a / b); // 3 (integer division)
+printf("a %% b = %d\n", a % b); // 1</pre>
+</div>
+<h4>Relational Operators</h4>
+<p>Used to compare two values. They return <code>1</code> (true) or <code>0</code> (false).</p>
+<ul>
+<li><code>==</code> (Equal to)</li>
+<li><code>!=</code> (Not equal to)</li>
+<li><code>></code> (Greater than)</li>
+<li><code><</code> (Less than)</li>
+<li><code>>=</code> (Greater than or equal to)</li>
+<li><code><=</code> (Less than or equal to)</li>
+</ul>
+<h4>Logical Operators</h4>
+<p>Used to combine two or more conditions.</p>
+<ul>
+<li><code>&&</code> (Logical AND) - true if both conditions are true.</li>
+<li><code>||</code> (Logical OR) - true if at least one condition is true.</li>
+<li><code>!</code> (Logical NOT) - inverts the boolean value.</li>
+</ul>
+`
+},
+'control-flow': {
+title: "5. Control Flow: If-Else & Switch",
+content: `
+<p>Control flow statements determine the order in which statements are executed. Conditional statements execute a block of code only if a certain condition is met.</p>
+<h4>The <code>if-else</code> Statement</h4>
+<p>The <code>if-else</code> statement allows you to make decisions in your code.</p>
+<div class="code-example">
+<pre>int age = 18;
+if (age >= 18) {
+    printf("You are an adult.\n");
+} else {
+    printf("You are a minor.\n");
+}</pre>
+</div>
+<div class="info-box">
+<h4><code>if-else if-else</code> Chain</h4>
+<p>You can check multiple conditions using an <code>if-else if-else</code> chain.</p>
+<div class="code-example">
+<pre>int score = 85;
+if (score >= 90) {
+    printf("Grade A\n");
+} else if (score >= 80) {
+    printf("Grade B\n");
+} else {
+    printf("Grade C\n");
+}</pre>
+</div>
+</div>
+<h4>The <code>switch</code> Statement</h4>
+<p>The <code>switch</code> statement is a more efficient way to handle multiple <code>if-else if-else</code> scenarios, especially when comparing a variable against a list of constant values.</p>
+<div class="code-example">
+<pre>char grade = 'B';
+switch (grade) {
+    case 'A':
+        printf("Excellent!\n");
+        break;
+    case 'B':
+        printf("Good!\n");
+        break;
+    case 'C':
+        printf("Fair.\n");
+        break;
+    default:
+        printf("Needs improvement.\n");
+}</pre>
+</div>
+`
+},
+loops: {
+title: "6. Loops: While, For & Do-While",
+content: `
+<p>Loops are used to execute a block of code repeatedly. C provides three main types of loops.</p>
+<h4>The <code>for</code> Loop</h4>
+<p>The <code>for</code> loop is used when you know exactly how many times you want to loop.</p>
+<div class="code-example">
+<pre>int i;
+for (i = 1; i <= 5; i++) {
+    printf("Number %d\n", i);
+}</pre>
+</div>
+<h4>The <code>while</code> Loop</h4>
+<p>The <code>while</code> loop executes a block of code as long as a condition is true. It checks the condition before executing the loop body.</p>
+<div class="code-example">
+<pre>int i = 1;
+while (i <= 5) {
+    printf("Number %d\n", i);
+    i++;
+}</pre>
+</div>
+<h4>The <code>do-while</code> Loop</h4>
+<p>The <code>do-while</code> loop is similar to the <code>while</code> loop, but it guarantees that the loop body will execute at least once, as the condition is checked after the first execution.</p>
+<div class="code-example">
+<pre>int i = 1;
+do {
+    printf("Number %d\n", i);
+    i++;
+} while (i <= 5);</pre>
+</div>
+<div class="info-box">
+<h4>Loop Control Statements</h4>
+<ul>
+<li><code>break</code>: Exits the loop immediately.</li>
+<li><code>continue</code>: Skips the current iteration and moves to the next.</li>
+</ul>
+</div>
+`
+},
+functions: {
+title: "7. Functions and Scope",
+content: `
+<p>Functions are blocks of code that perform a specific task. They help in making code more modular, reusable, and readable.</p>
+<h4>Defining a Function</h4>
+<div class="code-example">
+<pre>#include &lt;stdio.h&gt;
+
+// Function declaration (prototype)
+int add(int a, int b);
+
+int main() {
+    int sum = add(5, 3);
+    printf("The sum is %d\n", sum);
+    return 0;
+}
+
+// Function definition
+int add(int a, int b) {
+    return a + b;
+}</pre>
+</div>
+<p><strong>Function components:</strong></p>
+<ul>
+<li><strong>Return Type:</strong> The type of value the function returns (<code>int</code>, <code>float</code>, <code>void</code>, etc.).</li>
+<li><strong>Function Name:</strong> A unique name for the function.</li>
+<li><strong>Parameters:</strong> Values passed to the function.</li>
+<li><strong>Function Body:</strong> The code that performs the task.</li>
+</ul>
+<h4>Scope of Variables</h4>
+<p>Scope determines the visibility and accessibility of a variable in a program.</p>
+<ul>
+<li><strong>Local Variables:</strong> Declared inside a function. They are only accessible within that function.</li>
+<li><strong>Global Variables:</strong> Declared outside all functions. They are accessible throughout the entire program.</li>
+</ul>
+`
+},
+arrays: {
+title: "8. Arrays and Strings",
+content: `
+<p>Arrays are used to store a collection of elements of the same data type in contiguous memory locations.</p>
+<h4>Declaring and Initializing Arrays</h4>
+<div class="code-example">
+<pre>// Declare an array of 5 integers
+int numbers[5];
+
+// Initialize an array during declaration
+int scores[] = {10, 20, 30, 40, 50};</pre>
+</div>
+<p><strong>Accessing Array Elements:</strong></p>
+<p>Array elements are accessed using an index, starting from <code>0</code>.</p>
+<div class="code-example">
+<pre>int scores[] = {10, 20, 30};
+printf("First element: %d\n", scores[0]); // 10
+scores[1] = 25; // Change the value of the second element
+printf("Second element: %d\n", scores[1]); // 25</pre>
+</div>
+<h4>Strings</h4>
+<p>In C, a string is an array of characters terminated by a null character (<code>\0</code>).</p>
+<div class="code-example">
+<pre>// Declaring a string
+char greeting[] = "Hello";
+char another_greeting[10] = "Hi"; // Array size can be larger than string length</pre>
+</div>
+<div class="info-box">
+<h4>String Functions</h4>
+<p>The <code>&lt;string.h&gt;</code> library provides useful functions for working with strings, such as <code>strlen()</code>, <code>strcpy()</code>, and <code>strcmp()</code>.</p>
+</div>
+`
+},
+pointers: {
+title: "9. Pointers in C",
+content: `
+<p>Pointers are one of the most powerful and challenging features of C. A pointer is a variable that stores the memory address of another variable.</p>
+<h4>Declaring and Initializing Pointers</h4>
+<ul>
+<li><code>int *ptr;</code>: Declares a pointer to an integer. The asterisk <code>*</code> is used to denote a pointer.</li>
+<li><code>int num = 10;</code></li>
+<li><code>ptr = &num;</code>: The ampersand <code>&</code> is the "address-of" operator. It gives the memory address of <code>num</code>, which is then stored in <code>ptr</code>.</li>
+</ul>
+<div class="code-example">
+<pre>int num = 10;
+int *ptr;
+ptr = &num;
+
+printf("Value of num: %d\n", num);
+printf("Address of num: %p\n", &num);
+printf("Value of ptr: %p\n", ptr);
+printf("Value at the address pointed to by ptr: %d\n", *ptr);</pre>
+</div>
+<p>The asterisk <code>*</code>, when used with a pointer, is the "dereference" operator. It gives you the value stored at the memory address the pointer is pointing to.</p>
+<h4>Pointers and Arrays</h4>
+<p>Arrays and pointers are closely related in C. An array name is essentially a pointer to its first element.</p>
+<div class="code-example">
+<pre>int arr[] = {1, 2, 3};
+int *p = arr; // Same as int *p = &arr[0];
+
+printf("Value of first element: %d\n", *p); // 1
+printf("Value of second element: %d\n", *(p + 1)); // 2</pre>
+</div>
+`
+},
+structures: {
+title: "10. Structures and Unions",
+content: `
+<p>Structures and Unions are user-defined data types that allow you to group related variables of different data types under a single name.</p>
+<h4>Structures</h4>
+<p>A structure is a collection of variables (of different data types) under a single name. The members of a structure are stored in contiguous memory locations.</p>
+<div class="code-example">
+<pre>// Define a structure
+struct Student {
+    char name[50];
+    int roll_number;
+    float marks;
+};
+
+int main() {
+    // Declare a structure variable
+    struct Student s1;
+
+    // Access and assign values to members
+    strcpy(s1.name, "Alice");
+    s1.roll_number = 101;
+    s1.marks = 95.5;
+
+    // Print the values
+    printf("Student Name: %s\n", s1.name);
+    printf("Roll Number: %d\n", s1.roll_number);
+    printf("Marks: %.2f\n", s1.marks);
+    return 0;
+}</pre>
+</div>
+<h4>Unions</h4>
+<p>A union is similar to a structure, but all of its members share the same memory location. The size of a union is the size of its largest member. You can only access one member at a time.</p>
+`
+},
+'memory-management': {
+title: "11. Dynamic Memory Allocation",
+content: `
+<p>Dynamic memory allocation allows you to allocate memory at runtime. This is useful when you don't know the exact size of the data you need to store at compile time. The <code>&lt;stdlib.h&gt;</code> library provides functions for this.</p>
+<h4><code>malloc()</code> (Memory Allocation)</h4>
+<p>The <code>malloc()</code> function allocates a block of memory of the specified size and returns a pointer to the beginning of the block. The allocated memory is not initialized.</p>
+<div class="code-example">
+<pre>int *ptr;
+int n = 5;
+ptr = (int*) malloc(n * sizeof(int)); // Allocate memory for 5 integers
+
+if (ptr == NULL) {
+    printf("Memory allocation failed!\n");
+    return 1;
+}
+// Use the allocated memory
+// ...
+
+free(ptr); // Release the memory
+</pre>
+</div>
+<h4><code>calloc()</code> (Contiguous Allocation)</h4>
+<p>Allocates a specified number of blocks of memory and initializes all bytes to zero.</p>
+<h4><code>realloc()</code> (Re-allocation)</h4>
+<p>Changes the size of the memory block pointed to by a given pointer.</p>
+<h4><code>free()</code></h4>
+<p>Releases the allocated memory, making it available for future use. It's crucial to free memory to prevent memory leaks.</p>
+`
+},
+files: {
+title: "12. File I/O",
+content: `
+<p>File I/O (Input/Output) in C allows you to read from and write to files on your disk. The standard library provides functions for file operations within <code>&lt;stdio.h&gt;</code>.</p>
+<h4>Opening and Closing a File</h4>
+<p>To perform any operation on a file, you first need to open it. The <code>fopen()</code> function is used for this.</p>
+<div class="code-example">
+<pre>#include &lt;stdio.h&gt;
+
+int main() {
+    FILE *file_ptr;
+
+    // Open a file in write mode ("w")
+    file_ptr = fopen("example.txt", "w");
+    if (file_ptr == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    // Write to the file
+    fprintf(file_ptr, "Hello, World!");
+
+    // Close the file
+    fclose(file_ptr);
+    return 0;
+}</pre>
+</div>
+<p><strong>File Modes:</strong></p>
+<ul>
+<li><code>"r"</code>: Read mode.</li>
+<li><code>"w"</code>: Write mode. Creates a new file or overwrites an existing one.</li>
+<li><code>"a"</code>: Append mode. Opens for writing at the end of the file.</li>
+</ul>
+<h4>Reading and Writing Characters</h4>
+<p>Functions like <code>fputc()</code> and <code>fgetc()</code> can be used to write and read a single character.</p>
+`
+},
+preprocessor: {
+title: "13. C Preprocessor",
+content: `
+<p>The C preprocessor is a program that processes the source code before it is compiled. It's not part of the compiler itself. All preprocessor directives begin with a hash sign (<code>#</code>).</p>
+<h4><code>#include</code> Directive</h4>
+<p>Used to include the contents of another file into the current one. This is most often used to include standard library header files.</p>
+<div class="code-example">
+<pre>#include <stdio.h> // Includes the standard input/output library
+#include "my_header.h" // Includes a user-defined header file</pre>
+</div>
+<h4><code>#define</code> Directive</h4>
+<p>Used to define macros. A macro is a piece of code that is given a name. When the preprocessor encounters this name, it replaces it with the actual code.</p>
+<div class="code-example">
+<pre>// Define a constant
+#define PI 3.14159
+
+// Define a function-like macro
+#define ADD(a, b) (a + b)
+
+int main() {
+    float area = PI * 5 * 5;
+    int sum = ADD(10, 20);
+    return 0;
+}</pre>
+</div>
+<div class="info-box">
+<h4><code>#ifndef</code>, <code>#define</code>, <code>#endif</code></h4>
+<p>These directives are used to prevent a header file from being included multiple times in a single source file, which can cause redefinition errors. This is called an "include guard".</p>
+</div>
+`
+},
+'enums-typedef': {
+title: "14. Enums and Typedef",
+content: `
+<p>Enums and Typedef are C features that improve code readability and maintainability.</p>
+<h4>Enums (Enumerations)</h4>
+<p>An enumeration is a user-defined data type that consists of named integer constants. It makes the code more readable by assigning names to integer values.</p>
+<div class="code-example">
+<pre>// Define an enum for days of the week
+enum Weekday {
+    Sunday,    // 0
+    Monday,    // 1
+    Tuesday,   // 2
+    Wednesday, // 3
+    Thursday,  // 4
+    Friday,    // 5
+    Saturday   // 6
+};
+
+int main() {
+    enum Weekday today = Wednesday;
+    printf("Today is day number %d\n", today); // Output: 3
+    return 0;
+}</pre>
+</div>
+<h4>Typedef</h4>
+<p>The <code>typedef</code> keyword is used to create an alias (a new name) for an existing data type. This is particularly useful for creating more readable names for complex data types like structures or pointers.</p>
+<div class="code-example">
+<pre>// Alias for unsigned int
+typedef unsigned int uint;
+
+// Alias for a struct
+typedef struct {
+    char name[50];
+    int age;
+} Person;
+
+int main() {
+    uint distance = 1000;
+    Person p1;
+    strcpy(p1.name, "Bob");
+    p1.age = 45;
+    return 0;
+}</pre>
+</div>
+`
+},
+advanced: {
+title: "15. Advanced Topics & Best Practices",
+content: `
+<p>Once you have a solid grasp of the basics, you can move on to more advanced concepts and learn best practices to write better code.</p>
+<h4>Recursion</h4>
+<p>Recursion is a programming technique where a function calls itself, either directly or indirectly. It's often used to solve problems that can be broken down into smaller, self-similar sub-problems.</p>
+<div class="code-example">
+<pre>int factorial(int n) {
+    if (n == 0) {
+        return 1;
+    } else {
+        return n * factorial(n - 1);
+    }
+}
+</pre>
+</div>
+<h4>Standard Libraries</h4>
+<p>C has a rich set of standard libraries, each providing functions for different purposes (e.g., <code>math.h</code> for math functions, <code>string.h</code> for string manipulation, <code>time.h</code> for time and date functions).</p>
+<h4>Best Practices</h4>
+<ul>
+<li><strong>Comment your code:</strong> Explain what your code does.</li>
+<li><strong>Use meaningful variable names:</strong> Instead of <code>x</code>, use <code>counter</code> or <code>index</code>.</li>
+<li><strong>Break down complex problems:</strong> Use functions to make your code modular and easier to read.</li>
+<li><strong>Handle errors gracefully:</strong> Check for return values of functions like <code>malloc()</code> and <code>fopen()</code>.</li>
+<li><strong>Avoid global variables:</strong> Use them sparingly, as they can make your code harder to debug.</li>
+<li><strong>Format your code consistently:</strong> Use consistent indentation and spacing.</li>
+</ul>
+`
+}
+};
+
+const topicsList = document.getElementById('topics-list');
+const topicContentArea = document.getElementById('topic-content');
+const searchInput = document.getElementById('search-input');
+const searchResults = document.getElementById('search-results');
+const ctaButton = document.querySelector('.cta-button');
+
+// Initial load of the first topic
+window.onload = function() {
+loadTopicContent('intro');
+};
+
+topicsList.addEventListener('click', (event) => {
+const target = event.target.closest('.topic-item');
+if (target) {
+const topicId = target.getAttribute('data-topic');
+loadTopicContent(topicId);
+}
+});
+
+ctaButton.addEventListener('click', () => {
+const firstTopicItem = topicsList.querySelector('.topic-item');
+if (firstTopicItem) {
+const topicId = firstTopicItem.getAttribute('data-topic');
+loadTopicContent(topicId);
+firstTopicItem.scrollIntoView({ behavior: 'smooth' });
+}
+});
+
+
+function loadTopicContent(topicId) {
+const topic = courseContent[topicId];
+if (topic) {
+const navButtons = `
+<div class="content-navigation">
+<button class="nav-button prev-button" onclick="goToPreviousTopic()">
+<i class="fas fa-arrow-left"></i> Previous
+</button>
+<button class="nav-button next-button" onclick="goToNextTopic()">
+Next <i class="fas fa-arrow-right"></i>
+</button>
+</div>`;
+
+topicContentArea.innerHTML = `
+<h3>${topic.title}</h3>
+${topic.content}
+${navButtons}
+`;
+
+// Update active state in sidebar
+document.querySelectorAll('.topic-item').forEach(item => {
+item.classList.remove('active');
+});
+const activeItem = document.querySelector(`.topic-item[data-topic="${topicId}"]`);
+if (activeItem) {
+activeItem.classList.add('active');
+}
+}
+}
+
+function goToPreviousTopic() {
+const currentTopicItem = document.querySelector('.topic-item.active');
+if (currentTopicItem) {
+const prevTopicItem = currentTopicItem.previousElementSibling;
+if (prevTopicItem && prevTopicItem.classList.contains('topic-item')) {
+loadTopicContent(prevTopicItem.getAttribute('data-topic'));
+}
+}
+}
+
+function goToNextTopic() {
+const currentTopicItem = document.querySelector('.topic-item.active');
+if (currentTopicItem) {
+const nextTopicItem = currentTopicItem.nextElementSibling;
+if (nextTopicItem && nextTopicItem.classList.contains('topic-item')) {
+loadTopicContent(nextTopicItem.getAttribute('data-topic'));
+}
+}
+}
+
+// Add search functionality
+searchInput.addEventListener('input', (event) => {
+const query = event.target.value.toLowerCase();
+const allTopics = Object.values(courseContent);
+const filteredTopics = allTopics.filter(topic => topic.title.toLowerCase().includes(query) || topic.content.toLowerCase().includes(query));
+
+searchResults.innerHTML = '';
+if (query.length > 0) {
+searchResults.classList.add('active');
+if (filteredTopics.length > 0) {
+filteredTopics.forEach(topic => {
+const resultItem = document.createElement('div');
+resultItem.classList.add('search-result-item');
+resultItem.textContent = topic.title;
+resultItem.onclick = () => {
+loadTopicContent(Object.keys(courseContent).find(key => courseContent[key].title === topic.title));
+searchInput.value = '';
+searchResults.classList.remove('active');
+};
+searchResults.appendChild(resultItem);
+});
+} else {
+searchResults.innerHTML = '<div class="search-result-item">No results found</div>';
+}
+} else {
+searchResults.classList.remove('active');
+}
+});
+
+document.addEventListener('click', function(event) {
+if (!event.target.closest('.search-container')) {
+searchResults.classList.remove('active');
+}
+});
+</script>
+
+</body>
+</html>

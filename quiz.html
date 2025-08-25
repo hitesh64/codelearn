@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>W3-like Quiz — Full-Stack & DevOps</title>
+<style>
+  /* ---------- W3Schools-like clean style (light by default) ---------- */
+  :root{
+    --bg:#ffffff; --panel:#f7fbff; --card:#ffffff; --muted:#6b7280; --text:#0b1220;
+    --accent:#0e7490; --accent-2:#2563eb; --good:#16a34a; --bad:#ef4444;
+    --shadow: 0 8px 24px rgba(2,6,23,0.08);
+    --radius:10px;
+    --max-width:1100px;
+    --safe-area: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+  [data-theme="dark"]{
+    --bg:#071226; --panel:#071b2a; --card:#081426; --muted:#9fb0c8; --text:#e6eef8;
+    --accent:#36c6b3; --accent-2:#60a5fa; --good:#22c55e; --bad:#fb7185;
+    --shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system, 'Segoe UI', Roboto, Helvetica, Arial;}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);}
+  a{color:var(--accent-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* page layout */
+  .page{display:flex;justify-content:center;padding:12px;padding:var(--safe-area);}
+  .shell{width:100%;max-width:var(--max-width);display:grid;grid-template-columns:260px 1fr;gap:16px;}
+  header.app-header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:var(--radius);background:linear-gradient(180deg,var(--panel),var(--card));box-shadow:var(--shadow);flex-wrap:wrap;}
+  header h1{font-size:18px;margin:0;line-height:1.2;}
+  header .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
+  button,select,input{font:inherit;min-height:36px;}
+
+  /* sidebar */
+  nav.sidebar{background:var(--panel);padding:12px;border-radius:var(--radius);box-shadow:var(--shadow);height:calc(100vh - 120px);position:sticky;top:18px;overflow:auto}
+  nav h3{margin:6px 0;color:var(--muted);font-size:13px}
+  .topic-list{display:flex;flex-direction:column;gap:8px}
+  .topic{display:flex;align-items:center;gap:8px;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.04);background:transparent;cursor:pointer;text-align:left;color:var(--text);}
+  .topic:hover{background:rgba(0,0,0,0.03)}
+  .topic.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;box-shadow:0 10px 24px rgba(14,116,144,0.12)}
+
+  .sidebar-footer{margin-top:12px;font-size:13px;color:var(--muted)}
+
+  /* main */
+  main.container{padding:12px;background:linear-gradient(180deg,var(--card),var(--panel));border-radius:var(--radius);box-shadow:var(--shadow);min-height:60vh}
+  .hero{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .hero .meta{color:var(--muted);font-size:13px}
+  .start-btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;min-height:40px;}
+
+  /* quiz card */
+  .quiz-card{margin-top:14px;padding:18px;border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
+  .q-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .q-title{font-size:18px;margin:8px 0;line-height:1.3;}
+  .q-sub{color:var(--muted);font-size:13px}
+
+  .choices{display:grid;gap:10px;margin-top:12px}
+  .choice{
+    padding:12px 14px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,0.01),transparent);
+    transition:transform .14s ease,box-shadow .14s ease,background .14s ease;
+    position:relative;overflow:hidden;color:var(--text);
+  }
+  .choice:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(2,6,23,0.08)}
+  .choice .label{font-weight:600;margin-right:8px}
+  .choice.selected::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg, rgba(99,102,241,0.06), rgba(16,185,129,0.03));border-radius:inherit;animation:pulse .42s ease}
+  @keyframes pulse{from{opacity:0.2;transform:scale(.98)}to{opacity:1;transform:none}}
+
+  .choice.correct{border-color:var(--good);background:linear-gradient(90deg, rgba(34,197,94,0.08), transparent)}
+  .choice.wrong{border-color:var(--bad);background:linear-gradient(90deg, rgba(239,68,68,0.06), transparent)}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px;flex-wrap:wrap}
+  .nav .left{display:flex;gap:8px}
+  .progress{height:10px;background:rgba(0,0,0,0.06);border-radius:999px;overflow:hidden;flex:1}
+  .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%}
+
+  /* review/results */
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{padding:10px;border-bottom:1px solid rgba(0,0,0,0.04);text-align:left;font-size:14px}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* certificate */
+  .certificate{padding:22px;border-radius:8px;text-align:center}
+
+  /* Mobile menu toggle */
+  .mobile-menu-toggle {
+    display: none;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 12px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* responsive */
+  @media (max-width: 980px) { 
+    .shell {
+      grid-template-columns: 1fr; 
+    } 
+    
+    nav.sidebar {
+      position: relative;
+      height: auto;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    
+    nav.sidebar.mobile-open {
+      max-height: 500px;
+    }
+    
+    .mobile-menu-toggle {
+      display: flex;
+    }
+    
+    header.app-header {
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+    
+    header .controls {
+      justify-content: flex-start;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .page {
+      padding: 8px;
+    }
+    
+    .shell {
+      gap: 12px;
+    }
+    
+    header.app-header {
+      padding: 12px;
+    }
+    
+    header h1 {
+      font-size: 16px;
+    }
+    
+    .hero {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .hero > div:last-child {
+      text-align: left;
+      width: 100%;
+    }
+    
+    .quiz-card {
+      padding: 14px;
+    }
+    
+    .q-title {
+      font-size: 16px;
+    }
+    
+    .choice {
+      padding: 14px 12px;
+    }
+    
+    .nav {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .nav .left {
+      justify-content: center;
+    }
+    
+    table, tbody, th, td, tr {
+      display: block;
+    }
+    
+    thead {
+      display: none;
+    }
+    
+    tr {
+      margin-bottom: 12px;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    
+    td {
+      padding: 6px;
+      position: relative;
+      padding-left: 40%;
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+    
+    td:before {
+      content: attr(data-label);
+      position: absolute;
+      left: 8px;
+      width: 35%;
+      font-weight: bold;
+      font-size: 12px;
+    }
+  }
+  
+  @media (max-width: 380px) {
+    header .controls {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .topic {
+      padding: 8px;
+      font-size: 14px;
+    }
+    
+    .choice {
+      padding: 12px 10px;
+      font-size: 14px;
+    }
+    
+    td {
+      padding-left: 45%;
+    }
+    
+    td:before {
+      width: 40%;
+    }
+  }
+  
+  /* Prevent horizontal scrolling */
+  body {
+    overflow-x: hidden;
+  }
+  
+  /* Improve touch targets */
+  button, .choice, .topic {
+    touch-action: manipulation;
+  }
+  
+  /* Better focus indicators for accessibility */
+  button:focus-visible,
+  .choice:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body data-theme="light">
+  <div class="page">
+    <div class="shell" role="application" aria-label="Quiz application">
+      <header class="app-header">
+        <div>
+          <h1>CodeLearn >>> Quiz</h1>
+          <div class="small">Practice: programming languages, databases, containers, cloud & CI/CD</div>
+        </div>
+        <div class="controls">
+          <label class="small" for="theme">Theme</label>
+          <select id="theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+          <label class="small" for="topicFilter">Filter</label>
+          <select id="topicFilter">
+            <option value="all">All</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+          <button id="startBtn" class="start-btn">Start / Continue</button>
+        </div>
+      </header>
+
+      <!-- SIDEBAR -->
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span>Show/Hide Topics</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <nav class="sidebar" id="sidebar" aria-label="Topics">
+        <h3>Topics</h3>
+        <div class="topic-list" id="topicList">
+          <!-- auto injected -->
+        </div>
+        <div class="sidebar-footer">
+          <div class="small">Choose a topic to focus on specific MCQs — e.g., Docker, Kubernetes, JavaScript, Python.</div>
+          <div style="margin-top:10px">
+            <button id="resetBtn">Reset Progress</button>
+            <button id="exportBtn">Export Answers</button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- MAIN -->
+      <main class="container" id="main">
+        <!-- content injected here -->
+        <section class="hero">
+          <div>
+            <h2>Welcome</h2>
+            <p class="meta">This practice site is modeled on W3Schools: clear, educational, mobile-first. It contains 60 questions across topics. Click a topic on the left and press <strong>Start / Continue</strong>.</p>
+          </div>
+          <div style="text-align:right;">
+            <div class="small">Questions: <strong id="totalCount">60</strong></div>
+            <div class="small" id="appliedTopic">Filter: all</div>
+          </div>
+        </section>
+        <section class="quiz-card" id="welcomeCard">
+          <h3>How to use</h3>
+          <p class="small">Select a topic, press Start. During the quiz: select an option, you'll see animated feedback. Use Prev/Next. Submit to view results and explanations. You can export answers as JSON or print a certificate.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+<script>
+/* =========================
+   Full app JS (single file)
+   ========================= */
+
+/* ---------- Question bank (60) with topics mapping ---------- */
+/* Each question includes: id, q, choices, a (answer index), topics (array), diff */
+const QBANK = [
+  {id:1, q:"What does HTML stand for?", choices:["HyperText Markup Language","Home Tool Markup Language","Hyperlink Text Management","Hyper Transfer Markup Language"], a:0, topics:["web","html"], diff:"beginner"},
+  {id:2, q:"Which tag is used to include JavaScript code?", choices:["<js>","<script>","<javascript>","<code>"], a:1, topics:["web","javascript"], diff:"beginner"},
+  {id:3, q:"Which CSS property controls text direction LTR/RTL?", choices:["direction","flow","layout","orient"], a:0, topics:["web","css"], diff:"beginner"},
+  {id:4, q:"In JS, which operator checks strict equality (no type coercion)?", choices:["=","==","===","!=="], a:2, topics:["javascript"], diff:"beginner"},
+  {id:5, q:"Which DOM method selects an element by ID?", choices:["getElementById","queryById","select('#id')","find('#id')"], a:0, topics:["web","javascript"], diff:"beginner"},
+  {id:6, q:"What does 'flex-direction: column' do?", choices:["Rows become columns","Stack children vertically","Makes items inline","Removes flex"], a:1, topics:["web","css"], diff:"beginner"},
+  {id:7, q:"Which element is semantic for main content?", choices:["<section>","<main>","<div>","<article>"], a:1, topics:["web","html"], diff:"beginner"},
+  {id:8, q:"What will console.log(typeof NaN) print?", choices:["'number'","'NaN'","'undefined'","'object'"], a:0, topics:["javascript"], diff:"beginner"},
+  {id:9, q:"Which attribute loads an image lazily?", choices:["loading='lazy'","defer='true'","lazyload='true'","async='image'"], a:0, topics:["web","performance"], diff:"beginner"},
+  {id:10,q:"Which HTTP status code means 'Not Found'?", choices:["200","301","403","404"], a:3, topics:["web","http"], diff:"beginner"},
+
+  {id:11,q:"In CSS, which selector matches .btn inside a div?", choices:["div .btn",".btn div","div>.btn","div:btn"], a:0, topics:["web","css"], diff:"intermediate"},
+  {id:12,q:"What is a closure in JavaScript?", choices:["A function bundled with its lexical environment","A way to close files","An async API","A CSS pattern"], a:0, topics:["javascript"], diff:"intermediate"},
+  {id:13,q:"Which header enables CORS from any origin?", choices:["Access-Control-Allow-Origin: *","CORS: allow-all","Allow-Origin: all","X-Allow-CORS: *"], a:0, topics:["web","security"], diff:"intermediate"},
+  {id:14,q:"Which technique optimizes images for web?", choices:["Sprite maps","Lazy loading","Responsive srcset","All of the above"], a:3, topics:["web","performance"], diff:"intermediate"},
+  {id:15,q:"Which JS feature helps avoid callback hell?", choices:["Promises","setTimeout","Callbacks","for-loops"], a:0, topics:["javascript"], diff:"intermediate"},
+  {id:16,q:"What's the purpose of a service worker?", choices:["Server rendering","Background script for caching/offline","Compile JS","Style pages"], a:1, topics:["web","pwa"], diff:"intermediate"},
+  {id:17,q:"Which layout is best for a 2D grid?", choices:["Flexbox","Grid","Table layout","Float"], a:1, topics:["web","css"], diff:"intermediate"},
+  {id:18,q:"Which function converts JSON string to object?", choices:["JSON.from","JSON.parse","JSON.stringify","JSON.toObj"], a:1, topics:["javascript"], diff:"intermediate"},
+  {id:19,q:"Which attribute makes an input required in HTML5?", choices:["required","validate","must","need"], a:0, topics:["web","html"], diff:"intermediate"},
+  {id:20,q:"What does ARIA stand for?", choices:["Accessible Rich Internet Applications","Advanced React Integration API","Automatic Rendering Interface API","Accessible React Integration Apps"], a:0, topics:["web","accessibility"], diff:"intermediate"},
+
+  {id:21,q:"What does REST stand for?", choices:["Representational State Transfer","Remote Execution of Service Tasks","Real-time Event Stream Technology","Resource Standard Transfer"], a:0, topics:["backend","api"], diff:"beginner"},
+  {id:22,q:"Which DB is relational?", choices:["MongoDB","PostgreSQL","Cassandra","Redis"], a:1, topics:["db","sql"], diff:"beginner"},
+  {id:23,q:"What's SQL JOIN used for?", choices:["Combine rows from multiple tables","Encrypt data","Scale servers","Manage users"], a:0, topics:["db","sql"], diff:"intermediate"},
+  {id:24,q:"Which HTTP method is idempotent?", choices:["POST","PATCH","PUT","CONNECT"], a:2, topics:["web","http"], diff:"intermediate"},
+  {id:25,q:"What is ACID in databases?", choices:["Atomicity, Consistency, Isolation, Durability","Availability, Consistency, Isolation, Durability","Atomicity, Concurrency, In-Memory, Durable","Auth, Cache, Index, Data"], a:0, topics:["db"], diff:"intermediate"},
+  {id:26,q:"Which index suits range queries?", choices:["Hash index","B-tree","Bitmap","Bloom filter"], a:1, topics:["db"], diff:"intermediate"},
+  {id:27,q:"What is eventual consistency?", choices:["Immediate consistency","Consistency after some time across nodes","No consistency guarantees","Strong ACID"], a:1, topics:["db","distributed"], diff:"advanced"},
+  {id:28,q:"Which pattern helps scale reads?", choices:["Write-through cache","Master-slave replication","Single DB","Polling"], a:1, topics:["db","scaling"], diff:"advanced"},
+  {id:29,q:"What's a materialized view?", choices:["A live UI dashboard","A precomputed query result stored for fast reads","A database backup","A schema migration"], a:1, topics:["db"], diff:"advanced"},
+  {id:30,q:"Which isolation level can cause phantom reads?", choices:["Serializable","Repeatable Read","Read Committed","Read Uncommitted"], a:2, topics:["db"], diff:"advanced"},
+
+  {id:31,q:"What does CI stand for?", choices:["Continuous Integration","Container Integration","Cloud Infrastructure","Code Inspection"], a:0, topics:["devops","ci/cd"], diff:"beginner"},
+  {id:32,q:"Which tool is used for containerization?", choices:["Ansible","Docker","Jenkins","Terraform"], a:1, topics:["devops","docker"], diff:"beginner"},
+  {id:33,q:"What's the purpose of Kubernetes?", choices:["Code editor","Container orchestration","Database","Monitoring"], a:1, topics:["devops","kubernetes"], diff:"intermediate"},
+  {id:34,q:"Which IaC tool uses HCL?", choices:["Chef","Puppet","Terraform","SaltStack"], a:2, topics:["devops","terraform"], diff:"intermediate"},
+  {id:35,q:"What is 'immutable infrastructure'?", choices:["Servers constantly patched","Replace rather than mutate servers","Mutable VM snapshots","Installing packages live"], a:1, topics:["devops","patterns"], diff:"intermediate"},
+  {id:36,q:"Which practice enables quick rollback?", choices:["Blue/Green deployments","Manual copying","FTP deploy","In-place edit"], a:0, topics:["devops","deployments"], diff:"intermediate"},
+  {id:37,q:"Which metric indicates restore time?", choices:["MTTR","MTBF","MTTA","MTTF"], a:0, topics:["devops","reliability"], diff:"advanced"},
+  {id:38,q:"What is canary deployment?", choices:["Deploy to all at once","Gradual rollout to subset","Deploy in sandbox only","Automatic rollback"], a:1, topics:["devops","deployments"], diff:"advanced"},
+  {id:39,q:"Which tool is for log aggregation?", choices:["Prometheus","ELK/Elastic Stack","Istio","Kustomize"], a:1, topics:["devops","logging"], diff:"advanced"},
+  {id:40,q:"Which concept prevents secrets in code?", choices:["Hardcoding","Secrets management (vaults)","Plaintext in repo","Encrypted comments"], a:1, topics:["devops","security"], diff:"advanced"},
+
+  {id:41,q:"What is backpressure in streams?", choices:["Pushing more data than consumer can handle","Compressing stream","Encrypting stream","A DB pattern"], a:0, topics:["backend","streams"], diff:"advanced"},
+  {id:42,q:"What is CSP header used for?", choices:["Content Security Policy to mitigate XSS","Cache Speed Priority","Cookie Security Protocol","Certificate Signing Policy"], a:0, topics:["web","security"], diff:"advanced"},
+  {id:43,q:"Which helps handle many short-lived TCP connections?", choices:["Round-robin DNS","LB with keepalive/connection reuse","Single server","Cron job"], a:1, topics:["backend","networking"], diff:"advanced"},
+  {id:44,q:"Which is true about PWAs?", choices:["Require native store publish","Can work offline","Only on Android","Need Java"], a:1, topics:["web","pwa"], diff:"advanced"},
+  {id:45,q:"What's a sharded database?", choices:["A DB split into horizontal partitions","A DB backup method","A cache type","A UI library"], a:0, topics:["db","sharding"], diff:"advanced"},
+  {id:46,q:"What is CQRS pattern?", choices:["Command Query Responsibility Segregation","Cache Query Read Service","Continuous Queue Replication System","Cross-Query Sync"], a:0, topics:["backend","patterns"], diff:"advanced"},
+  {id:47,q:"Which header signals a JSON response?", choices:["Content-Type: application/json","Accept: text/html","X-JSON: true","Content: json"], a:0, topics:["web","http"], diff:"intermediate"},
+  {id:48,q:"What does idempotent deployment mean?", choices:["Can apply multiple times with same result","Fails if repeated","Requires DB","Uses random ports"], a:0, topics:["devops","deployments"], diff:"intermediate"},
+  {id:49,q:"Which meta tag sets responsive viewport?", choices:["<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">","<meta responsive>","<meta device-width>","<meta mobile=yes>"], a:0, topics:["web","html"], diff:"beginner"},
+  {id:50,q:"Which header passes a bearer token?", choices:["Authorization: Bearer <token>","Auth-Token: <token>","X-Bearer: <token>","Cookie: <token>"], a:0, topics:["web","security"], diff:"intermediate"},
+  
+  // Additional questions for Python, Security, Performance, and other topics
+  {id:51,q:"Which Python data type is immutable?", choices:["List","Dictionary","Tuple","Set"], a:2, topics:["python"], diff:"beginner"},
+  {id:52,q:"What is the output of 'Hello'[1:] in Python?", choices:["'H'","'e'","'ello'","'Hello'"], a:2, topics:["python"], diff:"beginner"},
+  {id:53,q:"Which Python framework is for web development?", choices:["Django","Pandas","NumPy","Matplotlib"], a:0, topics:["python","backend"], diff:"intermediate"},
+  {id:54,q:"What does WSGI stand for in Python?", choices:["Web Server Gateway Interface","Web Standard Gateway Integration","Web Service Gateway Interface","Web Socket Gateway Interface"], a:0, topics:["python","backend"], diff:"intermediate"},
+  {id:55,q:"Which Python decorator caches function results?", choices:["@cache","@memoize","@lru_cache","@remember"], a:2, topics:["python","performance"], diff:"advanced"},
+  {id:56,q:"Which security practice prevents SQL injection?", choices:["Input validation","Using parameterized queries","Escaping user input","All of the above"], a:3, topics:["security"], diff:"intermediate"},
+  {id:57,q:"What is the purpose of HTTPS?", choices:["Encrypt data in transit","Compress data","Cache content","Minify code"], a:0, topics:["web","security"], diff:"beginner"},
+  {id:58,q:"Which header prevents clickjacking attacks?", choices:["X-Frame-Options","Content-Security-Policy","X-XSS-Protection","Strict-Transport-Security"], a:0, topics:["web","security"], diff:"intermediate"},
+  {id:59,q:"What does CDN stand for?", choices:["Content Delivery Network","Content Distribution Node","Centralized Data Network","Cached Data Network"], a:0, topics:["web","performance"], diff:"beginner"},
+  {id:60,q:"Which technique reduces page load time?", choices:["Minification","Compression","Lazy loading","All of the above"], a:3, topics:["web","performance"], diff:"intermediate"},
+];
+
+/* ---------- Topics list for left sidebar ---------- */
+const TOPICS = [
+  {id:'all', label:'All'},
+  {id:'web', label:'Web (HTML/CSS/JS)'},
+  {id:'javascript', label:'JavaScript'},
+  {id:'python', label:'Python'},
+  {id:'backend', label:'Backend'},
+  {id:'db', label:'Databases'},
+  {id:'docker', label:'Docker'},
+  {id:'kubernetes', label:'Kubernetes'},
+  {id:'devops', label:'DevOps'},
+  {id:'ci/cd', label:'CI/CD'},
+  {id:'security', label:'Security'},
+  {id:'performance', label:'Performance'}
+];
+
+/* ---------- App state ---------- */
+const STORAGE_KEY = 'w3_quiz_v1';
+let state = {
+  topic: 'all',
+  difficulty: 'all',
+  index: 0,
+  answers: {}, // id => choiceIndex
+  started: false,
+  theme: localStorage.getItem('w3_theme') || 'light'
+};
+
+/* ---------- DOM refs ---------- */
+const topicList = document.getElementById('topicList');
+const main = document.getElementById('main');
+const startBtn = document.getElementById('startBtn');
+const themeSelect = document.getElementById('theme');
+const topicFilter = document.getElementById('topicFilter');
+const totalCount = document.getElementById('totalCount');
+const appliedTopic = document.getElementById('appliedTopic');
+const resetBtn = document.getElementById('resetBtn');
+const exportBtn = document.getElementById('exportBtn');
+const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+const sidebar = document.getElementById('sidebar');
+
+/* ---------- Initialization ---------- */
+totalCount.textContent = QBANK.length;
+themeSelect.value = state.theme;
+document.body.setAttribute('data-theme', state.theme);
+
+/* load saved */
+(function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(s){ state = Object.assign(state, s); }
+  }catch(e){}
+})();
+
+/* ---------- Mobile menu toggle ---------- */
+mobileMenuToggle.addEventListener('click', () => {
+  sidebar.classList.toggle('mobile-open');
+});
+
+/* ---------- Helpers ---------- */
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function setTheme(t){ state.theme = t; localStorage.setItem('w3_theme', t); document.body.setAttribute('data-theme', t); saveState(); }
+function qlist(){
+  // build list filtered by selected topic and difficulty
+  let list = QBANK.slice();
+  if(state.topic && state.topic !== 'all'){
+    list = list.filter(q => q.topics.includes(state.topic) || q.topics.map(x=>x.toLowerCase()).includes(state.topic));
+  }
+  if(state.difficulty && state.difficulty !== 'all'){
+    list = list.filter(q => q.diff === state.difficulty);
+  }
+  return list;
+}
+function pct(done, total){ return Math.round((done/total)*100); }
+
+/* ---------- Build sidebar topics ---------- */
+function buildTopics(){
+  topicList.innerHTML = '';
+  TOPICS.forEach(t=>{
+    const btn = document.createElement('button');
+    btn.className = 'topic' + (state.topic===t.id ? ' active' : '');
+    btn.innerText = t.label;
+    btn.dataset.topic = t.id;
+    btn.addEventListener('click', ()=>{
+      state.topic = t.id; state.index=0; state.started=false; appliedTopic.innerText = 'Filter: ' + (t.label.toLowerCase()); saveState(); renderMain();
+      // update active class
+      document.querySelectorAll('.topic').forEach(x=>x.classList.remove('active'));
+      btn.classList.add('active');
+      
+      // Close mobile menu after selection
+      if (window.innerWidth <= 980) {
+        sidebar.classList.remove('mobile-open');
+      }
+    });
+    topicList.appendChild(btn);
+  });
+}
+buildTopics();
+
+/* ---------- Render main view ---------- */
+function renderMain(){
+  if(!state.started){ renderIntro(); return; }
+  renderQuestion();
+}
+
+function renderIntro(){
+  main.innerHTML = `
+    <section class="hero">
+      <div>
+        <h2>Ready to practice?</h2>
+        <p class="meta">Pick a topic from the left (or keep <strong>All</strong>) and press <strong>Start / Continue</strong>.</p>
+      </div>
+      <div style="text-align:right;">
+        <div class="small">Topic: <strong>${state.topic}</strong></div>
+        <div class="small">Difficulty: <strong>${state.difficulty || 'all'}</strong></div>
+      </div>
+    </section>
+    <section class="quiz-card" id="welcomeCard">
+      <h3>How this works</h3>
+      <p class="small">This single-page practice app lets you answer multiple-choice questions. Answers save locally, you can review them, export, or print a simple certificate when completed.</p>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="startNow" class="start-btn">Start Quiz</button>
+        <button id="reviewBtn">Review Answers</button>
+      </div>
+    </section>
+  `;
+  document.getElementById('startNow').addEventListener('click', ()=>{ state.started=true; saveState(); renderMain(); });
+  document.getElementById('reviewBtn').addEventListener('click', ()=> renderReview());
+}
+
+/* ---------- Render question ---------- */
+function renderQuestion(){
+  const list = qlist();
+  if(list.length===0){
+    main.innerHTML = `<section class="quiz-card"><h3>No questions found for this topic/difficulty</h3><p class="small">Try choosing 'All' or a different difficulty.</p></section>`;
+    return;
+  }
+  // clamp index
+  if(state.index < 0) state.index = 0;
+  if(state.index >= list.length) state.index = list.length - 1;
+
+  const q = list[state.index];
+  const selected = state.answers[q.id];
+  const progressPct = pct(Object.keys(state.answers).length, list.length);
+
+  main.innerHTML = `
+    <section class="quiz-card fade">
+      <div class="q-head">
+        <div>
+          <div class="q-sub">Topic: <strong>${state.topic === 'all' ? 'All' : state.topic}</strong> · Difficulty: <strong>${q.diff}</strong></div>
+          <div class="q-title">Q${state.index+1}. ${escapeHtml(q.q)}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="small">Answered: <strong>${Object.keys(state.answers).length}/${list.length}</strong></div>
+          <div class="small">Question ID: ${q.id}</div>
+        </div>
+      </div>
+      <div class="choices" id="choices">
+        ${q.choices.map((c,i)=>`<div class="choice ${selected===i ? 'selected' : ''}" data-i="${i}" role="button" tabindex="0"><span class="label">${String.fromCharCode(65+i)}.</span> ${escapeHtml(c)}</div>`).join('')}
+      </div>
+      <div class="nav">
+        <div class="left">
+          <button id="prevBtn" ${state.index===0 ? 'disabled' : ''}>← Prev</button>
+          <button id="nextBtn" ${state.index===list.length-1 ? 'disabled' : ''}>Next →</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="small">Progress: ${progressPct}%</div>
+          <div class="progress"><i style="width:${progressPct}%"></i></div>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="submitBtn" class="start-btn" style="min-height:36px">Submit & Review</button>
+        <button id="hintBtn">Hint</button>
+      </div>
+    </section>
+  `;
+
+  // choices
+  document.querySelectorAll('.choice').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const i = parseInt(el.dataset.i);
+      state.answers[q.id] = i;
+      saveState();
+      // update UI
+      document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');
+    });
+  });
+
+  // nav
+  document.getElementById('prevBtn').addEventListener('click', ()=>{ state.index--; saveState(); renderMain(); });
+  document.getElementById('nextBtn').addEventListener('click', ()=>{ state.index++; saveState(); renderMain(); });
+  document.getElementById('submitBtn').addEventListener('click', ()=> renderReview());
+  document.getElementById('hintBtn').addEventListener('click', ()=> alert('Hint: The answer is usually the most precise option.'));
+}
+
+/* ---------- Render review/results ---------- */
+function renderReview(){
+  const list = qlist();
+  const correct = list.filter(q=> state.answers[q.id] === q.a).length;
+  const score = pct(correct, list.length);
+  const certEarned = score >= 70;
+
+  main.innerHTML = `
+    <section class="quiz-card">
+      <h2>Review Answers</h2>
+      <p class="small">You answered <strong>${correct}/${list.length}</strong> correctly (${score}%).</p>
+      <div class="nav">
+        <div class="left">
+          <button id="backToQuiz">Back to Quiz</button>
+          <button id="printCert" ${certEarned ? '' : 'disabled'}>Print Certificate</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="small">Score: ${score}%</div>
+          <div class="progress"><i style="width:${score}%"></i></div>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Question</th>
+            <th>Your Answer</th>
+            <th>Correct</th>
+            <th>Topic</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map(q=>{
+            const ans = state.answers[q.id];
+            const correct = ans === q.a;
+            return `<tr>
+              <td>${q.id}</td>
+              <td>${escapeHtml(q.q)}</td>
+              <td class="${correct ? 'good' : 'bad'}">${ans!==undefined ? escapeHtml(q.choices[ans]) : '—'}</td>
+              <td>${escapeHtml(q.choices[q.a])}</td>
+              <td>${q.topics.join(', ')}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </section>
+  `;
+
+  if(certEarned){
+    const cert = document.createElement('section');
+    cert.className = 'quiz-card certificate';
+    cert.innerHTML = `
+      <h2>🎉 Certificate of Completion</h2>
+      <p>You scored ${score}% on the ${state.topic} quiz.</p>
+      <p class="small">Print this page or save as PDF.</p>
+    `;
+    main.insertBefore(cert, main.firstChild);
+  }
+
+  document.getElementById('backToQuiz').addEventListener('click', ()=>{ state.started=true; saveState(); renderMain(); });
+  document.getElementById('printCert').addEventListener('click', ()=>{ window.print(); });
+}
+
+/* ---------- Event listeners ---------- */
+startBtn.addEventListener('click', ()=>{ state.started=true; saveState(); renderMain(); });
+themeSelect.addEventListener('change', (e)=>{ setTheme(e.target.value); });
+topicFilter.addEventListener('change', (e)=>{ state.difficulty = e.target.value; saveState(); renderMain(); });
+resetBtn.addEventListener('click', ()=>{ if(confirm('Reset all progress?')){ state.answers = {}; state.index=0; saveState(); renderMain(); } });
+exportBtn.addEventListener('click', ()=>{
+  const data = JSON.stringify(state.answers, null, 2);
+  const blob = new Blob([data], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'quiz-answers.json';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+/* ---------- Util: escape HTML ---------- */
+function escapeHtml(unsafe) {
+  if (typeof unsafe !== 'string') return unsafe;
+  return unsafe.replace(/[&<"']/g, m => ({ '&': '&amp;', '<': '&lt;', '"': '&quot;', "'": '&#039;' })[m]);
+}
+
+/* ---------- Initial render ---------- */
+renderMain();
+</script>
+</body>
+</html>

@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust Learning Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      /* --- General & Typography --- */
+      * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f8fa 0%, #e6f0f7 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Header --- */
+header {
+    background: linear-gradient(135deg, #DE542D 0%, #F18B6B 100%);
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 28px;
+}
+
+.logo h1 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.search-container {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+    max-width: 400px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 5px 15px;
+    width: 100%;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    padding: 8px;
+    width: 100%;
+    font-size: 14px;
+    background: transparent;
+}
+
+.search-bar button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #DE542D;
+}
+
+.search-results {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 101;
+}
+
+.search-results.active {
+    display: block;
+}
+
+.search-result-item {
+    padding: 12px 20px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-result-item:hover {
+    background: #f0f8ff;
+}
+
+/* --- Hero Section --- */
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+    background: white;
+    margin-bottom: 25px;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.hero h2 {
+    font-size: 28px;
+    color: #DE542D;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto 20px;
+}
+
+.cta-button {
+    background: #FFD43B;
+    color: #333;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+    background: #FFC107;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Main Content Layout --- */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    order: 2;
+}
+
+.sidebar h3 {
+    color: #DE542D;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topics-list {
+    list-style: none;
+    max-height: 450px;
+    overflow-y: auto;
+}
+
+.topic-item {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topic-item:hover {
+    background: #e9f0f7;
+}
+
+.topic-item.active {
+    background: #DE542D;
+    color: white;
+}
+
+.topic-item i {
+    font-size: 16px;
+}
+
+/* --- Content Area --- */
+.content-area {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    order: 1;
+}
+
+.topic-content h3 {
+    color: #DE542D;
+    margin-bottom: 15px;
+    font-size: 22px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.topic-content h4 {
+    color: #DE542D;
+    margin-bottom: 10px;
+    margin-top: 20px;
+}
+
+.topic-content p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.code-example {
+    background: #272822;
+    color: #f8f8f2;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+}
+
+.code-example pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.info-box {
+    background: #fff0e9;
+    border-left: 4px solid #F18B6B;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 0 8px 8px 0;
+}
+
+.info-box h4 {
+    color: #DE542D;
+    margin-bottom: 10px;
+}
+
+.content-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.nav-button {
+    background: #f0f0f0;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.nav-button:hover {
+    background: #e0e0e0;
+}
+
+.nav-button:disabled {
+    background: #e9ecef;
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+.nav-button.next {
+    background: #DE542D;
+    color: white;
+}
+
+.nav-button.next:hover {
+    background: #F18B6B;
+}
+
+.nav-button.next:disabled {
+    background: #e6b2a0;
+    color: #ffffff;
+    cursor: not-allowed;
+}
+
+/* --- Footer --- */
+footer {
+    background: #333;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 20px;
+}
+
+.copyright {
+    color: #999;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+/* --- Responsive Styles --- */
+@media (min-width: 768px) {
+    .header-content {
+        flex-wrap: nowrap;
+    }
+    .logo h1 {
+        font-size: 24px;
+    }
+    .hero {
+        padding: 50px 0;
+    }
+    .hero h2 {
+        font-size: 32px;
+    }
+    .hero p {
+        font-size: 18px;
+    }
+    .main-content {
+        flex-direction: row;
+    }
+    .sidebar {
+        flex: 0 0 280px;
+        order: 1;
+    }
+    .content-area {
+        flex: 1;
+        order: 2;
+    }
+}
+
+@media (max-width: 767px) {
+    .header-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .logo {
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+    .search-container {
+        min-width: 100%;
+    }
+    .hero h2 {
+        font-size: 24px;
+    }
+    .topic-content h3 {
+        font-size: 20px;
+    }
+    .content-navigation {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .nav-button {
+        width: 100%;
+        justify-content: center;
+    }
+    .sidebar {
+        margin-top: 20px;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fa-solid fa-code"></i>
+                <h1>Rust Learning Portal</h1>
+            </div>
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search topics...">
+                    <button type="button" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+                <div class="search-results" id="search-results-list"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Start Your Rust Journey</h2>
+            <p>Dive into the world of Rust, a language for building reliable and efficient software. Explore key concepts from basics to advanced topics.</p>
+        </section>
+        
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3><i class="fa-solid fa-list-ul"></i> Topics</h3>
+                <ul class="topics-list" id="topics-list">
+                    </ul>
+            </aside>
+
+            <section class="content-area">
+                <div class="topic-content" id="topic-content">
+                    </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+            <p class="copyright">&copy; 2024 Rust Learning Portal. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data for all topics
+        const topicsData = [
+            {
+                id: 'intro',
+                title: '1. Introduction to Rust',
+                icon: 'fa-solid fa-book-open',
+                content: `
+                    <h4>What is Rust & Why Rust?</h4>
+                    <p>Rust is a statically-typed, compiled systems programming language focused on safety, performance, and concurrency. It provides memory safety without a garbage collector by using a concept called **ownership**.</p>
+                    <h4>Features</h4>
+                    <ul>
+                        <li><strong>Memory Safety:</strong> Rust's compiler prevents common memory errors like null pointers and dangling references.</li>
+                        <li><strong>Zero-Cost Abstractions:</strong> Abstractions like generics and traits are compiled to code with no runtime overhead.</li>
+                        <li><strong>Concurrency:</strong> Rust's ownership model and type system prevent data races, making concurrent programming safe and easy.</li>
+                    </ul>
+                    <h4>Installation and Tooling</h4>
+                    <p>Installing Rust is straightforward with <code>rustup</code>. The Rust toolchain includes <code>rustc</code> (the compiler) and <code>cargo</code> (the build system and package manager).</p>
+                    <div class="code-example"><pre># Install rustup
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+# Verify installation
+rustc --version
+cargo --version</pre></div>
+                    <h4>Your First Program: "Hello, World!"</h4>
+                    <p>We'll use Cargo to create a new project. This sets up a standard project structure.</p>
+                    <div class="code-example"><pre># Create a new project
+cargo new hello_rust
+
+# Navigate to the project directory
+cd hello_rust
+
+# Run the program
+cargo run</pre></div>
+                    <p>The <code>main.rs</code> file will contain the entry point code.</p>
+                    <div class="code-example"><pre>fn main() {
+    println!("Hello, world!");
+}</pre></div>
+                    <p><code>println!</code> is a macro that prints text to the console, and <code>fn main()</code> is the main function where execution begins.</p>
+                `
+            },
+            {
+                id: 'basics',
+                title: '2. Rust Basics',
+                icon: 'fa-solid fa-cube',
+                content: `
+                    <h4>Variables & Mutability</h4>
+                    <p>By default, variables are **immutable** in Rust. Use the <code>mut</code> keyword to make a variable mutable.</p>
+                    <div class="code-example"><pre>let x = 5; // Immutable
+let mut y = 10; // Mutable
+y = 20; // This is allowed
+// x = 6; // This would cause a compile-time error</pre></div>
+                    <h4>Constants (const, static)</h4>
+                    <p>Constants are always immutable and are declared with the <code>const</code> keyword. Their type must be explicitly annotated. They are a little different from static variables.</p>
+                    <div class="code-example"><pre>const MAX_POINTS: u32 = 100_000;
+static GREETING: &str = "Hello, Rust!";</pre></div>
+                    <h4>Data Types</h4>
+                    <p>Rust is a statically-typed language, but it can often infer types. Data types are categorized into scalar and compound types.</p>
+                    <h5>Scalar Types</h5>
+                    <ul>
+                        <li><strong>Integers:</strong> <code>i8</code>, <code>i16</code>, <code>i32</code> (default), <code>i64</code>, <code>i128</code> for signed integers, and <code>u8</code>, <code>u16</code>, etc., for unsigned.</li>
+                        <li><strong>Floating-Point:</strong> <code>f64</code> (default) and <code>f32</code>.</li>
+                        <li><strong>Booleans:</strong> <code>bool</code>, which can be <code>true</code> or <code>false</code>.</li>
+                        <li><strong>Characters:</strong> <code>char</code>, representing a single Unicode scalar value, defined with single quotes.</li>
+                    </ul>
+                    <h5>Compound Types</h5>
+                    <ul>
+                        <li><strong>Tuples:</strong> A way to group values of different types. They have a fixed length.</li>
+                        <div class="code-example"><pre>let tup: (i32, f64, u8) = (500, 6.4, 1);
+let (x, y, z) = tup; // Destructuring
+println!("The value of y is: {}", y);</pre></div>
+                        <li><strong>Arrays:</strong> A collection of values of the same type, with a fixed size.</li>
+                        <div class="code-example"><pre>let a = [1, 2, 3, 4, 5];
+let first = a[0];</pre></div>
+                    </ul>
+                    <h4>Shadowing</h4>
+                    <p>You can declare a new variable with the same name as a previous one, which "shadows" the previous variable. This allows you to change the type or mutability of a variable.</p>
+                    <div class="code-example"><pre>let x = 5;
+let x = x + 1; // x is now 6
+let x = "hello"; // x is now a string</pre></div>
+                `
+            },
+            {
+                id: 'control-flow',
+                title: '3. Control Flow',
+                icon: 'fa-solid fa-arrow-right-arrow-left',
+                content: `
+                    <h4>If and If-Else Expressions</h4>
+                    <p><code>if</code> blocks are expressions, meaning they return a value. The conditions must be a <code>bool</code>.</p>
+                    <div class="code-example"><pre>let number = 3;
+if number < 5 {
+    println!("condition was true");
+} else {
+    println!("condition was false");
+}
+let condition = true;
+let number = if condition { 5 } else { 6 };</pre></div>
+                    <h4>Loops (loop, while, for)</h4>
+                    <ul>
+                        <li><code>loop</code>: An infinite loop that you can break out of with the <code>break</code> keyword.</li>
+                        <div class="code-example"><pre>let mut counter = 0;
+loop {
+    counter += 1;
+    if counter == 10 {
+        break;
+    }
+}</pre></div>
+                        <li><code>while</code>: A loop that continues as long as a condition is true.</li>
+                        <div class="code-example"><pre>let mut number = 3;
+while number != 0 {
+    println!("{}", number);
+    number -= 1;
+}</pre></div>
+                        <li><code>for</code>: The most common loop, used to iterate over a collection.</li>
+                        <div class="code-example"><pre>let a = [10, 20, 30, 40, 50];
+for element in a.iter() {
+    println!("The value is: {}", element);
+}
+// For a range
+for number in 1..4 {
+    println!("{}", number);
+}</pre></div>
+                    </ul>
+                    <h4>Pattern Matching (match)</h4>
+                    <p>The <code>match</code> expression is a powerful control flow operator that allows you to compare a value against a series of patterns.</p>
+                    <div class="code-example"><pre>enum Coin { Penny, Nickel, Dime, Quarter }
+fn value_in_cents(coin: Coin) -> u8 {
+    match coin {
+        Coin::Penny => 1,
+        Coin::Nickel => 5,
+        Coin::Dime => 10,
+        Coin::Quarter => 25,
+    }
+}</pre></div>
+                    <p><code>if let</code> and <code>while let</code> expressions are a more concise way to handle a single pattern match.</p>
+                    <div class="code-example"><pre>let some_u8_value = Some(0u8);
+if let Some(3) = some_u8_value {
+    println!("three");
+} else {
+    println!("not three");
+}</pre></div>
+                `
+            },
+            {
+                id: 'functions',
+                title: '4. Functions',
+                icon: 'fa-solid fa-gears',
+                content: `
+                    <h4>Defining and Calling Functions</h4>
+                    <p>Functions are declared with the <code>fn</code> keyword. Rust uses snake case for function names.</p>
+                    <div class="code-example"><pre>fn main() {
+    print_labeled_measurement(5, 'h');
+}
+
+fn print_labeled_measurement(value: i32, unit: char) {
+    println!("The measurement is: {}{}", value, unit);
+}</pre></div>
+                    <h4>Parameters & Return Values</h4>
+                    <p>You must declare the type of each parameter. The return type is declared with <code>-></code>. The last expression in the function is the return value without a semicolon.</p>
+                    <div class="code-example"><pre>fn five() -> i32 {
+    5
+}
+fn plus_one(x: i32) -> i32 {
+    x + 1
+}</pre></div>
+                    <h4>Expressions vs Statements</h4>
+                    <p><strong>Statements</strong> are instructions that perform an action but do not return a value. <strong>Expressions</strong> evaluate to a value. Blocks with curly braces are expressions.</p>
+                    <div class="code-example"><pre>let y = {
+    let x = 3;
+    x + 1 // This is an expression, notice no semicolon
+};
+println!("The value of y is: {}", y); // y is 4</pre></div>
+                    <h4>Diverging Functions (! type)</h4>
+                    <p>A diverging function never returns. Its return type is noted as <code>!</code>. Examples include the <code>panic!</code> macro and infinite loops.</p>
+                    <div class="code-example"><pre>fn forever() -> ! {
+    loop {
+        // ...
+    }
+}</pre></div>
+                `
+            },
+            {
+                id: 'ownership-borrowing',
+                title: '5. Ownership & Borrowing',
+                icon: 'fa-solid fa-handshake',
+                content: `
+                    <p>This is Rust's most unique feature. It's a set of rules that governs how a program manages memory, providing memory safety without a garbage collector.</p>
+                    <h4>The Rules of Ownership</h4>
+                    <ul>
+                        <li>Each value has a variable that is its **owner**.</li>
+                        <li>There can only be **one owner** at a time.</li>
+                        <li>When the owner goes out of scope, the value is dropped.</li>
+                    </ul>
+                    <h4>Move Semantics</h4>
+                    <p>For types stored on the heap (like <code>String</code>), when you assign one variable to another, the ownership is **moved**. The old variable is no longer valid.</p>
+                    <div class="code-example"><pre>let s1 = String::from("hello");
+let s2 = s1; // Ownership moves from s1 to s2
+// println!("{}", s1); // This would cause a compile-time error!</pre></div>
+                    <h4>Borrowing (&, &mut)</h4>
+                    <p>Instead of moving ownership, you can create a **reference** to a value. This is called borrowing. References are immutable by default.</p>
+                    <div class="code-example"><pre>let s1 = String::from("hello");
+let len = calculate_length(&s1); // &s1 is an immutable reference
+println!("The length of '{}' is {}.", s1, len);
+fn calculate_length(s: &String) -> usize {
+    s.len()
+}</pre></div>
+                    <p>Use <code>&mut</code> to create a **mutable reference**, which allows you to modify the borrowed value.</p>
+                    <div class="code-example"><pre>let mut s = String::from("hello");
+change(&mut s);
+fn change(some_string: &mut String) {
+    some_string.push_str(", world");
+}</pre></div>
+                    <p>There can be multiple immutable references to a value at a time, but only **one mutable reference** at a time.</p>
+                    <h4>Lifetimes</h4>
+                    <p>Lifetimes are a feature that helps the compiler ensure all borrows are valid. They ensure that a reference does not outlive its owner.</p>
+                `
+            },
+            {
+                id: 'data-structures',
+                title: '6. Data Structures',
+                icon: 'fa-solid fa-list-check',
+                content: `
+                    <h4>Strings (String, &str)</h4>
+                    <p>Rust has two main string types: <code>String</code>, a growable, owned, heap-allocated string, and <code>&str</code> (string slice), an immutable, borrowed reference to a string.</p>
+                    <div class="code-example"><pre>let mut s = String::from("hello");
+s.push_str(", world!");
+let hello_slice: &str = &s[0..5];</pre></div>
+                    <h4>Vectors (Vec<T>)</h4>
+                    <p>A growable array. It is a generic type, so <code><T></code> means it can hold any type of value, but all elements must be of the same type.</p>
+                    <div class="code-example"><pre>let mut v: Vec<i32> = Vec::new();
+v.push(5);
+let third_element = &v[2]; // Will panic if index is out of bounds
+let third: Option<&i32> = v.get(2); // Safer way, returns Option</pre></div>
+                    <h4>Slices (&[T])</h4>
+                    <p>A slice is a reference to a contiguous sequence of elements in a collection, such as a string or a vector.</p>
+                    <div class="code-example"><pre>let a = [1, 2, 3, 4, 5];
+let slice = &a[1..3];</pre></div>
+                    <h4>HashMap (std::collections::HashMap)</h4>
+                    <p>A hash map stores key-value pairs. Keys must be of a single type and values of another single type.</p>
+                    <div class="code-example"><pre>use std::collections::HashMap;
+let mut scores = HashMap::new();
+scores.insert(String::from("Blue"), 10);
+let team_name = String::from("Blue");
+let score = scores.get(&team_name);</pre></div>
+                    <h4>Structs</h4>
+                    <p>Structs are custom data types that let you name and package together multiple related values. There are three types of structs.</p>
+                    <ul>
+                        <li><strong>Named Structs:</strong> Each field has a name and a type.</li>
+                        <div class="code-example"><pre>struct User {
+    username: String,
+    email: String,
+    active: bool,
+}</pre></div>
+                        <li><strong>Tuple Structs:</strong> Like tuples, but with a name.</li>
+                        <div class="code-example"><pre>struct Color(i32, i32, i32);</pre></div>
+                        <li><strong>Unit Structs:</strong> Have no fields and are useful for traits.</li>
+                        <div class="code-example"><pre>struct AlwaysEqual;</pre></div>
+                    </ul>
+                    <h4>Enums & Pattern Matching</h4>
+                    <p>Enums allow you to define a type by enumerating its possible variants. They are often used with <code>match</code> expressions.</p>
+                    <div class="code-example"><pre>enum Message {
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+}
+let m = Message::Write(String::from("hello"));
+// Use match to handle the different variants
+match m {
+    Message::Quit => {},
+    Message::Move { x, y } => {},
+    Message::Write(text) => println!("{}", text),
+}</pre></div>
+                    <h4>Option and Result Types</h4>
+                    <p>The <code>Option<T></code> enum handles the possible absence of a value (<code>Some(T)</code> or <code>None</code>). The <code>Result<T, E></code> enum is used for error handling, representing either success (<code>Ok(T)</code>) or failure (<code>Err(E)</code>).</p>
+                `
+            },
+            {
+                id: 'error-handling',
+                title: '7. Error Handling',
+                icon: 'fa-solid fa-triangle-exclamation',
+                content: `
+                    <h4>Panic! Macro</h4>
+                    <p>The <code>panic!</code> macro causes a program to crash and print a backtrace. This is for unrecoverable errors, where the program cannot continue.</p>
+                    <div class="code-example"><pre>fn main() {
+    let v = vec![1, 2, 3];
+    v[99]; // This will panic at runtime
+}</pre></div>
+                    <h4>Result Type (Ok, Err)</h4>
+                    <p>For recoverable errors, Rust uses the <code>Result<T, E></code> enum, where <code>T</code> is the type of the success value and <code>E</code> is the type of the error value.</p>
+                    <div class="code-example"><pre>use std::fs::File;
+fn main() {
+    let f = File::open("hello.txt");
+    match f {
+        Ok(file) => println!("File opened successfully."),
+        Err(error) => panic!("Problem opening the file: {:?}", error),
+    };
+}</pre></div>
+                    <h4>Propagating Errors (? operator)</h4>
+                    <p>The <code>?</code> operator is a shortcut for error propagation. It works on functions that return a <code>Result</code> and will automatically return an <code>Err</code> if one is encountered.</p>
+                    <div class="code-example"><pre>use std::fs::File;
+use std::io::Read;
+fn read_username_from_file() -> Result<String, std::io::Error> {
+    let mut f = File::open("hello.txt")?;
+    let mut s = String::new();
+    f.read_to_string(&mut s)?;
+    Ok(s)
+}</pre></div>
+                `
+            },
+            {
+                id: 'modules-packages',
+                title: '8. Modules & Packages',
+                icon: 'fa-solid fa-box',
+                content: `
+                    <h4>Modules (mod, pub)</h4>
+                    <p>Modules are used to organize code within a crate. They form a tree structure, allowing you to control privacy. By default, everything is private. Use the <code>pub</code> keyword to make items public.</p>
+                    <div class="code-example"><pre>mod a_module {
+    fn a_private_function() { /* ... */ }
+    pub fn a_public_function() { /* ... */ }
+}</pre></div>
+                    <h4>Crates & Libraries</h4>
+                    <p>A **crate** is a compilation unit in Rust. A binary crate is an executable program, and a library crate produces a library that can be used by other projects. <code>Cargo.toml</code> is the manifest file for a project.</p>
+                    <h4>Cargo.toml & Dependencies</h4>
+                    <p>The <code>Cargo.toml</code> file manages a project's dependencies and metadata.</p>
+                    <div class="code-example"><pre>[package]
+name = "my_project"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rand = "0.8.3" # An external crate</pre></div>
+                `
+            },
+            {
+                id: 'traits-generics',
+                title: '9. Traits & Generics',
+                icon: 'fa-solid fa-puzzle-piece',
+                content: `
+                    <h4>Defining and Implementing Traits</h4>
+                    <p>A **trait** is a language feature that tells the Rust compiler about functionality a certain type has and can share with other types. You can think of them as interfaces in other languages.</p>
+                    <div class="code-example"><pre>pub trait Summary {
+    fn summarize(&self) -> String;
+}
+pub struct NewsArticle {
+    pub headline: String,
+}
+impl Summary for NewsArticle {
+    fn summarize(&self) -> String {
+        format!("A new article: {}", self.headline)
+    }
+}</pre></div>
+                    <h4>Trait Bounds (impl Trait, where)</h4>
+                    <p>You can use trait bounds to specify that a generic type must implement a specific trait. This is a powerful way to write flexible and reusable code.</p>
+                    <div class="code-example"><pre>// <code>impl Trait</code> syntax for a simple trait bound
+fn notify(item: &impl Summary) {
+    println!("Breaking news! {}", item.summarize());
+}
+// <code>where</code> clause for more complex bounds
+fn some_function<T, U>(t: &T, u: &U) -> i32
+    where T: Display + Clone,
+          U: Clone + Debug
+{
+    // ...
+}</pre></div>
+                    <h4>Generics</h4>
+                    <p>Generics allow you to write code that works with different data types without duplicating code. They can be used in functions, structs, and enums.</p>
+                    <div class="code-example"><pre>fn largest<T: PartialOrd>(list: &[T]) -> &T {
+    let mut largest = &list[0];
+    for item in list.iter() {
+        if item > largest {
+            largest = item;
+        }
+    }
+    largest
+}</pre></div>
+                `
+            },
+            {
+                id: 'memory-management',
+                title: '10. Memory Management',
+                icon: 'fa-solid fa-memory',
+                content: `
+                    <h4>Stack vs Heap</h4>
+                    <p>The **stack** stores values in a last-in, first-out manner and is very fast. The **heap** is less organized and is used for dynamic memory allocation. Ownership rules manage values on the heap.</p>
+                    <h4>Smart Pointers</h4>
+                    <p>Smart pointers are data structures that act like pointers but have additional metadata or capabilities. They often own the data they point to.</p>
+                    <ul>
+                        <li><strong>Box<T>:</strong> Used for heap allocation. When a <code>Box</code> goes out of scope, the memory it points to is automatically freed.</li>
+                        <div class="code-example"><pre>let b = Box::new(5);
+println!("b = {}", b);</pre></div>
+                        <li><strong>Rc<T> (Reference Counting):</strong> Allows multiple owners for a value on the heap. When the last owner is dropped, the value is cleaned up.</li>
+                        <li><strong>Arc<T> (Atomic Reference Counting):</strong> A thread-safe version of <code>Rc<T></code> for use in concurrent programming.</li>
+                        <li><strong>RefCell<T>, Cell<T> (Interior Mutability):</strong> Allows you to mutate data behind an immutable reference, which can be useful in specific scenarios.</li>
+                    </ul>
+                    <h4>Deref & Drop Traits</h4>
+                    <p>The <code>Deref</code> trait allows a smart pointer to be treated like a regular reference (dereferencing). The <code>Drop</code> trait lets you customize what happens when a value goes out of scope.</p>
+                `
+            },
+            {
+                id: 'collections-iterators',
+                title: '11. Collections & Iterators',
+                icon: 'fa-solid fa-layer-group',
+                content: `
+                    <h4>Iterators & for loops</h4>
+                    <p>In Rust, iterators are lazy, meaning they don't do anything until you call a method that consumes them. The <code>for</code> loop is a convenience for consuming an iterator.</p>
+                    <div class="code-example"><pre>let v = vec![1, 2, 3];
+for val in v.iter() {
+    println!("Got: {}", val);
+}
+// <code>v.iter_mut()</code> gives mutable references
+// <code>v.into_iter()</code> takes ownership</pre></div>
+                    <h4>Iterator Adaptors</h4>
+                    <p>These are methods that transform an iterator into a new one. Examples include <code>map</code>, <code>filter</code>, and <code>collect</code>.</p>
+                    <div class="code-example"><pre>let v1 = vec![1, 2, 3];
+let v2: Vec<_> = v1.iter().map(|x| x + 1).collect();
+println!("{:?}", v2); // Prints [2, 3, 4]</pre></div>
+                    <h4>Closures</h4>
+                    <p>A closure is a function that can capture values from the scope in which it's defined. They are often used with iterators.</p>
+                    <div class="code-example"><pre>let num = 5;
+let add_num = |x| x + num;
+let result = add_num(10); // result is 15</pre></div>
+                `
+            },
+            {
+                id: 'concurrency',
+                title: '12. Concurrency in Rust',
+                icon: 'fa-solid fa-shuffle',
+                content: `
+                    <p>Rust's ownership and type system prevent data races at compile time, making concurrent programming much safer.</p>
+                    <h4>Threads (std::thread)</h4>
+                    <p>You can spawn a new thread to run code concurrently with the <code>std::thread::spawn</code> function.</p>
+                    <div class="code-example"><pre>use std::thread;
+let handle = thread::spawn(|| {
+    for i in 1..10 {
+        println!("hi number {} from the spawned thread!", i);
+    }
+});
+handle.join().unwrap();</pre></div>
+                    <h4>Channels (mpsc)</h4>
+                    <p>Message passing concurrency allows threads to communicate by sending messages to each other. <code>mpsc</code> stands for "multiple producer, single consumer."</p>
+                    <div class="code-example"><pre>use std::sync::mpsc;
+use std::thread;
+let (tx, rx) = mpsc::channel();
+thread::spawn(move || {
+    tx.send("hello from a thread").unwrap();
+});
+let received = rx.recv().unwrap();
+println!("Got: {}", received);</pre></div>
+                    <h4>Shared State Concurrency</h4>
+                    <p>Rust's **Mutex** (Mutual Exclusion) ensures that only one thread can access data at a time. The <code>RwLock</code> allows multiple readers or a single writer.</p>
+                    <div class="code-example"><pre>use std::sync::{Arc, Mutex};
+use std::thread;
+let counter = Arc::new(Mutex::new(0));
+let mut handles = vec![];
+for _ in 0..10 {
+    let counter = Arc::clone(&counter);
+    let handle = thread::spawn(move || {
+        let mut num = counter.lock().unwrap();
+        *num += 1;
+    });
+    handles.push(handle);
+}</pre></div>
+                    <h4>Async Programming</h4>
+                    <p>Rust's <code>async/await</code> syntax allows for writing asynchronous code that looks synchronous. It works with an executor, like Tokio or <code>async-std</code>.</p>
+                    <div class="code-example"><pre>// An async function
+async fn do_something() {
+    // ...
+}
+#[tokio::main]
+async fn main() {
+    do_something().await;
+}</pre></div>
+                `
+            },
+            {
+                id: 'macros',
+                title: '13. Macros & Metaprogramming',
+                icon: 'fa-solid fa-code-merge',
+                content: `
+                    <p>Macros allow you to write code that writes other code. This is useful for reducing boilerplate and creating powerful, domain-specific features.</p>
+                    <h4>Declarative Macros (macro_rules!)</h4>
+                    <p>These macros are a form of pattern-matching and replacement. They are used to create syntax that looks like function calls but expands to different code at compile time.</p>
+                    <div class="code-example"><pre>// A simple <code>vec!</code> macro implementation
+#[macro_export]
+macro_rules! my_vec {
+    ($($x:expr),*) => {
+        {
+            let mut temp_vec = Vec::new();
+            $(
+                temp_vec.push($x);
+            )*
+            temp_vec
+        }
+    };
+}</pre></div>
+                    <h4>Procedural Macros</h4>
+                    <p>Procedural macros are more powerful and complex. They are Rust functions that operate on an abstract syntax tree (AST) of the code they are applied to. They come in three types: **derive**, **attribute**, and **function-like** macros.</p>
+                    <ul>
+                        <li><strong>Derive Macros:</strong> Automatically generate code for traits (e.g., <code>#[derive(Debug)]</code>).</li>
+                        <li><strong>Attribute Macros:</strong> Attach to items like functions or structs (e.g., <code>#[test]</code>).</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'unsafe-rust',
+                title: '14. Unsafe Rust',
+                icon: 'fa-solid fa-radiation',
+                content: `
+                    <p>Unsafe Rust is a superset of Rust that allows you to do five things that the compiler won't check for memory safety. It's a powerful tool but should be used with caution.</p>
+                    <h4>The five unsafe super-powers:</h4>
+                    <ol>
+                        <li>Dereference a **raw pointer** (*const, *mut).</li>
+                        <li>Call an **unsafe function** or method.</li>
+                        <li>Implement an **unsafe trait**.</li>
+                        <li>Access or modify a **mutable static variable**.</li>
+                        <li>Access fields of a **union**.</li>
+                    </ol>
+                    <h4>Raw Pointers</h4>
+                    <p>Unlike references, raw pointers can be null and are not guaranteed to point to valid memory. The compiler cannot guarantee their safety.</p>
+                    <div class="code-example"><pre>let mut num = 5;
+let r1 = &num as *const i32;
+let r2 = &mut num as *mut i32;
+unsafe {
+    println!("r1 is: {}", *r1);
+    println!("r2 is: {}", *r2);
+}</pre></div>
+                    <h4>FFI (Foreign Function Interface)</h4>
+                    <p>Unsafe code is required for calling functions from other languages, like C, in Rust. This is known as the Foreign Function Interface (FFI).</p>
+                    <div class="code-example"><pre>extern "C" {
+    fn abs(input: i32) -> i32;
+}
+fn main() {
+    unsafe {
+        println!("Absolute value of -3 is: {}", abs(-3));
+    }
+}</pre></div>
+                `
+            },
+            {
+                id: 'file-io',
+                title: '15. Rust and File I/O',
+                icon: 'fa-solid fa-file-lines',
+                content: `
+                    <p>Rust's standard library provides modules for working with files and paths in a safe and efficient way. File I/O operations often return a <code>Result</code> type to handle potential errors.</p>
+                    <h4>Reading & Writing Files</h4>
+                    <p>The <code>std::fs</code> module contains functions for file system operations. Reading a file into a <code>String</code> is a common task.</p>
+                    <div class="code-example"><pre>use std::fs;
+use std::io::{self, Write};
+fn main() -> io::Result<()> {
+    // Write to a file
+    let mut file = fs::File::create("example.txt")?;
+    file.write_all(b"Hello, world!")?;
+    
+    // Read from a file
+    let contents = fs::read_to_string("example.txt")?;
+    println!("File content: {}", contents);
+    Ok(())
+}</pre></div>
+                    <h4>Working with Paths</h4>
+                    <p>The <code>std::path</code> module provides an OS-agnostic way to handle file paths, which helps in writing portable code.</p>
+                    <div class="code-example"><pre>use std::path::Path;
+let path = Path::new("test/file.txt");
+println!("Parent directory: {:?}", path.parent());</pre></div>
+                `
+            },
+            {
+                id: 'networking',
+                title: '16. Rust Networking',
+                icon: 'fa-solid fa-network-wired',
+                content: `
+                    <p>Rust's standard library provides fundamental building blocks for networking, but for more complex tasks, community crates are used.</p>
+                    <h4>TCP & UDP Sockets (std::net)</h4>
+                    <p>The <code>std::net</code> module provides types for working with TCP and UDP streams.</p>
+                    <div class="code-example"><pre>use std::net::{TcpListener, TcpStream};
+use std::io::{self, prelude::*};
+fn handle_client(mut stream: TcpStream) {
+    let mut buffer = [0; 1024];
+    stream.read(&mut buffer).unwrap();
+    stream.write(&buffer).unwrap();
+}</pre></div>
+                    <h4>HTTP Clients (reqwest crate)</h4>
+                    <p>The <code>reqwest</code> crate is a popular, user-friendly HTTP client for making web requests.</p>
+                    <div class="code-example"><pre>// A simple GET request
+let body = reqwest::get("https://httpbin.org/get")
+    .await?
+    .text()
+    .await?;
+println!("Body:\n{}", body);</pre></div>
+                `
+            },
+            {
+                id: 'web-dev',
+                title: '17. Rust Web Development',
+                icon: 'fa-solid fa-globe',
+                content: `
+                    <p>Rust's performance and safety make it an excellent choice for building web services. The ecosystem is growing with a variety of web frameworks.</p>
+                    <h4>Web Frameworks</h4>
+                    <p>Some popular frameworks include **Actix Web**, **Axum**, and **Rocket** (Actix and Axum are commonly used for high-performance services).</p>
+                    <h4>REST API Development</h4>
+                    <p>Frameworks like Axum provide a simple, robust way to define routes and handlers for a RESTful API.</p>
+                    <div class="code-example"><pre>use axum::{routing::get, Router};
+use std::net::SocketAddr;
+#[tokio::main]
+async fn main() {
+    let app = Router::new().route("/", get(|| async { "Hello, World!" }));
+    let addr = SocketAddr::from(([127, 0, 0, 1], 3000));
+    axum::Server::bind(&addr)
+        .serve(app.into_make_service())
+        .await
+        .unwrap();
+}</pre></div>
+                `
+            },
+            {
+                id: 'testing-debugging',
+                title: '18. Testing & Debugging',
+                icon: 'fa-solid fa-vial',
+                content: `
+                    <p>Rust has built-in support for unit and integration testing via Cargo, making it easy to test your code.</p>
+                    <h4>Unit Tests (#[test])</h4>
+                    <p>Tests are functions annotated with <code>#[test]</code>. You can run them with <code>cargo test</code>.</p>
+                    <div class="code-example"><pre>#[cfg(test)]
+mod tests {
+    #[test]
+    fn it_works() {
+        assert_eq!(2 + 2, 4);
+    }
+}</pre></div>
+                    <h4>Integration Tests</h4>
+                    <p>These tests are placed in the <code>tests</code> directory and test your public API. They are useful for checking how different parts of your code work together.</p>
+                    <h4>Benchmarking (cargo bench)</h4>
+                    <p>You can write benchmarks to measure the performance of your code using the <code>cargo bench</code> command, which requires the <code>nightly</code> toolchain.</p>
+                    <h4>Logging & Debugging</h4>
+                    <p>The <code>log</code> crate, combined with a logger like <code>env_logger</code>, is the standard way to add logging to a Rust application. You can use a debugger like <code>gdb</code> or <code>lldb</code> with Rust.</p>
+                `
+            },
+            {
+                id: 'advanced',
+                title: '19. Advanced Rust Concepts',
+                icon: 'fa-solid fa-atom',
+                content: `
+                    <h4>Lifetimes in Depth</h4>
+                    <p>Lifetimes are a core concept that allows the compiler to enforce the borrow checker rules. The lifetime annotations (e.g., <code>'a</code>) describe the relationship between lifetimes of different references, ensuring they live long enough.</p>
+                    <div class="code-example"><pre>fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
+    if x.len() > y.len() {
+        x
+    } else {
+        y
+    }
+}</pre></div>
+                    <h4>PhantomData & Zero-Sized Types</h4>
+                    <p>A **PhantomData** type is a marker type used to tell the compiler that a generic parameter is "used" for ownership or lifetime purposes, even if it doesn't appear in the struct's fields.</p>
+                    <h4>Interior Mutability Pattern</h4>
+                    <p>This pattern allows you to mutate data behind an immutable reference. This is achieved using types like <code>RefCell</code> and <code>Mutex</code> and is a key concept for writing certain kinds of data structures and concurrent code.</p>
+                `
+            },
+            {
+                id: 'systems-embedded',
+                title: '20. Rust in Systems & Embedded',
+                icon: 'fa-solid fa-microchip',
+                content: `
+                    <p>Rust is an ideal language for systems and embedded development due to its low-level control, performance, and lack of a garbage collector.</p>
+                    <h4>Writing CLI Tools with Clap</h4>
+                    <p>The **Clap** crate is a powerful library for parsing command-line arguments and is widely used for building CLI tools.</p>
+                    <h4>Embedded Rust (no_std)</h4>
+                    <p>The <code>no_std</code> attribute tells the compiler to compile without linking the standard library, allowing Rust to run on bare-metal systems and microcontrollers.</p>
+                    <h4>WebAssembly with Rust</h4>
+                    <p>Rust can compile to WebAssembly (Wasm), which allows you to run high-performance code in a web browser. The <code>wasm-bindgen</code> tool simplifies the integration between Rust and JavaScript.</p>
+                `
+            },
+            {
+                id: 'projects',
+                title: '21. Projects',
+                icon: 'fa-solid fa-project-diagram',
+                content: `
+                    <p>The best way to learn is by doing! Here are some project ideas to get you started on your Rust journey, categorized by difficulty.</p>
+                    <h4>Beginner:</h4>
+                    <ul>
+                        <li><strong>CLI Calculator:</strong> A simple command-line tool that performs basic arithmetic operations.</li>
+                        <li><strong>Todo List Manager:</strong> A program that can add, remove, and list tasks, storing them in a file.</li>
+                    </ul>
+                    <h4>Intermediate:</h4>
+                    <ul>
+                        <li><strong>REST API with Actix/Axum:</strong> Build a simple web service that handles GET and POST requests.</li>
+                        <li><strong>Chat Application (TCP/WebSockets):</strong> Create a simple TCP or WebSocket-based chat server and client.</li>
+                    </ul>
+                    <h4>Advanced:</h4>
+                    <ul>
+                        <li><strong>Blockchain in Rust:</strong> Implement a simple blockchain from scratch to understand how it works.</li>
+                        <li><strong>Game Development with Bevy Engine:</strong> Start building a game using the Bevy game engine.</li>
+                        <li><strong>OS Kernel (Rust OSDev):</strong> Follow the "Writing an OS in Rust" book to build your own mini-kernel.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const topicsList = document.getElementById('topics-list');
+            const topicContentDiv = document.getElementById('topic-content');
+            const searchInput = document.getElementById('search-input');
+            const searchResultsList = document.getElementById('search-results-list');
+            const navPrevButton = document.getElementById('prev-btn');
+            const navNextButton = document.getElementById('next-btn');
+
+            // Find the index of the currently active topic
+            function getCurrentTopicIndex() {
+                const currentTopicItem = document.querySelector('.topic-item.active');
+                if (currentTopicItem) {
+                    const topicId = currentTopicItem.getAttribute('data-topic');
+                    return topicsData.findIndex(topic => topic.id === topicId);
+                }
+                return -1;
+            }
+
+            // Function to load the content of a selected topic
+            function loadTopicContent(topicId) {
+                const topic = topicsData.find(t => t.id === topicId);
+                if (topic) {
+                    topicContentDiv.innerHTML = `
+                        <h3>${topic.title}</h3>
+                        ${topic.content}
+                        <div class="content-navigation" id="content-navigation">
+                            <button id="prev-btn" class="nav-button"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                            <button id="next-btn" class="nav-button next">Next <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    `;
+
+                    // Remove active class from all topics and add to the current one
+                    document.querySelectorAll('.topic-item').forEach(item => item.classList.remove('active'));
+                    const currentTopicItem = document.querySelector(`.topic-item[data-topic="${topicId}"]`);
+                    if (currentTopicItem) {
+                        currentTopicItem.classList.add('active');
+                    }
+
+                    // Update button state based on current topic's position
+                    const currentTopicIndex = getCurrentTopicIndex();
+                    const prevButton = document.getElementById('prev-btn');
+                    const nextButton = document.getElementById('next-btn');
+                    
+                    if (prevButton) {
+                        prevButton.disabled = currentTopicIndex === 0;
+                        prevButton.addEventListener('click', goToPreviousTopic);
+                    }
+                    if (nextButton) {
+                        nextButton.disabled = currentTopicIndex === topicsData.length - 1;
+                        nextButton.addEventListener('click', goToNextTopic);
+                    }
+                }
+            }
+
+            // Function to render the list of topics in the sidebar
+            function renderTopicsList(filterText = '') {
+                topicsList.innerHTML = ''; // Clear previous topics
+                const filteredTopics = topicsData.filter(topic =>
+                    topic.title.toLowerCase().includes(filterText.toLowerCase())
+                );
+
+                filteredTopics.forEach(topic => {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'topic-item';
+                    listItem.setAttribute('data-topic', topic.id);
+                    listItem.innerHTML = `<i class="${topic.icon}"></i> ${topic.title}`;
+                    topicsList.appendChild(listItem);
+
+                    listItem.addEventListener('click', () => {
+                        loadTopicContent(topic.id);
+                        searchResultsList.style.display = 'none'; // Hide search results
+                        searchInput.value = ''; // Clear search input
+                    });
+                });
+            }
+
+            // Function to handle the search input and display results
+            function handleSearch() {
+                const query = searchInput.value.toLowerCase();
+                if (query.length > 0) {
+                    const results = topicsData.filter(topic =>
+                        topic.title.toLowerCase().includes(query)
+                    );
+                    renderSearchResults(results);
+                } else {
+                    searchResultsList.innerHTML = '';
+                    searchResultsList.style.display = 'none';
+                }
+            }
+
+            // Function to render search results in a dropdown
+            function renderSearchResults(results) {
+                searchResultsList.innerHTML = '';
+                if (results.length > 0) {
+                    searchResultsList.style.display = 'block';
+                    results.forEach(topic => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'search-result-item';
+                        resultItem.textContent = topic.title;
+                        resultItem.addEventListener('click', () => {
+                            loadTopicContent(topic.id);
+                            searchResultsList.style.display = 'none';
+                            searchInput.value = '';
+                        });
+                        searchResultsList.appendChild(resultItem);
+                    });
+                } else {
+                    searchResultsList.style.display = 'none';
+                }
+            }
+
+            // Handles moving to the previous topic
+            function goToPreviousTopic() {
+                const currentTopicIndex = getCurrentTopicIndex();
+                if (currentTopicIndex > 0) {
+                    const prevTopicId = topicsData[currentTopicIndex - 1].id;
+                    loadTopicContent(prevTopicId);
+                }
+            }
+            
+            // Handles moving to the next topic
+            function goToNextTopic() {
+                const currentTopicIndex = getCurrentTopicIndex();
+                if (currentTopicIndex < topicsData.length - 1) {
+                    const nextTopicId = topicsData[currentTopicIndex + 1].id;
+                    loadTopicContent(nextTopicId);
+                }
+            }
+
+            // Initial load
+            renderTopicsList();
+            loadTopicContent('intro'); // Load the first topic by default
+
+            // Event listener for search input
+            searchInput.addEventListener('input', handleSearch);
+
+            // Hide search results when clicking outside
+            document.addEventListener('click', (event) => {
+                if (!event.target.closest('.search-container')) {
+                    searchResultsList.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

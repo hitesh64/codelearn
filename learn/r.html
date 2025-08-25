@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Learning Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      /* Global styles */
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      
+      body {
+          background: linear-gradient(135deg, #e5f5f9 0%, #d1e4eb 100%);
+          color: #333;
+          line-height: 1.6;
+          min-height: 100vh;
+      }
+      
+      .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+      }
+      
+      header {
+          background: linear-gradient(135deg, #1A5276 0%, #2980B9 100%);
+          color: white;
+          padding: 15px 0;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          position: sticky;
+          top: 0;
+          z-index: 100;
+      }
+      
+      .header-content {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 15px;
+      }
+      
+      .logo {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+      }
+      
+      .logo i {
+          font-size: 28px;
+          color: #FDFEFE;
+      }
+      
+      .logo h1 {
+          font-size: 22px;
+          font-weight: 700;
+      }
+      
+      .search-container {
+          position: relative;
+          flex: 1;
+          min-width: 250px;
+          max-width: 400px;
+      }
+      
+      .search-bar {
+          display: flex;
+          align-items: center;
+          background: rgba(255, 255, 255, 0.9);
+          border-radius: 20px;
+          padding: 5px 15px;
+          width: 100%;
+      }
+      
+      .search-bar input {
+          border: none;
+          outline: none;
+          padding: 8px;
+          width: 100%;
+          font-size: 14px;
+          background: transparent;
+      }
+      
+      .search-bar button {
+          background: transparent;
+          border: none;
+          cursor: pointer;
+          color: #1A5276;
+      }
+      
+      .search-results {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: white;
+          border-radius: 0 0 10px 10px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          max-height: 300px;
+          overflow-y: auto;
+          z-index: 101;
+      }
+      
+      .search-results.active {
+          display: block;
+      }
+      
+      .search-result-item {
+          padding: 12px 20px;
+          border-bottom: 1px solid #eee;
+          cursor: pointer;
+          transition: background 0.2s;
+      }
+      
+      .search-result-item:hover {
+          background: #f0f8ff;
+      }
+      
+      .hero {
+          text-align: center;
+          padding: 40px 20px;
+          background: white;
+          margin-bottom: 25px;
+          border-radius: 0 0 10px 10px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+      
+      .hero h2 {
+          font-size: 28px;
+          color: #1A5276;
+          margin-bottom: 15px;
+      }
+      
+      .hero p {
+          font-size: 16px;
+          color: #666;
+          max-width: 800px;
+          margin: 0 auto 20px;
+      }
+      
+      .cta-button {
+          background: #EB7C49;
+          color: white;
+          border: none;
+          padding: 12px 25px;
+          border-radius: 25px;
+          font-weight: 600;
+          font-size: 16px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+      }
+      
+      .cta-button:hover {
+          background: #D76D3E;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      
+      .main-content {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          margin-bottom: 30px;
+      }
+      
+      .sidebar {
+          background: white;
+          border-radius: 10px;
+          padding: 20px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+          order: 2;
+      }
+      
+      .sidebar h3 {
+          color: #1A5276;
+          margin-bottom: 15px;
+          padding-bottom: 10px;
+          border-bottom: 2px solid #f0f0f0;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+      }
+      
+      .topics-list {
+          list-style: none;
+          max-height: 450px;
+          overflow-y: auto;
+      }
+      
+      .topic-item {
+          padding: 12px 15px;
+          border-radius: 8px;
+          margin-bottom: 8px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+      }
+      
+      .topic-item:hover {
+          background: #e9f0f7;
+      }
+      
+      .topic-item.active {
+          background: #1A5276;
+          color: white;
+      }
+      
+      .topic-item i {
+          font-size: 16px;
+      }
+      
+      .content-area {
+          background: white;
+          border-radius: 10px;
+          padding: 20px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+          order: 1;
+      }
+      
+      .topic-content h3 {
+          color: #1A5276;
+          margin-bottom: 15px;
+          font-size: 22px;
+          padding-bottom: 10px;
+          border-bottom: 2px solid #f0f0f0;
+      }
+      
+      .topic-content p, .topic-content li {
+          margin-bottom: 15px;
+          color: #555;
+      }
+      
+      .code-example {
+          background: #272822;
+          color: #f8f8f2;
+          padding: 15px;
+          border-radius: 8px;
+          margin-bottom: 20px;
+          overflow-x: auto;
+          font-family: 'Courier New', monospace;
+          font-size: 14px;
+          line-height: 1.4;
+      }
+      
+      .code-example pre {
+          white-space: pre-wrap;
+      }
+      
+      .info-box {
+          background: #f0f7fa;
+          border-left: 4px solid #2980B9;
+          padding: 15px;
+          margin-bottom: 20px;
+          border-radius: 0 8px 8px 0;
+      }
+      
+      .info-box h4 {
+          color: #1A5276;
+          margin-bottom: 10px;
+      }
+      
+      .content-navigation {
+          display: flex;
+          justify-content: space-between;
+          margin-top: 25px;
+          padding-top: 15px;
+          border-top: 1px solid #eee;
+      }
+      
+      .nav-button {
+          background: #f0f0f0;
+          border: none;
+          padding: 10px 15px;
+          border-radius: 6px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          transition: all 0.2s ease;
+      }
+      
+      .nav-button:hover {
+          background: #e0e0e0;
+      }
+      
+      .nav-button.next {
+          background: #2980B9;
+          color: white;
+      }
+      
+      .nav-button.next:hover {
+          background: #1A5276;
+      }
+      
+      footer {
+          background: #333;
+          color: white;
+          padding: 30px 0;
+          text-align: center;
+          margin-top: 40px;
+      }
+      
+      .footer-content {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 20px;
+      }
+      
+      .footer-links {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 15px;
+          justify-content: center;
+      }
+      
+      .footer-links a {
+          color: #ccc;
+          text-decoration: none;
+          transition: color 0.2s ease;
+      }
+      
+      .footer-links a:hover {
+          color: white;
+      }
+      
+      .social-icons {
+          display: flex;
+          gap: 15px;
+      }
+      
+      .social-icons a {
+          color: white;
+          font-size: 20px;
+      }
+      
+      .copyright {
+          color: #999;
+          font-size: 14px;
+          margin-top: 20px;
+      }
+      
+      /* Responsive styles */
+      @media (min-width: 768px) {
+          .header-content {
+              flex-wrap: nowrap;
+          }
+          
+          .logo h1 {
+              font-size: 24px;
+          }
+          
+          .hero {
+              padding: 50px 0;
+          }
+          
+          .hero h2 {
+              font-size: 32px;
+          }
+          
+          .hero p {
+              font-size: 18px;
+          }
+          
+          .main-content {
+              flex-direction: row;
+          }
+          
+          .sidebar {
+              flex: 0 0 280px;
+              order: 1;
+          }
+          
+          .content-area {
+              flex: 1;
+              order: 2;
+          }
+      }
+      
+      @media (max-width: 767px) {
+          .header-content {
+              flex-direction: column;
+              align-items: stretch;
+          }
+          
+          .logo {
+              justify-content: center;
+              margin-bottom: 10px;
+          }
+          
+          .search-container {
+              min-width: 100%;
+          }
+          
+          .hero h2 {
+              font-size: 24px;
+          }
+          
+          .topic-content h3 {
+              font-size: 20px;
+          }
+          
+          .content-navigation {
+              flex-direction: column;
+              gap: 10px;
+          }
+          
+          .nav-button {
+              width: 100%;
+              justify-content: center;
+          }
+      }
+      
+      @media (max-width: 480px) {
+          .container {
+              padding: 0 15px;
+          }
+          
+          .hero {
+              padding: 30px 15px;
+          }
+          
+          .hero h2 {
+              font-size: 22px;
+          }
+          
+          .hero p {
+              font-size: 15px;
+          }
+          
+          .cta-button {
+              padding: 10px 20px;
+              font-size: 15px;
+          }
+          
+          .sidebar, .content-area {
+              padding: 15px;
+          }
+          
+          .footer-links {
+              flex-direction: column;
+              gap: 10px;
+          }
+      }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line">R</i>
+                    <h1>R Learning Portal</h1>
+                </div>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search tutorials & examples...">
+                        <button id="search-button"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="search-results" id="search-results">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="hero">
+            <h2>Welcome to the R Programming Portal</h2>
+            <p>R is a powerful language for statistical computing and graphics. It's widely used by data scientists and statisticians for data analysis, visualization, and modeling.</p>
+            <button class="cta-button">Explore R Basics <i class="fas fa-arrow-right"></i></button>
+        </section>
+        
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3><i class="fas fa-chart-bar"></i> R Full Course Content</h3>
+                <ul class="topics-list" id="topics-list">
+                    <li class="topic-item active" data-topic="intro"><i class="fas fa-play-circle"></i> Introduction to R</li>
+                    <li class="topic-item" data-topic="basics"><i class="fas fa-code"></i> R Basics: Syntax & Data Types</li>
+                    <li class="topic-item" data-topic="vectors"><i class="fas fa-cube"></i> Vectors</li>
+                    <li class="topic-item" data-topic="matrices"><i class="fas fa-th-large"></i> Matrices</li>
+                    <li class="topic-item" data-topic="arrays"><i class="fas fa-list-alt"></i> Arrays</li>
+                    <li class="topic-item" data-topic="factors"><i class="fas fa-tags"></i> Factors</li>
+                    <li class="topic-item" data-topic="dataframes"><i class="fas fa-table"></i> Data Frames</li>
+                    <li class="topic-item" data-topic="lists"><i class="fas fa-tasks"></i> Lists</li>
+                    <li class="topic-item" data-topic="control"><i class="fas fa-project-diagram"></i> Control Statements</li>
+                    <li class="topic-item" data-topic="functions"><i class="fas fa-cogs"></i> Functions</li>
+                    <li class="topic-item" data-topic="packages"><i class="fas fa-box-open"></i> Packages</li>
+                    <li class="topic-item" data-topic="files"><i class="fas fa-file"></i> File Handling</li>
+                    <li class="topic-item" data-topic="data-manip"><i class="fas fa-database"></i> Data Manipulation (dplyr)</li>
+                    <li class="topic-item" data-topic="data-viz"><i class="fas fa-chart-line"></i> Data Visualization (ggplot2)</li>
+                    <li class="topic-item" data-topic="stats"><i class="fas fa-calculator"></i> Statistical Analysis</li>
+                    <li class="topic-item" data-topic="modeling"><i class="fas fa-brain"></i> Linear & Logistic Regression</li>
+                    <li class="topic-item" data-topic="timeseries"><i class="fas fa-clock"></i> Time Series Analysis</li>
+                    <li class="topic-item" data-topic="machine-learning"><i class="fas fa-robot"></i> Machine Learning</li>
+                    <li class="topic-item" data-topic="shiny"><i class="fas fa-flask"></i> Interactive Apps with Shiny</li>
+                    <li class="topic-item" data-topic="projects"><i class="fas fa-laptop-code"></i> Projects & Case Studies</li>
+                </ul>
+            </aside>
+            
+            <main class="content-area">
+                <div class="topic-content" id="topic-content">
+                    </div>
+            </main>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">Home</a>
+                    <a href="#">Tutorials</a>
+                    <a href="#">Examples</a>
+                    <a href="#">References</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+                
+                <p class="copyright">© 2023 R Learning Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data for all course topics
+        const courseContent = {
+            intro: {
+                title: "Introduction to R",
+                content: `
+                    <p>R is an open-source programming language and software environment for statistical computing and graphics. It's a favorite among statisticians and data miners for developing statistical software and performing data analysis.</p>
+                    <div class="info-box"><h4>Did You Know?</h4><p>R is named partly after the first names of the two authors, Ross Ihaka and Robert Gentleman, and partly as a play on the name of S, its predecessor.</p></div>
+                    <h4>Key Features of R:</h4><ul><li>Strong statistical capabilities and a rich ecosystem of packages.</li><li>Excellent graphical and data visualization tools.</li><li>Highly extensible and flexible.</li><li>Cross-platform compatibility.</li><li>Active and vibrant community support.</li></ul>
+                    <h4>Installing R and RStudio</h4><p>While you can use R directly, RStudio is a recommended integrated development environment (IDE) that makes working with R much easier. You should install both.</p><ol><li>Install R from the official <a href="https://cran.r-project.org/" target="_blank">CRAN website</a>.</li><li>Install RStudio Desktop from the <a href="https://www.rstudio.com/products/rstudio/download/" target="_blank">RStudio website</a>.</li></ol>
+                    <div class="code-example"><pre># A simple "Hello, World!" example in R
+message("Hello, World!")
+
+# Basic arithmetic
+result <- 5 + 3
+print(result) # Output: 8
+
+# Using the built-in dataset 'mtcars'
+head(mtcars)</pre></div>
+                `
+            },
+            basics: {
+                title: "R Basics: Syntax & Data Types",
+                content: `
+                    <p>R has a simple syntax. The assignment operator is <code><-</code> (a less-than symbol followed by a hyphen), though <code>=</code> also works.</p>
+                    <h4>Variables and Basic Data Types</h4><p>R supports a variety of basic data types including numeric, integer, logical, and character.</p>
+                    <div class="code-example"><pre># Basic data types
+x <- 10.5        # numeric (double)
+y <- 10L         # integer
+z <- "Hello"     # character
+is_true <- TRUE  # logical
+is_false <- FALSE # logical
+
+# Check the type
+print(class(x))
+print(class(y))
+print(class(z))
+
+# Getting user input (using readline)
+user_input <- readline("Enter your name: ")
+message("Hello, ", user_input)</pre></div>
+                    <h4>Operators</h4><p>R supports a range of operators for arithmetic, comparison, and logical operations.</p>
+                    <div class="code-example"><pre># Arithmetic operators
+a <- 10
+b <- 3
+print(a + b)   # Addition
+print(a - b)   # Subtraction
+print(a * b)   # Multiplication
+print(a / b)   # Division
+print(a %% b)  # Modulus
+print(a ^ b)   # Exponentiation
+
+# Logical operators
+x <- TRUE
+y <- FALSE
+print(x & y)   # AND
+print(x | y)   # OR
+print(!x)      # NOT</pre></div>
+                `
+            },
+            vectors: {
+                title: "Vectors",
+                content: `
+                    <p>Vectors are the fundamental building blocks in R. They are ordered collections of elements of the same data type.</p>
+                    <h4>Creating Vectors</h4><p>Use the <code>c()</code> function to combine elements into a vector.</p>
+                    <div class="code-example"><pre># Creating numeric vectors
+numeric_vec <- c(1, 2, 3, 4, 5)
+message("Numeric vector: ", numeric_vec)
+
+# Creating character vectors
+char_vec <- c("R", "is", "awesome")
+message("Character vector: ", char_vec)
+
+# Creating a vector using a sequence
+sequence_vec <- 1:10
+message("Sequence vector: ", sequence_vec)
+
+# R will coerce different data types to a common one
+mixed_vec <- c(10, "Hello")
+message("Mixed vector: ", mixed_vec)
+message("Data type of mixed_vec: ", class(mixed_vec))</pre></div>
+                    <h4>Vector Operations and Indexing</h4><p>You can perform element-wise operations on vectors and access elements using indexing.</p>
+                    <div class="code-example"><pre># Element-wise operation
+vec1 <- c(1, 2, 3)
+vec2 <- c(4, 5, 6)
+sum_vec <- vec1 + vec2
+message("Sum of vectors: ", sum_vec)
+
+# Vector recycling
+short_vec <- c(1, 2)
+long_vec <- c(10, 20, 30, 40)
+recycled_sum <- long_vec + short_vec
+message("Sum with recycling: ", recycled_sum)
+
+# Accessing elements by index
+my_vec <- c("apple", "banana", "cherry", "date")
+message("First element: ", my_vec[1])
+message("Last element: ", my_vec[length(my_vec)])
+message("Elements 2 and 4: ", my_vec[c(2, 4)])
+
+# Accessing elements by logical indexing
+log_vec <- my_vec == "banana"
+message("Logical vector: ", log_vec)
+message("Element where condition is true: ", my_vec[log_vec])</pre></div>
+                `
+            },
+            matrices: {
+                title: "Matrices",
+                content: `
+                    <p>A matrix is a two-dimensional, rectangular data set. It can only contain elements of the same data type. A matrix is created using the <code>matrix()</code> function.</p>
+                    <h4>Creating and Inspecting Matrices</h4><p>Use <code>matrix()</code> and specify the data, number of rows, and number of columns. The data is filled by column by default.</p>
+                    <div class="code-example"><pre># Create a 3x3 matrix
+data <- c(1:9)
+mat <- matrix(data, nrow = 3, ncol = 3, byrow = FALSE)
+print("Matrix filled by column:")
+print(mat)
+
+# Create a matrix filled by row
+mat_by_row <- matrix(data, nrow = 3, ncol = 3, byrow = TRUE)
+print("Matrix filled by row:")
+print(mat_by_row)
+
+# Get dimensions
+message("Dimensions of the matrix: ", dim(mat))
+message("Number of rows: ", nrow(mat))
+message("Number of columns: ", ncol(mat))</pre></div>
+                    <h4>Matrix Operations and Indexing</h4><p>You can perform arithmetic operations and subset matrices using row and column indices.</p>
+                    <div class="code-example"><pre># Element-wise multiplication
+mat1 <- matrix(c(1, 2, 3, 4), nrow = 2)
+mat2 <- matrix(c(5, 6, 7, 8), nrow = 2)
+element_mult <- mat1 * mat2
+print("Element-wise multiplication:")
+print(element_mult)
+
+# Matrix multiplication
+# Use the %*% operator
+matrix_mult <- mat1 %*% mat2
+print("Matrix multiplication:")
+print(matrix_mult)
+
+# Accessing elements
+print("Element at row 1, col 2: ", mat[1, 2])
+print("First row: ", mat[1, ])
+print("Second column: ")
+print(mat[, 2])
+print("Sub-matrix (first 2 rows, first 2 cols):")
+print(mat[1:2, 1:2])
+
+# Naming rows and columns
+rownames(mat) <- c("r1", "r2", "r3")
+colnames(mat) <- c("c1", "c2", "c3")
+print("Matrix with names:")
+print(mat)
+print("Accessing by name:")
+print(mat["r2", "c3"])
+</pre></div>
+                `
+            },
+            arrays: {
+                title: "Arrays",
+                content: `
+                    <p>Arrays are R objects that can store data in more than two dimensions. They are created using the <code>array()</code> function.</p>
+                    <h4>Creating and Manipulating Arrays</h4><p>An array must contain elements of the same data type. The dimension vector specifies the size of each dimension.</p>
+                    <div class="code-example"><pre># Create an array with 3 dimensions
+data <- c(1:24)
+dim_vector <- c(2, 3, 4) # 2 rows, 3 columns, 4 matrices
+my_array <- array(data, dim = dim_vector)
+print("A 3D array:")
+print(my_array)
+
+# Accessing elements in an array
+# [row, column, matrix]
+print("Element at [1, 2, 3]: ", my_array[1, 2, 3])
+print("Second matrix:")
+print(my_array[,,2])
+
+# Slicing the array
+print("Slice of the array:")
+print(my_array[1, 2, ]) # Row 1, Col 2 across all matrices
+
+# Naming dimensions
+dimnames(my_array) <- list(
+  c("row1", "row2"),
+  c("col1", "col2", "col3"),
+  c("mat1", "mat2", "mat3", "mat4")
+)
+print("Array with named dimensions:")
+print(my_array)
+print("Accessing by name:")
+print(my_array["row1", "col2", "mat3"])
+</pre></div>
+                `
+            },
+            factors: {
+                title: "Factors",
+                content: `
+                    <p>Factors are used to store categorical data in R. They are stored as integers with corresponding labels (levels). Factors are essential for statistical modeling.</p>
+                    <h4>Creating and Inspecting Factors</h4><p>The <code>factor()</code> function is used to create a factor. You can specify the levels manually or let R determine them.</p>
+                    <div class="code-example"><pre># Creating a factor
+gender_vec <- c("Male", "Female", "Male", "Female", "Male")
+gender_factor <- factor(gender_vec)
+print("Original vector:")
+print(gender_vec)
+print("Factor object:")
+print(gender_factor)
+
+# Check the levels
+message("Levels of the factor: ", levels(gender_factor))
+
+# Creating an ordered factor
+# Example: education levels
+education_vec <- c("High School", "College", "PhD", "High School", "Master's")
+education_factor <- factor(education_vec, ordered = TRUE, levels = c("High School", "College", "Master's", "PhD"))
+print("Ordered factor:")
+print(education_factor)
+print("Levels of ordered factor:")
+print(levels(education_factor))
+print("Summary of factor:")
+summary(gender_factor)
+</pre></div>
+                `
+            },
+            dataframes: {
+                title: "Data Frames",
+                content: `
+                    <p>Data frames are the most important data structure for data analysis in R. A data frame is a list of vectors of equal length. Each vector is a column, and each row is a collection of values from each column.</p>
+                    <h4>Creating and Subsetting Data Frames</h4><p>Use the <code>data.frame()</code> function to create a data frame. Columns can have different data types.</p>
+                    <div class="code-example"><pre># Creating a data frame
+employee_data <- data.frame(
+  employee_id = c(1, 2, 3, 4),
+  employee_name = c("John", "Jane", "Peter", "Susan"),
+  salary = c(60000, 75000, 82000, 95000),
+  department = c("IT", "Marketing", "IT", "HR")
+)
+print("Employee Data Frame:")
+print(employee_data)
+message("Structure of the data frame:")
+str(employee_data)
+
+# Accessing columns
+print("Accessing the 'employee_name' column:")
+print(employee_data$employee_name)
+print("Accessing the 'salary' column using square brackets:")
+print(employee_data[, "salary"])
+
+# Accessing rows
+print("Accessing the second row:")
+print(employee_data[2, ])
+print("Accessing rows with a condition:")
+print(employee_data[employee_data$department == "IT", ])
+</pre></div>
+                    <h4>Adding and Removing Data</h4><p>You can easily add new columns or rows to a data frame.</p>
+                    <div class="code-example"><pre># Add a new column
+employee_data$city <- c("New York", "London", "New York", "London")
+print("Data frame with new 'city' column:")
+print(employee_data)
+
+# Add a new row
+new_employee <- data.frame(employee_id = 5, employee_name = "Michael", salary = 70000, department = "Marketing", city = "New York")
+employee_data <- rbind(employee_data, new_employee)
+print("Data frame with new row:")
+print(employee_data)
+
+# Remove a column
+employee_data$city <- NULL
+print("Data frame after removing 'city' column:")
+print(employee_data)
+</pre></div>
+                `
+            },
+            lists: {
+                title: "Lists",
+                content: `
+                    <p>Lists are the most flexible data structure in R. They can contain elements of different data types, including other lists, vectors, or data frames.</p>
+                    <h4>Creating and Accessing Lists</h4><p>Use the <code>list()</code> function to create a list. Elements are accessed using single or double square brackets.</p>
+                    <div class="code-example"><pre># Creating a list
+my_list <- list(
+  name = "John Doe",
+  age = 35,
+  is_student = FALSE,
+  grades = c(95, 88, 76),
+  details = data.frame(
+    course = c("Math", "Stats"),
+    score = c(92, 85)
+  )
+)
+print("My List:")
+print(my_list)
+
+# Accessing list elements
+# Single bracket returns a list, preserving structure
+print("Accessing 'grades' as a list:")
+print(my_list["grades"])
+print("Class of 'grades' access: ", class(my_list["grades"]))
+
+# Double bracket returns the element itself
+print("Accessing 'grades' directly:")
+print(my_list[["grades"]])
+print("Class of 'grades' direct access: ", class(my_list[["grades"]]))
+
+# Accessing nested elements
+print("The first grade: ", my_list$grades[1])
+print("The score of the first course: ", my_list$details$score[1])
+</pre></div>
+                `
+            },
+            control: {
+                title: "Control Statements",
+                content: `
+                    <p>Control flow statements allow you to control the order in which your code executes. They are fundamental to any programming language.</p>
+                    <h4>Conditional Statements (if, else, else if)</h4><p>These statements execute code blocks based on conditions.</p>
+                    <div class="code-example"><pre># If-else example
+age <- 25
+if (age < 18) {
+  print("You are a minor.")
+} else {
+  print("You are an adult.")
+}
+
+# Nested if-else
+score <- 85
+if (score >= 90) {
+  grade <- "A"
+} else if (score >= 80) {
+  grade <- "B"
+} else if (score >= 70) {
+  grade <- "C"
+} else {
+  grade <- "F"
+}
+message("Your grade is: ", grade)
+</pre></div>
+                    <h4>Loops (for, while, repeat)</h4><p>Loops are used to execute a block of code multiple times.</p>
+                    <div class="code-example"><pre># For loop example
+fruits <- c("apple", "banana", "cherry")
+for (fruit in fruits) {
+  message("I like ", fruit)
+}
+
+# While loop example
+count <- 1
+while (count <= 5) {
+  print(count)
+  count <- count + 1
+}
+
+# Repeat loop (executes at least once)
+x <- 1
+repeat {
+  print(x)
+  x <- x + 1
+  if (x > 5) {
+    break
+  }
+}
+</pre></div>
+                `
+            },
+            functions: {
+                title: "Functions",
+                content: `
+                    <p>Functions are reusable blocks of code that perform a specific task. They make code modular, reusable, and easier to manage.</p>
+                    <h4>Defining and Calling Functions</h4><p>Use the <code>function()</code> keyword to define a function in R.</p>
+                    <div class="code-example"><pre># Simple function definition and call
+greet <- function(name) {
+  message("Hello, ", name)
+}
+greet("Alice")
+
+# Function with a return value
+square <- function(x) {
+  return(x * x)
+}
+result <- square(4)
+message("The square of 4 is: ", result)
+
+# Function with default arguments
+power <- function(x, exp = 2) {
+  return(x ^ exp)
+}
+message("2 squared is: ", power(2))
+message("2 cubed is: ", power(2, 3))
+</pre></div>
+                    <h4>Anonymous Functions and <code>apply()</code> family</h4><p>R uses a lot of functions that take other functions as arguments, such as the <code>apply()</code> family.</p>
+                    <div class="code-example"><pre># Using an anonymous function with sapply
+numbers <- list(1, 2, 3, 4)
+squared_numbers <- sapply(numbers, function(x) x^2)
+message("Squared numbers: ", squared_numbers)
+
+# The apply() function for matrices
+my_matrix <- matrix(1:9, nrow = 3)
+# Get the sum of each row
+row_sums <- apply(my_matrix, 1, sum)
+message("Row sums: ", row_sums)
+# Get the mean of each column
+col_means <- apply(my_matrix, 2, mean)
+message("Column means: ", col_means)
+</pre></div>
+                `
+            },
+            packages: {
+                title: "Packages",
+                content: `
+                    <p>Packages are collections of R functions, data, and compiled code in a well-defined format. They are the primary way to extend the functionality of R.</p>
+                    <h4>Installing and Loading Packages</h4><p>You can install packages from the Comprehensive R Archive Network (CRAN) and load them into your session.</p>
+                    <div class="code-example"><pre># Install a package from CRAN (run this once)
+# install.packages("ggplot2")
+
+# Load a package into your current session
+library(ggplot2)
+
+# Get a list of installed packages
+print(installed.packages()[, "Package"])
+
+# Get help on a package
+help(package = "ggplot2")
+</pre></div>
+                    <div class="info-box"><h4>Essential Packages to Know</h4><ul><li><strong>dplyr</strong>: For data manipulation.</li><li><strong>ggplot2</strong>: For data visualization.</li><li><strong>readr</strong>: For reading different types of data files.</li><li><strong>tidyr</strong>: For tidying data.</li><li><strong>shiny</strong>: For building interactive web applications.</li></ul></div>
+                    <h4>Using Functions from a Package</h4><p>Once a package is loaded with <code>library()</code>, you can use its functions directly. You can also use the <code>::</code> operator to call a function from an un-loaded package.</p>
+                    <div class="code-example"><pre># Using a function from a loaded package (e.g., ggplot2 is loaded)
+# qplot(data = mtcars, x = mpg, y = wt)
+
+# Using the :: operator (no need to load the package)
+library(dplyr)
+# Example using filter() from dplyr
+# mtcars_filtered <- dplyr::filter(mtcars, cyl == 4)
+# print(mtcars_filtered)
+</pre></div>
+                `
+            },
+            files: {
+                title: "File Handling",
+                content: `
+                    <p>R provides functions to read and write data from and to various file formats, such as CSV, Excel, and text files.</p>
+                    <h4>Working with CSV Files</h4><p>CSV (Comma-Separated Values) files are a common format for sharing data. The <code>read.csv()</code> and <code>write.csv()</code> functions are used for them.</p>
+                    <div class="code-example"><pre># Create a sample data frame
+df <- data.frame(
+  Name = c("Alice", "Bob"),
+  Age = c(25, 30),
+  City = c("NY", "SF")
+)
+
+# Write the data frame to a CSV file
+write.csv(df, "sample_data.csv", row.names = FALSE)
+message("File 'sample_data.csv' created successfully.")
+
+# Read the data back into R
+read_df <- read.csv("sample_data.csv")
+message("Data read from CSV:")
+print(read_df)
+
+# If you need to write without row names, which is a good practice, use row.names = FALSE.
+</pre></div>
+                    <h4>Working with Text Files</h4><p>You can read and write plain text files using <code>readLines()</code>, <code>writeLines()</code>, and <code>scan()</code>.</p>
+                    <div class="code-example"><pre># Writing to a text file
+lines_to_write <- c("This is the first line.", "This is the second line.", "And the third line.")
+writeLines(lines_to_write, "sample_text.txt")
+
+# Reading from a text file
+read_lines <- readLines("sample_text.txt")
+message("Content of the text file:")
+print(read_lines)
+
+# Check if a file exists
+file.exists("sample_data.csv")
+</pre></div>
+                `
+            },
+            'data-manip': {
+                title: "Data Manipulation with dplyr",
+                content: `
+                    <p>The <strong>dplyr</strong> package is a fundamental part of the <strong>Tidyverse</strong> ecosystem. It provides a consistent set of verbs to solve the most common data manipulation challenges.</p>
+                    <div class="info-box"><h4>The Five Core Verbs of dplyr</h4><ul><li><code>filter()</code>: Pick rows based on their values.</li><li><code>select()</code>: Pick columns by their names.</li><li><code>mutate()</code>: Add new variables that are functions of existing variables.</li><li><code>arrange()</code>: Reorder rows.</li><li><code>summarize()</code>: Collapse multiple values down to a single summary.</li></ul></div>
+                    <p>We'll use the built-in <code>mtcars</code> dataset for these examples.</p>
+                    <div class="code-example"><pre># Ensure dplyr is installed and loaded
+# install.packages("dplyr")
+library(dplyr)
+
+# 1. Filter: Find cars with 4 cylinders and more than 20 mpg
+filtered_cars <- filter(mtcars, cyl == 4, mpg > 20)
+print("Cars with 4 cylinders and mpg > 20:")
+print(filtered_cars)
+
+# 2. Select: Select only the 'mpg' and 'hp' columns
+selected_cols <- select(mtcars, mpg, hp)
+print("Selected columns (mpg and hp):")
+print(head(selected_cols))
+
+# 3. Mutate: Create a new column 'hp_per_wt'
+mutated_cars <- mutate(mtcars, hp_per_wt = hp / wt)
+print("Data with new 'hp_per_wt' column:")
+print(head(mutated_cars))
+
+# 4. Arrange: Order by 'mpg' in descending order
+arranged_cars <- arrange(mtcars, desc(mpg))
+print("Cars arranged by MPG (desc):")
+print(head(arranged_cars))
+
+# 5. Summarize: Get the average MPG for all cars
+avg_mpg <- summarize(mtcars, average_mpg = mean(mpg))
+print("Average MPG:")
+print(avg_mpg)
+
+# The pipe operator (%>%) is key for chaining operations
+# Find the average mpg for 6-cylinder cars
+six_cyl_avg <- mtcars %>%
+  filter(cyl == 6) %>%
+  summarize(average_mpg = mean(mpg))
+print("Average MPG for 6-cylinder cars:")
+print(six_cyl_avg)
+</pre></div>
+                `
+            },
+            'data-viz': {
+                title: "Data Visualization with ggplot2",
+                content: `
+                    <p><strong>ggplot2</strong> is the most popular package for data visualization in R. It's based on the "Grammar of Graphics", which allows you to build complex plots layer by layer.</p>
+                    <div class="info-box"><h4>The Three Key Components of a ggplot2 Plot</h4><ul><li><strong>Data</strong>: The dataset you want to plot.</li><li><strong>Aesthetic Mappings (aes)</strong>: How variables in the data are mapped to visual properties (e.g., x-axis, y-axis, color, size).</li><li><strong>Geometric Objects (geoms)</strong>: The type of visual element you're drawing (e.g., points, lines, bars).</li></ul></div>
+                    <p>Make sure you have <code>ggplot2</code> installed and loaded: <code>install.packages("ggplot2")</code> and <code>library(ggplot2)</code>.</p>
+                    <div class="code-example"><pre># The built-in \`diamonds\` dataset will be used.
+# Let's create a scatter plot of carat vs. price, with color by cut.
+ggplot(data = diamonds, aes(x = carat, y = price, color = cut)) +
+  geom_point() +
+  labs(title = "Diamond Price vs. Carat",
+       x = "Carat Weight",
+       y = "Price (USD)",
+       color = "Diamond Cut")
+
+# You can save the plot to a file
+# ggsave("my_scatter_plot.png")
+
+# Bar chart of diamond cuts
+ggplot(data = diamonds, aes(x = cut)) +
+  geom_bar(fill = "steelblue") +
+  labs(title = "Distribution of Diamond Cuts", x = "Cut", y = "Count")
+
+# Histogram of diamond prices
+ggplot(data = diamonds, aes(x = price)) +
+  geom_histogram(binwidth = 500, fill = "lightblue", color = "black") +
+  labs(title = "Distribution of Diamond Prices", x = "Price (USD)", y = "Frequency")
+
+# Box plot of price by color
+ggplot(data = diamonds, aes(x = color, y = price)) +
+  geom_boxplot() +
+  labs(title = "Diamond Price by Color", x = "Color", y = "Price (USD)")
+</pre></div>
+                `
+            },
+            stats: {
+                title: "Statistical Analysis",
+                content: `
+                    <p>R's core strength is its statistical analysis capabilities. The base R environment and numerous packages provide a wide array of functions for statistical tests and modeling.</p>
+                    <h4>Descriptive Statistics</h4><p>Summarize your data using basic statistical measures.</p>
+                    <div class="code-example"><pre># We'll use the built-in 'iris' dataset
+data(iris)
+
+# Get a summary of the dataset
+summary(iris)
+
+# Calculate the mean of 'Sepal.Length'
+mean_sepal_length <- mean(iris$Sepal.Length)
+message("Mean Sepal Length: ", mean_sepal_length)
+
+# Calculate the median
+median_sepal_length <- median(iris$Sepal.Length)
+message("Median Sepal Length: ", median_sepal_length)
+
+# Calculate the standard deviation
+sd_sepal_length <- sd(iris$Sepal.Length)
+message("Standard Deviation of Sepal Length: ", sd_sepal_length)
+</pre></div>
+                    <h4>Hypothesis Testing</h4><p>R makes it easy to perform common statistical tests.</p>
+                    <div class="code-example"><pre># T-test: Compare two groups (e.g., Sepal.Length between two species)
+# We'll compare 'setosa' and 'versicolor'
+setosa <- subset(iris, Species == "setosa")
+versicolor <- subset(iris, Species == "versicolor")
+
+# Perform a two-sample t-test
+t_test_result <- t.test(setosa$Sepal.Length, versicolor$Sepal.Length)
+message("T-test P-value: ", t_test_result$p.value)
+
+# If the p-value is small (e.g., < 0.05), we reject the null hypothesis
+if (t_test_result$p.value < 0.05) {
+  message("Result: There is a significant difference in sepal length between the two species.")
+} else {
+  message("Result: No significant difference found.")
+}
+</pre></div>
+                `
+            },
+            modeling: {
+                title: "Linear & Logistic Regression",
+                content: `
+                    <p>R is famous for its modeling capabilities. Linear and logistic regression are foundational techniques in predictive modeling.</p>
+                    <h4>Linear Regression</h4><p>Linear regression is used to model the relationship between a dependent variable and one or more independent variables.</p>
+                    <div class="code-example"><pre># We'll use the built-in 'mtcars' dataset
+# Goal: Predict a car's 'mpg' based on its 'wt' (weight)
+linear_model <- lm(mpg ~ wt, data = mtcars)
+
+# View the model summary
+summary(linear_model)
+
+# The summary shows the R-squared, coefficients, and p-values.
+# A small p-value for 'wt' indicates a significant relationship.
+
+# Plot the regression line
+plot(mtcars$wt, mtcars$mpg, main = "Linear Regression",
+     xlab = "Weight (1000 lbs)", ylab = "Miles Per Gallon")
+abline(linear_model, col = "red")
+</pre></div>
+                    <h4>Logistic Regression</h4><p>Logistic regression is used for binary classification, predicting a categorical outcome (e.g., yes/no, pass/fail).</p>
+                    <div class="code-example"><pre># We'll use the 'mtcars' dataset again.
+# Goal: Predict if a car has a V-shaped engine (vs) based on its 'mpg'
+logistic_model <- glm(vs ~ mpg, data = mtcars, family = "binomial")
+
+# View the model summary
+summary(logistic_model)
+
+# The coefficients and p-values tell us about the relationship.
+# A small p-value for 'mpg' indicates it's a significant predictor.
+
+# You can use the model to make predictions
+new_data <- data.frame(mpg = c(20, 15))
+probabilities <- predict(logistic_model, new_data, type = "response")
+message("Predicted probabilities of having a V-shaped engine:")
+print(probabilities)
+</pre></div>
+                `
+            },
+            timeseries: {
+                title: "Time Series Analysis",
+                content: `
+                    <p>R has extensive functionality for time series analysis, from simple plotting to advanced forecasting models.</p>
+                    <h4>Creating and Plotting a Time Series</h4><p>Use the <code>ts()</code> function to create a time series object.</p>
+                    <div class="code-example"><pre># Create a time series object from sample data
+# Monthly data starting from Jan 2020
+data <- c(10, 12, 15, 14, 16, 18, 20, 22, 21, 25, 28, 30)
+ts_object <- ts(data, start = c(2020, 1), frequency = 12)
+print("Time Series Object:")
+print(ts_object)
+
+# Plot the time series
+plot(ts_object, main = "Sample Time Series Data",
+     xlab = "Time", ylab = "Value", col = "blue", lwd = 2)
+
+# Decomposing a time series into trend, seasonal, and random components
+decomposed_ts <- decompose(ts_object)
+plot(decomposed_ts)
+</pre></div>
+                    <h4>Forecasting with ARIMA</h4><p>The ARIMA model (AutoRegressive Integrated Moving Average) is a powerful tool for forecasting. We will use the <code>forecast</code> package.</p>
+                    <div class="code-example"><pre># Make sure you have the 'forecast' package
+# install.packages("forecast")
+library(forecast)
+
+# Fit an ARIMA model
+# A simple example, assuming it's a stationary time series
+arima_model <- auto.arima(ts_object)
+print("Fitted ARIMA Model:")
+print(arima_model)
+
+# Forecast the next 5 periods
+forecast_results <- forecast(arima_model, h = 5)
+print("Forecast for the next 5 periods:")
+print(forecast_results)
+
+# Plot the forecast
+plot(forecast_results, main = "Time Series Forecast")
+</pre></div>
+                `
+            },
+            'machine-learning': {
+                title: "Machine Learning in R",
+                content: `
+                    <p>R has a rich ecosystem of packages for machine learning, covering everything from basic supervised learning to deep learning.</p>
+                    <h4>K-Means Clustering (Unsupervised Learning)</h4><p>K-means is a popular clustering algorithm used to partition data into K distinct, non-overlapping groups.</p>
+                    <div class="code-example"><pre># We'll use the built-in 'iris' dataset again
+data(iris)
+# Exclude the species column for clustering
+iris_data <- iris[, 1:4]
+
+# Perform K-means with 3 clusters
+set.seed(123) # for reproducibility
+kmeans_model <- kmeans(iris_data, centers = 3, nstart = 20)
+print("K-means model output:")
+print(kmeans_model)
+
+# Add cluster assignments to the original data
+iris$cluster <- as.factor(kmeans_model$cluster)
+
+# Visualize the clusters (using ggplot2)
+# You may need to install 'ggplot2'
+# library(ggplot2)
+ggplot(iris, aes(x = Sepal.Length, y = Sepal.Width, color = cluster)) +
+  geom_point() +
+  labs(title = "K-Means Clustering of Iris Dataset")
+</pre></div>
+                    <h4>Decision Trees (Supervised Learning)</h4><p>Decision trees are a simple yet powerful classification and regression method. We'll use the <code>rpart</code> package.</p>
+                    <div class="code-example"><pre># Make sure you have the 'rpart' package
+# install.packages("rpart")
+library(rpart)
+
+# Create a training and test set
+set.seed(123)
+sample_index <- sample(2, nrow(iris), replace = TRUE, prob = c(0.7, 0.3))
+train_data <- iris[sample_index == 1, ]
+test_data <- iris[sample_index == 2, ]
+
+# Build the decision tree model
+tree_model <- rpart(Species ~ ., data = train_data, method = "class")
+print("Decision Tree Model:")
+print(tree_model)
+
+# Make predictions on the test data
+predictions <- predict(tree_model, test_data, type = "class")
+
+# Evaluate the model accuracy
+accuracy <- sum(predictions == test_data$Species) / nrow(test_data)
+message("Model Accuracy: ", round(accuracy, 2) * 100, "%")
+</pre></div>
+                `
+            },
+            shiny: {
+                title: "Interactive Apps with Shiny",
+                content: `
+                    <p><strong>Shiny</strong> is a package that makes it easy to build interactive web applications straight from R. It allows you to create dynamic dashboards and data visualizations without needing to know HTML, CSS, or JavaScript.</p>
+                    <h4>Basic Shiny App Structure</h4><p>A Shiny app consists of two components: the User Interface (UI) and the Server logic.</p>
+                    <div class="code-example"><pre># Make sure you have the 'shiny' package installed
+# install.packages("shiny")
+library(shiny)
+
+# Define the UI (what the user sees)
+ui <- fluidPage(
+  titlePanel("Hello Shiny!"),
+  sidebarLayout(
+    sidebarPanel(
+      sliderInput("bins", "Number of bins:", min = 1, max = 50, value = 30)
+    ),
+    mainPanel(
+      plotOutput("distPlot")
+    )
+  )
+)
+
+# Define the server logic (how the app behaves)
+server <- function(input, output) {
+  output$distPlot <- renderPlot({
+    x    <- faithful[, 2]
+    bins <- seq(min(x), max(x), length.out = input$bins + 1)
+    hist(x, breaks = bins, col = 'darkgray', border = 'white',
+         xlab = 'Waiting time to next eruption (in mins)',
+         main = 'Histogram of waiting times')
+  })
+}
+
+# Run the application
+# shinyApp(ui = ui, server = server)
+# To run this code, you would save it as app.R and run it in RStudio.
+</pre></div>
+                    <h4>How it Works</h4><p>The UI defines the layout and input widgets (like sliders, buttons, text fields). The server function contains the reactive logic. When an input changes, any output that depends on that input is automatically re-rendered. This makes it incredibly powerful for creating dynamic visualizations.</p>
+                    <div class="info-box"><h4>Shiny is Reactive!</h4><p>The core concept is "reactivity". When a user changes an input, the parts of the app that depend on that input react and update automatically, without you needing to manually manage events.</p></div>
+                `
+            },
+            projects: {
+                title: "Projects & Case Studies",
+                content: `
+                    <p>The best way to learn R is by applying your knowledge to real-world projects. Here are some ideas for projects that will solidify your skills.</p>
+                    <h4>Project Idea 1: Exploratory Data Analysis (EDA)</h4><p>Choose a dataset from a source like Kaggle or the UCI Machine Learning Repository. Perform an EDA using the skills you've learned. Questions to answer:</p>
+                    <ul><li>What are the characteristics of the data? (<code>summary()</code>, <code>str()</code>)</li><li>Are there any missing values?</li><li>What are the distributions of key variables? (<code>ggplot2</code> histograms)</li><li>How do variables relate to each other? (<code>ggplot2</code> scatter plots, correlation matrices)</li></ul>
+                    <div class="code-example"><pre># Example of a simple EDA workflow
+# Load a dataset, e.g., 'iris'
+data(iris)
+print("Summary of Iris dataset:")
+summary(iris)
+
+# Load dplyr and ggplot2
+# library(dplyr)
+# library(ggplot2)
+
+# Calculate average petal length by species
+avg_petal_length <- iris %>%
+  group_by(Species) %>%
+  summarize(mean_petal_length = mean(Petal.Length))
+print("Average petal length by species:")
+print(avg_petal_length)
+
+# Create a scatter plot to visualize the relationship
+ggplot(iris, aes(x = Petal.Length, y = Petal.Width, color = Species)) +
+  geom_point() +
+  labs(title = "Petal Dimensions by Species")
+</pre></div>
+                    <h4>Project Idea 2: Build a Shiny Dashboard</h4><p>Create a simple, interactive dashboard using the <code>shiny</code> package. You could build a dashboard that:</p><ul><li>Visualizes a time series and allows the user to select the time range.</li><li>Plots a scatter plot and allows the user to select variables for the x and y axes.</li><li>Shows summary statistics for different subsets of a dataset.</li></ul>
+                    <div class="code-example"><pre># See the 'Interactive Apps with Shiny' section for a basic template.
+# Start small:
+# 1. Define UI with a single input and output.
+# 2. Add server logic to render a plot based on the input.
+# 3. Incrementally add more inputs and outputs to build a more complex app.
+</pre></div>
+                `
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            const topicsList = document.getElementById('topics-list');
+            const topicContentArea = document.getElementById('topic-content');
+            const searchInput = document.getElementById('search-input');
+            const searchResults = document.getElementById('search-results');
+            const searchButton = document.getElementById('search-button');
+            const ctaButton = document.querySelector('.cta-button');
+            const topicItems = document.querySelectorAll('.topic-item');
+
+            // Generate search data from course content
+            const searchData = [];
+            for (const [topicId, topicData] of Object.entries(courseContent)) {
+                const textContent = topicData.content.replace(/<[^>]*>/g, ' ');
+                searchData.push({
+                    id: topicId,
+                    title: topicData.title,
+                    content: textContent
+                });
+            }
+
+            // --- Core Functions ---
+
+            function loadTopicContent(topicId) {
+                if (courseContent[topicId]) {
+                    const topicData = courseContent[topicId];
+                    topicContentArea.innerHTML = `
+                        <h3>${topicData.title}</h3>
+                        ${topicData.content}
+                        <div class="content-navigation">
+                            <button class="nav-button prev"><i class="fas fa-chevron-left"></i> Previous</button>
+                            <button class="nav-button next">Next <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    `;
+                    // Add navigation listeners after content is loaded
+                    addNavigationListeners();
+                } else {
+                    topicContentArea.innerHTML = '<h3>Content not found.</h3><p>Please select a topic from the list.</p>';
+                }
+            }
+
+            function setActiveTopic(topicId) {
+                topicItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('data-topic') === topicId) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+
+            function performSearch() {
+                const query = searchInput.value.toLowerCase().trim();
+                if (query.length < 2) {
+                    searchResults.classList.remove('active');
+                    return;
+                }
+
+                const results = searchData.filter(item =>
+                    item.title.toLowerCase().includes(query) ||
+                    item.content.toLowerCase().includes(query)
+                );
+
+                displaySearchResults(results);
+            }
+
+            function displaySearchResults(results) {
+                searchResults.innerHTML = '';
+                if (results.length === 0) {
+                    searchResults.innerHTML = '<div class="search-result-item">No results found</div>';
+                } else {
+                    results.forEach(result => {
+                        const resultElement = document.createElement('div');
+                        resultElement.className = 'search-result-item';
+                        resultElement.innerHTML = `
+                            <strong>${result.title}</strong>
+                            <div style="font-size: 0.8em; color: #666; margin-top: 5px;">
+                                ${result.content.substring(0, 100)}...
+                            </div>
+                        `;
+                        resultElement.addEventListener('click', () => {
+                            const topicId = result.id;
+                            loadTopicContent(topicId);
+                            setActiveTopic(topicId);
+                            searchResults.classList.remove('active');
+                            searchInput.value = '';
+                        });
+                        searchResults.appendChild(resultElement);
+                    });
+                }
+                searchResults.classList.add('active');
+            }
+
+            // --- Navigation Functions ---
+
+            function addNavigationListeners() {
+                const prevButton = topicContentArea.querySelector('.nav-button.prev');
+                const nextButton = topicContentArea.querySelector('.nav-button.next');
+                if (prevButton) prevButton.addEventListener('click', goToPreviousTopic);
+                if (nextButton) nextButton.addEventListener('click', goToNextTopic);
+            }
+
+            function goToPreviousTopic() {
+                const currentTopicItem = topicsList.querySelector('.topic-item.active');
+                const prevTopicItem = currentTopicItem ? currentTopicItem.previousElementSibling : null;
+                if (prevTopicItem && prevTopicItem.classList.contains('topic-item')) {
+                    const topicId = prevTopicItem.getAttribute('data-topic');
+                    setActiveTopic(topicId);
+                    loadTopicContent(topicId);
+                }
+            }
+
+            function goToNextTopic() {
+                const currentTopicItem = topicsList.querySelector('.topic-item.active');
+                const nextTopicItem = currentTopicItem ? currentTopicItem.nextElementSibling : null;
+                if (nextTopicItem && nextTopicItem.classList.contains('topic-item')) {
+                    const topicId = nextTopicItem.getAttribute('data-topic');
+                    setActiveTopic(topicId);
+                    loadTopicContent(topicId);
+                }
+            }
+
+            // --- Event Listeners Setup ---
+
+            // Sidebar topic clicks
+            topicItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const topicId = this.getAttribute('data-topic');
+                    setActiveTopic(topicId);
+                    loadTopicContent(topicId);
+                });
+            });
+
+            // Search functionality
+            searchInput.addEventListener('input', performSearch);
+            searchButton.addEventListener('click', performSearch);
+
+            // Hero CTA button click
+            ctaButton.addEventListener('click', () => {
+                const basicsTopicId = 'basics';
+                setActiveTopic(basicsTopicId);
+                loadTopicContent(basicsTopicId);
+                topicContentArea.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Close search results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target) && !searchButton.contains(e.target)) {
+                    searchResults.classList.remove('active');
+                }
+            });
+
+            // --- Initial Load ---
+            loadTopicContent('intro');
+
+        });
+    </script>
+</body>
+</html>

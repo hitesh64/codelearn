@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeMaster - Coding Challenges</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark-bg: #1f2937;
+            --darker-bg: #111827;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            background-image: radial-gradient(circle, #e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+            min-height: 100vh;
+            transition: background-color 0.3s;
+        }
+        
+        body.dark {
+            background-color: #111827;
+            background-image: radial-gradient(circle, #1f2937 1px, transparent 1px);
+            color: #e5e7eb;
+        }
+        
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .editor-container {
+            height: 300px;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+        
+        body.dark .editor-container {
+            border-color: #374151;
+        }
+        
+        @media (min-width: 1024px) {
+            .editor-container {
+                height: 400px;
+            }
+        }
+        
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        body.dark .custom-scrollbar::-webkit-scrollbar-track {
+            background: #374151;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c5c5c5;
+            border-radius: 10px;
+        }
+        
+        body.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #4b5563;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        
+        body.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+        
+        /* Test case styles */
+        .test-case.pass .result-icon {
+            color: var(--success);
+        }
+        
+        .test-case.fail .result-icon {
+            color: var(--danger);
+        }
+        
+        /* Challenge card flip animation */
+        .challenge-card {
+            perspective: 1000px;
+        }
+        
+        .challenge-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .challenge-card.flipped .challenge-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .challenge-front, .challenge-back {
+            backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .challenge-back {
+            transform: rotateY(180deg);
+        }
+        
+        /* Tab styling */
+        .tab {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        body.dark .tab {
+            color: #d1d5db;
+        }
+        
+        /* Button animations */
+        .btn-hover {
+            transition: all 0.2s;
+        }
+        
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .btn-hover:active {
+            transform: translateY(0);
+        }
+        
+        /* Loading animation */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .loading {
+            animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        /* Dark mode styles */
+        body.dark .bg-white {
+            background-color: #1f2937;
+        }
+        
+        body.dark .text-gray-800 {
+            color: #e5e7eb;
+        }
+        
+        body.dark .text-gray-600 {
+            color: #d1d5db;
+        }
+        
+        body.dark .text-gray-700 {
+            color: #e5e7eb;
+        }
+        
+        body.dark .bg-gray-100 {
+            background-color: #374151;
+        }
+        
+        body.dark .border-gray-200 {
+            border-color: #4b5563;
+        }
+        
+        body.dark .shadow-xl {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+        }
+        
+        body.dark .bg-indigo-50 {
+            background-color: rgba(79, 70, 229, 0.2);
+        }
+        
+        body.dark .border-indigo-200 {
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+        
+        body.dark .bg-green-100 {
+            background-color: rgba(16, 185, 129, 0.2);
+        }
+        
+        body.dark .border-green-200 {
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+        
+        body.dark .bg-red-100 {
+            background-color: rgba(239, 68, 68, 0.2);
+        }
+        
+        body.dark .border-red-200 {
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+        
+        body.dark .bg-blue-100 {
+            background-color: rgba(59, 130, 246, 0.2);
+        }
+        
+        body.dark .border-blue-200 {
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+        
+        body.dark .bg-gray-200 {
+            background-color: #4b5563;
+        }
+        
+        body.dark .text-gray-500 {
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white shadow-sm dark:bg-gray-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="bg-indigo-600 text-white p-2 rounded-lg mr-3">
+                    <i class="fas fa-code text-xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800 dark:text-white">CodeMaster</h1>
+            </div>
+            <div class="flex items-center">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-moon text-gray-700 dark:text-yellow-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 container mx-auto px-4 py-6 lg:py-8">
+        <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
+            <!-- Challenges List (Mobile) -->
+            <div class="lg:hidden mb-6">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4">
+                    <h2 class="font-semibold text-gray-800 dark:text-white mb-3">Challenges</h2>
+                    <select id="mobile-challenge-select" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white">
+                        <option value="0">Sum of Two Numbers</option>
+                        <option value="1">Reverse a String</option>
+                        <option value="2">Find Maximum Number</option>
+                        <option value="3">FizzBuzz</option>
+                        <option value="4">Palindrome Checker</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Challenges Sidebar (Desktop) -->
+            <div class="hidden lg:block w-full lg:w-1/4 xl:w-1/5">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 sticky top-6 max-h-screen overflow-y-auto custom-scrollbar">
+                    <h2 class="font-semibold text-gray-800 dark:text-white mb-4 text-lg">Challenges</h2>
+                    <ul class="space-y-3">
+                        <li class="challenge-item p-3 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-700 cursor-pointer" data-challenge="0">
+                            <h3 class="font-medium text-indigo-700 dark:text-indigo-300">Sum of Two Numbers</h3>
+                            <p class="text-sm text-gray-600 dark:text-indigo-200 mt-1">Easy</p>
+                        </li>
+                        <li class="challenge-item p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer" data-challenge="1">
+                            <h3 class="font-medium text-gray-800 dark:text-white">Reverse a String</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">Easy</p>
+                        </li>
+                        <li class="challenge-item p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer" data-challenge="2">
+                            <h3 class="font-medium text-gray-800 dark:text-white">Find Maximum Number</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">Easy</p>
+                        </li>
+                        <li class="challenge-item p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer" data-challenge="3">
+                            <h3 class="font-medium text-gray-800 dark:text-white">FizzBuzz</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">Medium</p>
+                        </li>
+                        <li class="challenge-item p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer" data-challenge="4">
+                            <h3 class="font-medium text-gray-800 dark:text-white">Palindrome Checker</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">Medium</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Challenge Content -->
+            <div class="w-full lg:w-3/4 xl:w-4/5">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
+                    <!-- Challenge Header -->
+                    <div class="border-b border-gray-200 dark:border-gray-700">
+                        <div class="flex justify-between items-center p-6 pb-0">
+                            <div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                                    Easy
+                                </span>
+                                <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white mt-2" id="challenge-title">Sum of Two Numbers</h1>
+                            </div>
+                            <button id="flip-btn" class="hidden lg:flex items-center text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium">
+                                <i class="fas fa-exchange-alt mr-2"></i>View Solution
+                            </button>
+                        </div>
+                        
+                        <!-- Tabs -->
+                        <div class="flex mt-6 px-6">
+                            <div class="tab active" data-tab="description">Description</div>
+                            <div class="tab" data-tab="solutions">Solutions</div>
+                            <div class="tab" data-tab="submissions">Submissions</div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="p-6">
+                        <!-- Description Tab -->
+                        <div id="tab-description" class="tab-content">
+                            <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                                Write a function called <code class="code-font text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-1 py-0.5 rounded">sumNumbers</code> that takes two numbers as arguments and returns their sum.
+                                This is a classic introductory problem to ensure you understand how to write a basic function and return a value.
+                            </p>
+
+                            <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">Function Signature</h2>
+                            <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-xl code-font text-gray-700 dark:text-gray-300 overflow-auto text-sm mb-6">
+                                function sumNumbers(a, b) {<br>
+                                &nbsp;&nbsp;// Your code here<br>
+                                }
+                            </div>
+                            
+                            <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">Examples</h2>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 mb-6">
+                                <li><code class="code-font text-gray-800 dark:text-gray-300">sumNumbers(2, 3)</code> should return <code class="code-font text-gray-800 dark:text-gray-300">5</code></li>
+                                <li><code class="code-font text-gray-800 dark:text-gray-300">sumNumbers(0, 0)</code> should return <code class="code-font text-gray-800 dark:text-gray-300">0</code></li>
+                                <li><code class="code-font text-gray-800 dark:text-gray-300">sumNumbers(-5, 10)</code> should return <code class="code-font text-gray-800 dark:text-gray-300">5</code></li>
+                            </ul>
+
+                            <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">Constraints</h2>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                                <li><code class="code-font text-gray-800 dark:text-gray-300">-10<sup>9</sup> ≤ a, b ≤ 10<sup>9</sup></code></li>
+                                <li>Your solution must be an exact match</li>
+                            </ul>
+                        </div>
+
+                        <!-- Solutions Tab -->
+                        <div id="tab-solutions" class="tab-content hidden">
+                            <div class="rounded-xl border border-gray-200 dark:border-gray-700 p-4 mb-4">
+                                <h3 class="font-semibold text-gray-800 dark:text-white mb-2">Basic Solution</h3>
+                                <pre class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg overflow-auto text-sm dark:text-gray-300"><code>function sumNumbers(a, b) {
+    return a + b;
+}</code></pre>
+                            </div>
+                            
+                            <div class="rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+                                <h3 class="font-semibold text-gray-800 dark:text-white mb-2">With Validation</h3>
+                                <pre class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg overflow-auto text-sm dark:text-gray-300"><code>function sumNumbers(a, b) {
+    if (typeof a !== 'number' || typeof b !== 'number') {
+        throw new Error('Both arguments must be numbers');
+    }
+    return a + b;
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Submissions Tab -->
+                        <div id="tab-submissions" class="tab-content hidden">
+                            <div class="mb-4 flex justify-between items-center">
+                                <h3 class="font-semibold text-gray-800 dark:text-white">Your Submissions</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400" id="submission-count">0 submissions</span>
+                            </div>
+                            <div id="submissions-list" class="space-y-4">
+                                <div class="text-center py-8">
+                                    <i class="fas fa-inbox text-4xl text-gray-300 dark:text-gray-600 mb-3"></i>
+                                    <p class="text-gray-500 dark:text-gray-400">No submissions yet</p>
+                                    <p class="text-gray-400 dark:text-gray-500 text-sm mt-1">Submit your code to see it here</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Editor and Results Panel -->
+                <div class="bg-white dark:bg-gray-800 mt-6 rounded-2xl shadow-xl p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-2 sm:mb-0">Your Code</h2>
+                        <div class="flex items-center">
+                            <div class="mr-3 text-sm text-gray-600 dark:text-gray-300">Language:</div>
+                            <select id="language-select" class="border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg py-1.5 px-3 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="javascript">JavaScript</option>
+                                <option value="python">Python</option>
+                                <option value="java">Java</option>
+                                <option value="csharp">C#</option>
+                                <option value="cpp">C++</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Code Editor Container -->
+                    <div class="relative">
+                        <div id="editor-container" class="editor-container mb-4"></div>
+                        <div id="editor-fallback">
+                            <textarea class="w-full h-full p-4 code-font text-sm border rounded-lg dark:bg-gray-700 dark:text-white dark:border-gray-600" spellcheck="false" id="fallback-editor" style="min-height: 300px;"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                        <button id="run-btn" class="flex-1 flex items-center justify-center bg-gray-700 text-white font-semibold py-3 rounded-xl shadow-lg btn-hover">
+                            <i class="fas fa-play-circle mr-2"></i>Run Code
+                        </button>
+                        <button id="submit-btn" class="flex-1 flex items-center justify-center bg-indigo-600 text-white font-semibold py-3 rounded-xl shadow-lg btn-hover">
+                            <i class="fas fa-paper-plane mr-2"></i>Submit
+                        </button>
+                        <button id="reset-btn" class="flex-1 flex items-center justify-center bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white font-semibold py-3 rounded-xl shadow-lg btn-hover">
+                            <i class="fas fa-redo mr-2"></i>Reset Code
+                        </button>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="font-semibold text-gray-800 dark:text-white">Results</h2>
+                            <button id="clear-results" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                        <div id="results" class="text-gray-700 dark:text-gray-300 overflow-auto max-h-60 custom-scrollbar">
+                            <div class="text-center py-8">
+                                <i class="fas fa-terminal text-2xl text-gray-300 dark:text-gray-600 mb-2"></i>
+                                <p class="text-gray-400 dark:text-gray-500">Run your code to see results here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-8 py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-600 dark:text-gray-400 text-sm mb-4 md:mb-0">
+                    &copy; 2023 CodeMaster. All rights reserved.
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+                        <i class="fab fa-github text-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+                        <i class="fab fa-twitter text-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+                        <i class="fab fa-linkedin text-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Challenge data
+        const challenges = [
+            {
+                title: "Sum of Two Numbers",
+                difficulty: "Easy",
+                description: "Write a function called sumNumbers that takes two numbers as arguments and returns their sum.",
+                signature: "function sumNumbers(a, b) {\n  // Your code here\n}",
+                examples: [
+                    "sumNumbers(2, 3) should return 5",
+                    "sumNumbers(0, 0) should return 0",
+                    "sumNumbers(-5, 10) should return 5"
+                ],
+                testCases: [
+                    { inputs: [2, 3], expected: 5 },
+                    { inputs: [0, 0], expected: 0 },
+                    { inputs: [-5, 10], expected: 5 },
+                    { inputs: [1.5, 2.5], expected: 4 },
+                    { inputs: [1000, 2000], expected: 3000 }
+                ],
+                solution: "function sumNumbers(a, b) {\n  return a + b;\n}"
+            },
+            {
+                title: "Reverse a String",
+                difficulty: "Easy",
+                description: "Write a function called reverseString that takes a string as input and returns the reverse of that string.",
+                signature: "function reverseString(str) {\n  // Your code here\n}",
+                examples: [
+                    "reverseString('hello') should return 'olleh'",
+                    "reverseString('world') should return 'dlrow'",
+                    "reverseString('') should return ''"
+                ],
+                testCases: [
+                    { inputs: ["hello"], expected: "olleh" },
+                    { inputs: ["world"], expected: "dlrow" },
+                    { inputs: [""], expected: "" },
+                    { inputs: ["a"], expected: "a" },
+                    { inputs: ["12345"], expected: "54321" }
+                ],
+                solution: "function reverseString(str) {\n  return str.split('').reverse().join('');\n}"
+            },
+            {
+                title: "Find Maximum Number",
+                difficulty: "Easy",
+                description: "Write a function called findMax that takes an array of numbers and returns the largest number in the array.",
+                signature: "function findMax(numbers) {\n  // Your code here\n}",
+                examples: [
+                    "findMax([1, 5, 3, 9, 2]) should return 9",
+                    "findMax([-10, -5, -20]) should return -5",
+                    "findMax([100]) should return 100"
+                ],
+                testCases: [
+                    { inputs: [[1, 5, 3, 9, 2]], expected: 9 },
+                    { inputs: [[-10, -5, -20]], expected: -5 },
+                    { inputs: [[100]], expected: 100 },
+                    { inputs: [[5, 5, 5, 5]], expected: 5 },
+                    { inputs: [[0, 10, -3, 7]], expected: 10 }
+                ],
+                solution: "function findMax(numbers) {\n  return Math.max(...numbers);\n}"
+            },
+            {
+                title: "FizzBuzz",
+                difficulty: "Medium",
+                description: "Write a function called fizzBuzz that takes a number n and returns an array of strings where numbers divisible by 3 are replaced with 'Fizz', numbers divisible by 5 with 'Buzz', and numbers divisible by both with 'FizzBuzz'.",
+                signature: "function fizzBuzz(n) {\n  // Your code here\n}",
+                examples: [
+                    "fizzBuzz(3) should return ['1', '2', 'Fizz']",
+                    "fizzBuzz(5) should return ['1', '2', 'Fizz', '4', 'Buzz']",
+                    "fizzBuzz(15) should include 'FizzBuzz' at index 14"
+                ],
+                testCases: [
+                    { inputs: [3], expected: ['1', '2', 'Fizz'] },
+                    { inputs: [5], expected: ['1', '2', 'Fizz', '4', 'Buzz'] },
+                    { inputs: [15], expected: ['1','2','Fizz','4','Buzz','Fizz','7','8','Fizz','Buzz','11','Fizz','13','14','FizzBuzz'] },
+                    { inputs: [1], expected: ['1'] },
+                    { inputs: [0], expected: [] }
+                ],
+                solution: "function fizzBuzz(n) {\n  const result = [];\n  for (let i = 1; i <= n; i++) {\n    if (i % 15 === 0) result.push('FizzBuzz');\n    else if (i % 3 === 0) result.push('Fizz');\n    else if (i % 5 === 0) result.push('Buzz');\n    else result.push(i.toString());\n  }\n  return result;\n}"
+            },
+            {
+                title: "Palindrome Checker",
+                difficulty: "Medium",
+                description: "Write a function called isPalindrome that checks if a given string is a palindrome (reads the same forwards and backwards), ignoring case, punctuation, and spaces.",
+                signature: "function isPalindrome(str) {\n  // Your code here\n}",
+                examples: [
+                    "isPalindrome('racecar') should return true",
+                    "isPalindrome('A man, a plan, a canal, Panama!') should return true",
+                    "isPalindrome('hello') should return false"
+                ],
+                testCases: [
+                    { inputs: ["racecar"], expected: true },
+                    { inputs: ["A man, a plan, a canal, Panama!"], expected: true },
+                    { inputs: ["hello"], expected: false },
+                    { inputs: ["Madam, I'm Adam"], expected: true },
+                    { inputs: ["12321"], expected: true }
+                ],
+                solution: "function isPalindrome(str) {\n  const cleanStr = str.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();\n  return cleanStr === cleanStr.split('').reverse().join('');\n}"
+            }
+        ];
+
+        // Language templates
+        const languageTemplates = {
+            javascript: {
+                'Sum of Two Numbers': `function sumNumbers(a, b) {\n  // Write your code here\n  return a + b;\n}`,
+                'Reverse a String': `function reverseString(str) {\n  // Write your code here\n  return str.split('').reverse().join('');\n}`,
+                'Find Maximum Number': `function findMax(numbers) {\n  // Write your code here\n  return Math.max(...numbers);\n}`,
+                'FizzBuzz': `function fizzBuzz(n) {\n  // Write your code here\n  const result = [];\n  for (let i = 1; i <= n; i++) {\n    if (i % 15 === 0) result.push('FizzBuzz');\n    else if (i % 3 === 0) result.push('Fizz');\n    else if (i % 5 === 0) result.push('Buzz');\n    else result.push(i.toString());\n  }\n  return result;\n}`,
+                'Palindrome Checker': `function isPalindrome(str) {\n  // Write your code here\n  const cleanStr = str.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();\n  return cleanStr === cleanStr.split('').reverse().join('');\n}`
+            },
+            python: {
+                'Sum of Two Numbers': `def sum_numbers(a, b):\n    # Write your code here\n    return a + b`,
+                'Reverse a String': `def reverse_string(s):\n    # Write your code here\n    return s[::-1]`,
+                'Find Maximum Number': `def find_max(numbers):\n    # Write your code here\n    return max(numbers)`,
+                'FizzBuzz': `def fizz_buzz(n):\n    # Write your code here\n    result = []\n    for i in range(1, n+1):\n        if i % 15 == 0:\n            result.append("FizzBuzz")\n        elif i % 3 == 0:\n            result.append("Fizz")\n        elif i % 5 == 0:\n            result.append("Buzz")\n        else:\n            result.append(str(i))\n    return result`,
+                'Palindrome Checker': `def is_palindrome(s):\n    # Write your code here\n    clean_str = ''.join(c for c in s if c.isalnum()).lower()\n    return clean_str == clean_str[::-1]`
+            },
+            java: {
+                'Sum of Two Numbers': `public class Solution {\n    public static int sumNumbers(int a, int b) {\n        // Write your code here\n        return a + b;\n    }\n}`,
+                'Reverse a String': `public class Solution {\n    public static String reverseString(String str) {\n        // Write your code here\n        return new StringBuilder(str).reverse().toString();\n    }\n}`,
+                'Find Maximum Number': `import java.util.Arrays;\n\npublic class Solution {\n    public static int findMax(int[] numbers) {\n        // Write your code here\n        return Arrays.stream(numbers).max().getAsInt();\n    }\n}`,
+                'FizzBuzz': `import java.util.ArrayList;\nimport java.util.List;\n\npublic class Solution {\n    public static List<String> fizzBuzz(int n) {\n        // Write your code here\n        List<String> result = new ArrayList<>();\n        for (int i = 1; i <= n; i++) {\n            if (i % 15 == 0) {\n                result.add("FizzBuzz");\n            } else if (i % 3 == 0) {\n                result.add("Fizz");\n            } else if (i % 5 == 0) {\n                result.add("Buzz");\n            } else {\n                result.add(String.valueOf(i));\n            }\n        }\n        return result;\n    }\n}`,
+                'Palindrome Checker': `public class Solution {\n    public static boolean isPalindrome(String s) {\n        // Write your code here\n        String cleanStr = s.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();\n        return new StringBuilder(cleanStr).reverse().toString().equals(cleanStr);\n    }\n}`
+            },
+            csharp: {
+                'Sum of Two Numbers': `public class Solution {\n    public static int SumNumbers(int a, int b) {\n        // Write your code here\n        return a + b;\n    }\n}`,
+                'Reverse a String': `public class Solution {\n    public static string ReverseString(string str) {\n        // Write your code here\n        char[] charArray = str.ToCharArray();\n        Array.Reverse(charArray);\n        return new string(charArray);\n    }\n}`,
+                'Find Maximum Number': `using System.Linq;\n\npublic class Solution {\n    public static int FindMax(int[] numbers) {\n        // Write your code here\n        return numbers.Max();\n    }\n}`,
+                'FizzBuzz': `using System.Collections.Generic;\n\npublic class Solution {\n    public static List<string> FizzBuzz(int n) {\n        // Write your code here\n        var result = new List<string>();\n        for (int i = 1; i <= n; i++) {\n            if (i % 15 == 0) {\n                result.Add("FizzBuzz");\n            } else if (i % 3 == 0) {\n                result.Add("Fizz");\n            } else if (i % 5 == 0) {\n                result.Add("Buzz");\n            } else {\n                result.Add(i.ToString());\n            }\n        }\n        return result;\n    }\n}`,
+                'Palindrome Checker': `using System.Text.RegularExpressions;\n\npublic class Solution {\n    public static bool IsPalindrome(string s) {\n        // Write your code here\n        string cleanStr = Regex.Replace(s, "[^a-zA-Z0-9]", "").ToLower();\n        char[] charArray = cleanStr.ToCharArray();\n        Array.Reverse(charArray);\n        return cleanStr == new string(charArray);\n    }\n}`
+            },
+            cpp: {
+                'Sum of Two Numbers': `int sumNumbers(int a, int b) {\n    // Write your code here\n    return a + b;\n}`,
+                'Reverse a String': `#include <string>\n#include <algorithm>\n\nstd::string reverseString(std::string str) {\n    // Write your code here\n    std::reverse(str.begin(), str.end());\n    return str;\n}`,
+                'Find Maximum Number': `#include <vector>\n#include <algorithm>\n\nint findMax(std::vector<int> numbers) {\n    // Write your code here\n    return *std::max_element(numbers.begin(), numbers.end());\n}`,
+                'FizzBuzz': `#include <vector>\n#include <string>\n\nstd::vector<std::string> fizzBuzz(int n) {\n    // Write your code here\n    std::vector<std::string> result;\n    for (int i = 1; i <= n; i++) {\n        if (i % 15 == 0) {\n            result.push_back("FizzBuzz");\n        } else if (i % 3 == 0) {\n            result.push_back("Fizz");\n        } else if (i % 5 == 0) {\n            result.push_back("Buzz");\n        } else {\n            result.push_back(std::to_string(i));\n        }\n    }\n    return result;\n}`,
+                'Palindrome Checker': `#include <string>\n#include <algorithm>\n#include <cctype>\n\nbool isPalindrome(std::string s) {\n    // Write your code here\n    std::string cleanStr;\n    for (char c : s) {\n        if (std::isalnum(c)) {\n            cleanStr += std::tolower(c);\n        }\n    }\n    std::string reversedStr = cleanStr;\n    std::reverse(reversedStr.begin(), reversedStr.end());\n    return cleanStr == reversedStr;\n}`
+            }
+        };
+
+        // Global variables
+        let currentChallenge = 0;
+        let currentLanguage = 'javascript';
+        let submissions = [];
+        let editor;
+
+        // DOM Elements
+        const themeToggle = document.getElementById('theme-toggle');
+        const mobileChallengeSelect = document.getElementById('mobile-challenge-select');
+        const challengeItems = document.querySelectorAll('.challenge-item');
+        const challengeTitle = document.getElementById('challenge-title');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const runBtn = document.getElementById('run-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const clearResultsBtn = document.getElementById('clear-results');
+        const resultsContainer = document.getElementById('results');
+        const languageSelect = document.getElementById('language-select');
+        const flipBtn = document.getElementById('flip-btn');
+        const challengeCard = document.querySelector('.challenge-card');
+        const submissionCount = document.getElementById('submission-count');
+        const submissionsList = document.getElementById('submissions-list');
+
+        // Initialize the application
+        function init() {
+            // Set up theme toggle
+            if (localStorage.getItem('dark-mode') === 'true') {
+                document.body.classList.add('dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun text-yellow-400"></i>';
+            }
+            
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Set up challenge selection
+            mobileChallengeSelect.addEventListener('change', (e) => {
+                selectChallenge(parseInt(e.target.value));
+            });
+            
+            challengeItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    selectChallenge(parseInt(item.dataset.challenge));
+                });
+            });
+            
+            // Set up tabs
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.dataset.tab;
+                    changeTab(tabId);
+                });
+            });
+            
+            // Set up buttons
+            runBtn.addEventListener('click', runCode);
+            submitBtn.addEventListener('click', submitCode);
+            resetBtn.addEventListener('click', resetCode);
+            clearResultsBtn.addEventListener('click', clearResults);
+            
+            // Set up language selection
+            languageSelect.addEventListener('change', (e) => {
+                currentLanguage = e.target.value;
+                updateEditorContent();
+            });
+            
+            // Set up challenge flip
+            if (flipBtn && challengeCard) {
+                flipBtn.addEventListener('click', () => {
+                    challengeCard.classList.toggle('flipped');
+                    if (challengeCard.classList.contains('flipped')) {
+                        flipBtn.innerHTML = '<i class="fas fa-exchange-alt mr-2"></i>View Challenge';
+                    } else {
+                        flipBtn.innerHTML = '<i class="fas fa-exchange-alt mr-2"></i>View Solution';
+                    }
+                });
+            }
+            
+            // Initialize editor
+            initEditor();
+            
+            // Load the first challenge
+            selectChallenge(0);
+        }
+
+        // Initialize the code editor
+        function initEditor() {
+            const fallbackEditor = document.getElementById('fallback-editor');
+            
+            // Check if we can use a proper code editor
+            if (typeof CodeMirror === 'undefined') {
+                document.getElementById('editor-fallback').style.display = 'block';
+                document.getElementById('editor-container').style.display = 'none';
+                
+                fallbackEditor.addEventListener('input', function() {
+                    localStorage.setItem(`code-${currentLanguage}-${currentChallenge}`, this.value);
+                });
+                
+                return;
+            }
+            
+            // Set up CodeMirror editor if available
+            editor = CodeMirror(document.getElementById('editor-container'), {
+                mode: 'javascript',
+                theme: 'default',
+                lineNumbers: true,
+                indentUnit: 4,
+                indentWithTabs: false,
+                smartIndent: true,
+                lineWrapping: true,
+                matchBrackets: true,
+                autoCloseBrackets: true,
+                value: "// Write your code here\nfunction sumNumbers(a, b) {\n  return a + b;\n}",
+                extraKeys: {
+                    "Ctrl-Space": "autocomplete",
+                    "Ctrl-/": "toggleComment",
+                    "Cmd-/": "toggleComment"
+                }
+            });
+            
+            editor.on('change', function() {
+                localStorage.setItem(`code-${currentLanguage}-${currentChallenge}`, editor.getValue());
+            });
+            
+            // Set editor mode based on language
+            updateEditorMode();
+        }
+
+        // Update editor mode based on selected language
+        function updateEditorMode() {
+            if (!editor) return;
+            
+            const modes = {
+                'javascript': 'javascript',
+                'python': 'python',
+                'java': 'text/x-java',
+                'csharp': 'text/x-csharp',
+                'cpp': 'text/x-c++src'
+            };
+            
+            editor.setOption('mode', modes[currentLanguage] || 'javascript');
+        }
+
+        // Toggle between light and dark theme
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            
+            if (document.body.classList.contains('dark')) {
+                localStorage.setItem('dark-mode', 'true');
+                themeToggle.innerHTML = '<i class="fas fa-sun text-yellow-400"></i>';
+                if (editor) editor.setOption('theme', 'dracula');
+            } else {
+                localStorage.setItem('dark-mode', 'false');
+                themeToggle.innerHTML = '<i class="fas fa-moon text-gray-700"></i>';
+                if (editor) editor.setOption('theme', 'default');
+            }
+        }
+
+        // Select a challenge
+        function selectChallenge(index) {
+            currentChallenge = index;
+            
+            // Update UI
+            challengeTitle.textContent = challenges[index].title;
+            
+            // Update challenge list selection
+            challengeItems.forEach(item => {
+                const challengeIndex = parseInt(item.dataset.challenge);
+                if (challengeIndex === index) {
+                    item.classList.add('bg-indigo-50', 'dark:bg-indigo-900/20', 'border', 'border-indigo-200', 'dark:border-indigo-700');
+                    item.querySelector('h3').classList.add('text-indigo-700', 'dark:text-indigo-300');
+                    item.querySelector('p').classList.add('text-indigo-200');
+                } else {
+                    item.classList.remove('bg-indigo-50', 'dark:bg-indigo-900/20', 'border', 'border-indigo-200', 'dark:border-indigo-700');
+                    item.querySelector('h3').classList.remove('text-indigo-700', 'dark:text-indigo-300');
+                    item.querySelector('p').classList.remove('text-indigo-200');
+                }
+            });
+            
+            // Update mobile select
+            mobileChallengeSelect.value = index;
+            
+            // Update editor content
+            updateEditorContent();
+            
+            // Reset challenge card flip state
+            if (challengeCard) {
+                challengeCard.classList.remove('flipped');
+                if (flipBtn) {
+                    flipBtn.innerHTML = '<i class="fas fa-exchange-alt mr-2"></i>View Solution';
+                }
+            }
+        }
+
+        // Update editor content based on selected challenge and language
+        function updateEditorContent() {
+            const challenge = challenges[currentChallenge];
+            const savedCode = localStorage.getItem(`code-${currentLanguage}-${currentChallenge}`);
+            
+            let code = '';
+            
+            if (savedCode) {
+                code = savedCode;
+            } else if (languageTemplates[currentLanguage] && languageTemplates[currentLanguage][challenge.title]) {
+                code = languageTemplates[currentLanguage][challenge.title];
+            } else {
+                code = `// ${challenge.title}\n// Write your code here`;
+            }
+            
+            if (editor) {
+                editor.setValue(code);
+                updateEditorMode();
+            } else {
+                document.getElementById('fallback-editor').value = code;
+            }
+        }
+
+        // Change active tab
+        function changeTab(tabId) {
+            // Update tabs
+            tabs.forEach(tab => {
+                if (tab.dataset.tab === tabId) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            // Update tab content
+            tabContents.forEach(content => {
+                if (content.id === `tab-${tabId}`) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+            
+            // If submissions tab, update the list
+            if (tabId === 'submissions') {
+                updateSubmissionsList();
+            }
+        }
+
+        // Run the code
+        function runCode() {
+            const challenge = challenges[currentChallenge];
+            let code = editor ? editor.getValue() : document.getElementById('fallback-editor').value;
+            
+            // Clear previous results
+            clearResults();
+            
+            // Show loading state
+            resultsContainer.innerHTML = `
+                <div class="loading text-center py-8">
+                    <i class="fas fa-cog fa-spin text-2xl text-indigo-600 dark:text-indigo-400 mb-3"></i>
+                    <p class="text-gray-600 dark:text-gray-300">Running your code...</p>
+                </div>
+            `;
+            
+            // Use setTimeout to allow the UI to update before running the tests
+            setTimeout(() => {
+                try {
+                    let testResults = [];
+                    
+                    if (currentLanguage === 'javascript') {
+                        testResults = runJavascriptTests(code, challenge);
+                    } else {
+                        testResults = [{
+                            pass: false,
+                            message: `Language "${currentLanguage}" is not supported in this demo. Please switch to JavaScript to test your code.`
+                        }];
+                    }
+                    
+                    displayTestResults(testResults);
+                } catch (error) {
+                    resultsContainer.innerHTML = `
+                        <div class="rounded-lg bg-red-100 dark:bg-red-900/20 border border-red-200 dark:border-red-800 p-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-circle text-red-600 dark:text-red-400 mr-2"></i>
+                                <span class="font-semibold text-red-800 dark:text-red-300">Error:</span>
+                            </div>
+                            <p class="mt-2 text-red-700 dark:text-red-300">${error.message || error}</p>
+                        </div>
+                    `;
+                }
+            }, 500);
+        }
+
+        // Run JavaScript tests
+        function runJavascriptTests(code, challenge) {
+            const testResults = [];
+            
+            // Create a function from the code
+            let userFunction;
+            
+            try {
+                // Wrap the code in a function and eval it
+                eval(code);
+                
+                // Get the function based on challenge
+                switch(currentChallenge) {
+                    case 0:
+                        userFunction = typeof sumNumbers === 'function' ? sumNumbers : null;
+                        break;
+                    case 1:
+                        userFunction = typeof reverseString === 'function' ? reverseString : null;
+                        break;
+                    case 2:
+                        userFunction = typeof findMax === 'function' ? findMax : null;
+                        break;
+                    case 3:
+                        userFunction = typeof fizzBuzz === 'function' ? fizzBuzz : null;
+                        break;
+                    case 4:
+                        userFunction = typeof isPalindrome === 'function' ? isPalindrome : null;
+                        break;
+                }
+                
+                if (!userFunction) {
+                    throw new Error(`Function not found. Make sure you've defined the function with the correct name.`);
+                }
+            } catch (error) {
+                throw new Error(`Error in your code: ${error.message}`);
+            }
+            
+            // Run each test case
+            for (let i = 0; i < challenge.testCases.length; i++) {
+                const testCase = challenge.testCases[i];
+                
+                try {
+                    const result = userFunction.apply(null, testCase.inputs);
+                    
+                    // Compare the result with the expected value
+                    const isEqual = JSON.stringify(result) === JSON.stringify(testCase.expected);
+                    
+                    testResults.push({
+                        pass: isEqual,
+                        input: testCase.inputs,
+                        expected: testCase.expected,
+                        actual: result,
+                        message: isEqual ? 
+                            `Test case ${i+1} passed!` : 
+                            `Test case ${i+1} failed: Expected ${JSON.stringify(testCase.expected)}, but got ${JSON.stringify(result)}`
+                    });
+                } catch (error) {
+                    testResults.push({
+                        pass: false,
+                        input: testCase.inputs,
+                        expected: testCase.expected,
+                        actual: error.message,
+                        message: `Test case ${i+1} errored: ${error.message}`
+                    });
+                }
+            }
+            
+            return testResults;
+        }
+
+        // Display test results
+        function displayTestResults(testResults) {
+            const totalTests = testResults.length;
+            const passedTests = testResults.filter(result => result.pass).length;
+            
+            resultsContainer.innerHTML = `
+                <div class="mb-4">
+                    <h3 class="font-semibold text-gray-800 dark:text-white">Test Results</h3>
+                    <p class="text-gray-600 dark:text-gray-300">${passedTests} out of ${totalTests} tests passed</p>
+                </div>
+            `;
+            
+            if (passedTests === totalTests) {
+                resultsContainer.innerHTML += `
+                    <div class="rounded-lg bg-green-100 dark:bg-green-900/20 border border-green-200 dark:border-green-800 p-4 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 dark:text-green-400 mr-2"></i>
+                            <span class="font-semibold text-green-800 dark:text-green-300">Success!</span>
+                        </div>
+                        <p class="mt-2 text-green-700 dark:text-green-300">All tests passed! Your solution is correct.</p>
+                    </div>
+                `;
+            }
+            
+            testResults.forEach((result, index) => {
+                const testCaseDiv = document.createElement('div');
+                testCaseDiv.className = `test-case mb-4 p-4 rounded-lg border ${result.pass ? 
+                    'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' : 
+                    'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800'}`;
+                
+                testCaseDiv.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas ${result.pass ? 'fa-check-circle text-green-600 dark:text-green-400' : 'fa-times-circle text-red-600 dark:text-red-400'} mr-2 result-icon"></i>
+                            <span class="font-medium ${result.pass ? 'text-green-800 dark:text-green-300' : 'text-red-800 dark:text-red-300'}">Test Case ${index + 1}</span>
+                        </div>
+                        <span class="text-sm ${result.pass ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}">${result.pass ? 'PASSED' : 'FAILED'}</span>
+                    </div>
+                    <div class="mt-3 text-sm">
+                        <p class="text-gray-700 dark:text-gray-300"><span class="font-semibold">Input:</span> ${JSON.stringify(result.input)}</p>
+                        <p class="text-gray-700 dark:text-gray-300"><span class="font-semibold">Expected:</span> ${JSON.stringify(result.expected)}</p>
+                        ${!result.pass ? `<p class="text-gray-700 dark:text-gray-300"><span class="font-semibold">Actual:</span> ${JSON.stringify(result.actual)}</p>` : ''}
+                    </div>
+                    <div class="mt-3 text-sm ${result.pass ? 'text-green-700 dark:text-green-300' : 'text-red-700 dark:text-red-300'}">
+                        ${result.message}
+                    </div>
+                `;
+                
+                resultsContainer.appendChild(testCaseDiv);
+            });
+        }
+
+        // Submit the code
+        function submitCode() {
+            const challenge = challenges[currentChallenge];
+            let code = editor ? editor.getValue() : document.getElementById('fallback-editor').value;
+            
+            // Run the code first
+            runCode();
+            
+            // Check if all tests passed (in a real app, this would be done server-side)
+            setTimeout(() => {
+                const resultDivs = resultsContainer.querySelectorAll('.test-case');
+                let allPassed = true;
+                
+                resultDivs.forEach(div => {
+                    if (div.classList.contains('bg-red-50')) {
+                        allPassed = false;
+                    }
+                });
+                
+                if (allPassed) {
+                    // Add to submissions
+                    const submission = {
+                        challenge: currentChallenge,
+                        code: code,
+                        timestamp: new Date().toISOString(),
+                        language: currentLanguage
+                    };
+                    
+                    submissions.push(submission);
+                    localStorage.setItem('submissions', JSON.stringify(submissions));
+                    
+                    // Show success message
+                    const successDiv = document.createElement('div');
+                    successDiv.className = 'rounded-lg bg-green-100 dark:bg-green-900/20 border border-green-200 dark:border-green-800 p-4 mb-4';
+                    successDiv.innerHTML = `
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 dark:text-green-400 mr-2"></i>
+                            <span class="font-semibold text-green-800 dark:text-green-300">Submission Successful!</span>
+                        </div>
+                        <p class="mt-2 text-green-700 dark:text-green-300">Your solution has been submitted successfully.</p>
+                    `;
+                    
+                    resultsContainer.prepend(successDiv);
+                } else {
+                    // Show error message
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'rounded-lg bg-red-100 dark:bg-red-900/20 border border-red-200 dark:border-red-800 p-4 mb-4';
+                    errorDiv.innerHTML = `
+                        <div class="flex items-center">
+                            <i class="fas fa-exclamation-circle text-red-600 dark:text-red-400 mr-2"></i>
+                            <span class="font-semibold text-red-800 dark:text-red-300">Submission Failed</span>
+                        </div>
+                        <p class="mt-2 text-red-700 dark:text-red-300">Please make sure all tests pass before submitting.</p>
+                    `;
+                    
+                    resultsContainer.prepend(errorDiv);
+                }
+            }, 1000);
+        }
+
+        // Reset the code to the template
+        function resetCode() {
+            if (confirm('Are you sure you want to reset your code? This cannot be undone.')) {
+                localStorage.removeItem(`code-${currentLanguage}-${currentChallenge}`);
+                updateEditorContent();
+            }
+        }
+
+        // Clear results
+        function clearResults() {
+            resultsContainer.innerHTML = `
+                <div class="text-center py-8">
+                    <i class="fas fa-terminal text-2xl text-gray-300 dark:text-gray-600 mb-2"></i>
+                    <p class="text-gray-400 dark:text-gray-500">Run your code to see results here</p>
+                </div>
+            `;
+        }
+
+        // Update submissions list
+        function updateSubmissionsList() {
+            // Load submissions from localStorage
+            const savedSubmissions = localStorage.getItem('submissions');
+            if (savedSubmissions) {
+                submissions = JSON.parse(savedSubmissions);
+            }
+            
+            // Filter submissions for current challenge
+            const challengeSubmissions = submissions.filter(sub => sub.challenge === currentChallenge);
+            
+            // Update count
+            submissionCount.textContent = `${challengeSubmissions.length} submission${challengeSubmissions.length !== 1 ? 's' : ''}`;
+            
+            // Clear current list
+            submissionsList.innerHTML = '';
+            
+            if (challengeSubmissions.length === 0) {
+                submissionsList.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fas fa-inbox text-4xl text-gray-300 dark:text-gray-600 mb-3"></i>
+                        <p class="text-gray-500 dark:text-gray-400">No submissions yet</p>
+                        <p class="text-gray-400 dark:text-gray-500 text-sm mt-1">Submit your code to see it here</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Add submissions to list
+            challengeSubmissions.forEach((submission, index) => {
+                const submissionDate = new Date(submission.timestamp);
+                const submissionDiv = document.createElement('div');
+                submissionDiv.className = 'bg-gray-50 dark:bg-gray-700 p-4 rounded-lg';
+                submissionDiv.innerHTML = `
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Submission #${challengeSubmissions.length - index}</span>
+                        <span class="text-xs text-gray-500 dark:text-gray-400">${submissionDate.toLocaleString()}</span>
+                    </div>
+                    <div class="flex items-center text-xs text-gray-500 dark:text-gray-400 mb-3">
+                        <span class="mr-3">Language: ${submission.language}</span>
+                    </div>
+                    <pre class="bg-gray-100 dark:bg-gray-600 p-3 rounded text-xs overflow-auto max-h-40 dark:text-gray-300">${escapeHtml(submission.code)}</pre>
+                `;
+                
+                submissionsList.appendChild(submissionDiv);
+            });
+        }
+
+        // Utility function to escape HTML
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Initialize the app when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

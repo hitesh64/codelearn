@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruby Learning Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      /* --- General & Typography --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #fcebeb 0%, #f9e2e2 100%);
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* --- Header --- */
+      header {
+        background: linear-gradient(135deg, #CC0000 0%, #E63232 100%);
+        color: white;
+        padding: 15px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo i {
+        font-size: 28px;
+      }
+
+      .logo h1 {
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .search-container {
+        position: relative;
+        flex: 1;
+        min-width: 250px;
+        max-width: 400px;
+      }
+
+      .search-bar {
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        padding: 5px 15px;
+        width: 100%;
+      }
+
+      .search-bar input {
+        border: none;
+        outline: none;
+        padding: 8px;
+        width: 100%;
+        font-size: 14px;
+        background: transparent;
+      }
+
+      .search-bar button {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: #CC0000;
+      }
+
+      .search-results {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        max-height: 300px;
+        overflow-y: auto;
+        z-index: 101;
+      }
+
+      .search-results.active {
+        display: block;
+      }
+
+      .search-result-item {
+        padding: 12px 20px;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .search-result-item:hover {
+        background: #fdf2f2;
+      }
+
+      /* --- Hero Section --- */
+      .hero {
+        text-align: center;
+        padding: 40px 20px;
+        background: white;
+        margin-bottom: 25px;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .hero h2 {
+        font-size: 28px;
+        color: #CC0000;
+        margin-bottom: 15px;
+      }
+
+      .hero p {
+        font-size: 16px;
+        color: #666;
+        max-width: 800px;
+        margin: 0 auto 20px;
+      }
+
+      /* --- Main Content Layout --- */
+      .main-content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      /* --- Sidebar --- */
+      .sidebar {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        order: 2;
+      }
+
+      .sidebar h3 {
+        color: #CC0000;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .topics-list {
+        list-style: none;
+        max-height: 450px;
+        overflow-y: auto;
+      }
+
+      .topic-item {
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .topic-item:hover {
+        background: #fdf2f2;
+      }
+
+      .topic-item.active {
+        background: #CC0000;
+        color: white;
+      }
+
+      .topic-item i {
+        font-size: 16px;
+      }
+
+      /* --- Content Area --- */
+      .content-area {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        order: 1;
+      }
+
+      .topic-content h3 {
+        color: #CC0000;
+        margin-bottom: 15px;
+        font-size: 22px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+      }
+
+      .topic-content h4 {
+        color: #CC0000;
+        margin-bottom: 10px;
+        margin-top: 20px;
+      }
+
+      .topic-content p {
+        margin-bottom: 15px;
+        color: #555;
+      }
+      
+      .topic-content ul, .topic-content ol {
+          margin-bottom: 15px;
+          margin-left: 20px;
+      }
+      
+      .topic-content li {
+          margin-bottom: 5px;
+      }
+
+      .code-example {
+        background: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        overflow-x: auto;
+        font-family: 'Courier New', monospace;
+      }
+
+      .code-example pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+
+      .info-box {
+        background: #fbe6e6;
+        border-left: 4px solid #E63232;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .info-box h4 {
+        color: #CC0000;
+        margin-bottom: 10px;
+      }
+
+      .content-navigation {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+      }
+
+      .nav-button {
+        background: #f0f0f0;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+      }
+
+      .nav-button:hover {
+        background: #e0e0e0;
+      }
+
+      .nav-button:disabled {
+        background: #e9ecef;
+        color: #6c757d;
+        cursor: not-allowed;
+      }
+
+      .nav-button.next {
+        background: #CC0000;
+        color: white;
+      }
+
+      .nav-button.next:hover {
+        background: #E63232;
+      }
+
+      .nav-button.next:disabled {
+        background: #e6b2a0;
+        color: #ffffff;
+        cursor: not-allowed;
+      }
+
+      /* --- Footer --- */
+      footer {
+        background: #333;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+      }
+
+      .footer-links a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .social-icons a {
+        color: white;
+        font-size: 20px;
+      }
+
+      .copyright {
+        color: #999;
+        font-size: 14px;
+        margin-top: 20px;
+      }
+
+      /* --- Responsive Styles --- */
+      @media (min-width: 768px) {
+        .header-content {
+          flex-wrap: nowrap;
+        }
+        .logo h1 {
+          font-size: 24px;
+        }
+        .hero {
+          padding: 50px 0;
+        }
+        .hero h2 {
+          font-size: 32px;
+        }
+        .hero p {
+          font-size: 18px;
+        }
+        .main-content {
+          flex-direction: row;
+        }
+        .sidebar {
+          flex: 0 0 280px;
+          order: 1;
+        }
+        .content-area {
+          flex: 1;
+          order: 2;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .header-content {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .logo {
+          justify-content: center;
+          margin-bottom: 10px;
+        }
+        .search-container {
+          min-width: 100%;
+        }
+        .hero h2 {
+          font-size: 24px;
+        }
+        .topic-content h3 {
+          font-size: 20px;
+        }
+        .content-navigation {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .nav-button {
+          width: 100%;
+          justify-content: center;
+        }
+        .sidebar {
+          margin-top: 20px;
+        }
+      }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fa-solid fa-gem"></i>
+                <h1>Ruby Learning Portal</h1>
+            </div>
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search topics...">
+                    <button type="button" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+                <div class="search-results" id="search-results-list"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Start Your Ruby Journey</h2>
+            <p>Welcome to the Ruby learning portal! Explore the elegance and power of Ruby with these comprehensive, interactive lessons.</p>
+        </section>
+        
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3><i class="fa-solid fa-list-ul"></i> Course Content</h3>
+                <ul class="topics-list" id="topics-list">
+                </ul>
+            </aside>
+
+            <section class="content-area">
+                <div class="topic-content" id="topic-content">
+                </div>
+                <!-- Navigation buttons -->
+                <div class="content-navigation">
+                    <button id="prev-button" class="nav-button">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <button id="next-button" class="nav-button next">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p class="copyright">&copy; 2024 Ruby Learning Portal. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data for all topics, including content, title, and icon
+        const topicsData = [
+            {
+                id: 'intro',
+                title: '1. Introduction to Ruby',
+                icon: 'fa-solid fa-gem',
+                content: `
+                    <h4>What is Ruby? History & Features</h4>
+                    <p>Ruby is a dynamic, open-source programming language with a focus on simplicity and productivity. It has an elegant syntax that is natural to read and easy to write. It was created by Yukihiro "Matz" Matsumoto.</p>
+                    <div class="info-box">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li><strong>Simplicity:</strong> Ruby is designed for developer happiness.</li>
+                            <li><strong>Productivity:</strong> Its syntax allows for rapid development.</li>
+                            <li><strong>Object-Oriented:</strong> Everything in Ruby is an object.</li>
+                            <li><strong>Dynamic Typing:</strong> No need to declare variable types.</li>
+                            <li><strong>Flexibility:</strong> You can alter its core parts.</li>
+                        </ul>
+                    </div>
+                    <h4>Installing Ruby & IRB</h4>
+                    <p>Installing Ruby is straightforward. On macOS and Linux, you can often use a version manager like <code>rbenv</code> or <code>rvm</code>. On Windows, the RubyInstaller is the easiest way. IRB (Interactive Ruby Shell) is a command-line tool that lets you execute Ruby code interactively.</p>
+                    <div class="code-example">
+                        <pre># Running a Ruby script
+$ ruby your_script.rb
+
+# Entering IRB
+$ irb</pre>
+                    </div>
+                    <h4>Ruby Syntax & Conventions</h4>
+                    <p>Ruby uses a very clean syntax. Semicolons are not required to end lines. Methods are defined with <code>def</code> and ended with <code>end</code>.</p>
+                `
+            },
+            {
+                id: 'basics',
+                title: '2. Ruby Basics',
+                icon: 'fa-solid fa-code',
+                content: `
+                    <h4>Variables & Constants</h4>
+                    <p>Variables in Ruby are dynamically typed. You don't need to declare their type. Constants are declared with a capitalized first letter.</p>
+                    <div class="code-example">
+                        <pre># Variables
+name = "Ruby"
+age = 30
+puts name
+
+# Constants
+PI = 3.14159
+puts PI</pre>
+                    </div>
+                    <h4>Data Types</h4>
+                    <p>Ruby has several built-in data types, including: <code>String</code>, <code>Integer</code>, <code>Float</code>, <code>Boolean</code> (<code>true</code>/<code>false</code>), <code>Symbol</code>, and <code>Nil</code> (like <code>null</code>).</p>
+                    <div class="code-example">
+                        <pre># Data Types in action
+'hello'.class #=> String
+100.class #=> Integer
+1.23.class #=> Float
+:my_symbol.class #=> Symbol
+nil.class #=> NilClass</pre>
+                    </div>
+                    <h4>Operators</h4>
+                    <p>Ruby supports all standard operators. The spaceship operator <code>&lt;=&gt;</code> is unique and returns -1, 0, or 1 depending on which value is greater.</p>
+                    <div class="code-example">
+                        <pre># Arithmetic
+result = 10 + 5 # 15
+
+# Comparison
+10 == 10 # true
+
+# Logical
+(5 > 3) && (5 < 10) # true</pre>
+                    </div>
+                    <h4>String Interpolation</h4>
+                    <p>You can embed expressions directly into a string using the <code>#{}</code> syntax. This is a very common and useful feature.</p>
+                    <div class="code-example">
+                        <pre>name = "World"
+greeting = "Hello, #{name}!"
+puts greeting #=> "Hello, World!"</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'control',
+                title: '3. Control Structures',
+                icon: 'fa-solid fa-arrow-right-arrow-left',
+                content: `
+                    <h4>Conditional Statements</h4>
+                    <p>Ruby's conditional statements are similar to other languages, but with a more readable syntax.</p>
+                    <div class="code-example">
+                        <pre># if / elsif / else
+age = 20
+if age > 18
+  puts "Adult"
+else
+  puts "Minor"
+end
+
+# case
+grade = 'B'
+case grade
+when 'A'
+  puts "Excellent"
+when 'B'
+  puts "Good"
+else
+  puts "Needs Improvement"
+end
+
+# unless
+unless age < 18
+  puts "Not a minor"
+end</pre>
+                    </div>
+                    <h4>Loops</h4>
+                    <p>Ruby provides several ways to loop, including <code>while</code>, <code>until</code>, <code>for</code>, and various iterators like <code>each</code> and <code>times</code>.</p>
+                    <div class="code-example">
+                        <pre># while loop
+i = 0
+while i < 5
+  puts "The number is #{i}"
+  i += 1
+end
+
+# each iterator
+(1..5).each do |num|
+  puts "Number: #{num}"
+end
+
+# times iterator
+3.times do |i|
+  puts "Iteration #{i}"
+end</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'methods',
+                title: '4. Methods & Functions',
+                icon: 'fa-solid fa-gears',
+                content: `
+                    <h4>Defining & Calling Methods</h4>
+                    <p>Methods are defined using the <code>def</code> keyword. Parentheses are optional when calling methods.</p>
+                    <div class="code-example">
+                        <pre>def greet(name)
+  "Hello, #{name}!"
+end
+
+puts greet("Alice")
+puts greet "Bob"</pre>
+                    </div>
+                    <h4>Return Values & Scope</h4>
+                    <p>The return value of a method is the last expression evaluated, so the <code>return</code> keyword is optional. Variables defined inside a method have local scope.</p>
+                    <h4>Blocks, Procs & Lambdas</h4>
+                    <p>Blocks are pieces of code that can be passed to methods, often used with iterators. <code>Proc</code> and <code>Lambda</code> are objects that represent blocks of code.</p>
+                    <div class="code-example">
+                        <pre># Block
+[1, 2, 3].map do |n|
+  n * 2
+end
+#=> [2, 4, 6]
+
+# Proc
+my_proc = Proc.new { |x| x * 2 }
+puts my_proc.call(5) #=> 10
+
+# Lambda
+my_lambda = ->(x) { x * 2 }
+puts my_lambda.call(5) #=> 10</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'collections',
+                title: '5. Collections',
+                icon: 'fa-solid fa-cubes',
+                content: `
+                    <h4>Arrays</h4>
+                    <p>Arrays are ordered, integer-indexed collections of objects.</p>
+                    <div class="code-example">
+                        <pre>fruits = ["apple", "banana", "cherry"]
+puts fruits[0] #=> "apple"
+fruits.push("grape")
+puts fruits #=> ["apple", "banana", "cherry", "grape"]</pre>
+                    </div>
+                    <h4>Hashes</h4>
+                    <p>Hashes are dictionary-like collections of unique key-value pairs.</p>
+                    <div class="code-example">
+                        <pre>person = { "name" => "Alice", "age" => 30 }
+puts person["name"] #=> "Alice"
+person[:city] = "New York"
+puts person #=> {"name"=>"Alice", "age"=>30, :city=>"New York"}</pre>
+                    </div>
+                    <h4>Common Collection Methods</h4>
+                    <p>Ruby's collections have powerful built-in methods.</p>
+                    <div class="code-example">
+                        <pre>numbers = [1, 2, 3, 4, 5]
+
+# map (or collect)
+doubled = numbers.map { |n| n * 2 }
+#=> [2, 4, 6, 8, 10]
+
+# select (or filter)
+evens = numbers.select { |n| n.even? }
+#=> [2, 4]
+
+# reduce (or inject)
+sum = numbers.reduce(0) { |acc, n| acc + n }
+#=> 15</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'oop',
+                title: '6. Object-Oriented Ruby',
+                icon: 'fa-solid fa-shapes',
+                content: `
+                    <h4>Classes & Objects</h4>
+                    <p>Everything in Ruby is an object. You define new object types using the <code>class</code> keyword. <code>initialize</code> is the constructor method.</p>
+                    <div class="code-example">
+                        <pre>class Dog
+  def initialize(name, breed)
+    @name = name
+    @breed = breed
+  end
+
+  def bark
+    puts "Woof! My name is #{@name}."
+  end
+end
+
+fido = Dog.new("Fido", "Golden Retriever")
+fido.bark</pre>
+                    </div>
+                    <h4>Inheritance & Modules</h4>
+                    <p>Inheritance lets a class inherit behavior from a parent class using <code>&lt;</code>. Modules are a way to group methods and constants and can be mixed into classes to share behavior without inheritance.</p>
+                    <div class="code-example">
+                        <pre># Inheritance
+class Poodle < Dog
+  def bark
+    puts "Yip!"
+  end
+end
+
+# Modules
+module Speak
+  def speak
+    puts "Hello!"
+  end
+end
+
+class Person
+  include Speak
+end
+
+p = Person.new
+p.speak</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'advanced',
+                title: '7. Advanced Ruby Concepts',
+                icon: 'fa-solid fa-star',
+                content: `
+                    <h4>Symbols vs Strings</h4>
+                    <p>Symbols are immutable, reusable identifiers. They are more efficient than strings for use as hash keys because they only exist once in memory.</p>
+                    <div class="code-example">
+                        <pre>'hello'.object_id #=> 701...
+'hello'.object_id #=> 702...
+:hello.object_id #=> 703...
+:hello.object_id #=> 703...</pre>
+                    </div>
+                    <h4>Metaprogramming</h4>
+                    <p>Metaprogramming is writing code that writes code. It's a powerful and common practice in Ruby, especially in frameworks like Rails.</p>
+                    <div class="code-example">
+                        <pre>class MyClass
+  define_method :my_dynamic_method do |arg|
+    puts "I was created dynamically with argument: #{arg}"
+  end
+end
+
+obj = MyClass.new
+obj.my_dynamic_method("test")</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'io',
+                title: '8. File & I/O Handling',
+                icon: 'fa-solid fa-folder',
+                content: `
+                    <h4>Reading & Writing Files</h4>
+                    <p>The <code>File</code> class provides methods for interacting with the file system. Use <code>File.open</code> with a block to ensure the file is automatically closed.</p>
+                    <div class="code-example">
+                        <pre># Writing to a file
+File.open("test.txt", "w") do |file|
+  file.puts "Hello, Ruby!"
+end
+
+# Reading from a file
+File.open("test.txt", "r") do |file|
+  file.each_line do |line|
+    puts line
+  end
+end</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'exceptions',
+                title: '9. Error & Exception Handling',
+                icon: 'fa-solid fa-triangle-exclamation',
+                content: `
+                    <h4>Handling Exceptions</h4>
+                    <p>Use <code>begin</code>, <code>rescue</code>, <code>ensure</code>, and <code>else</code> to handle errors gracefully.</p>
+                    <div class="code-example">
+                        <pre>begin
+  puts 10 / 0
+rescue ZeroDivisionError => e
+  puts "Caught an error: #{e.message}"
+end</pre>
+                    </div>
+                    <h4>Raising Custom Exceptions</h4>
+                    <p>You can create and raise your own exception classes for specific error conditions.</p>
+                    <div class="code-example">
+                        <pre>class MyCustomError < StandardError; end
+
+def validate_age(age)
+  raise MyCustomError, "Age cannot be negative" if age < 0
+end
+
+begin
+  validate_age(-5)
+rescue MyCustomError => e
+  puts e.message
+end</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'stdlib',
+                title: '10. Ruby Standard Library',
+                icon: 'fa-solid fa-book',
+                content: `
+                    <h4>JSON & YAML</h4>
+                    <p>Ruby comes with built-in libraries for parsing and generating JSON and YAML data.</p>
+                    <div class="code-example">
+                        <pre>require 'json'
+data = { name: "Alice", age: 30 }
+json_string = data.to_json
+puts json_string
+#=> {"name":"Alice","age":30}
+
+require 'yaml'
+yaml_string = data.to_yaml
+puts yaml_string
+#=> ---
+#=> :name: Alice
+#=> :age: 30</pre>
+                    </div>
+                    <h4>Date & Time</h4>
+                    <p>The <code>Time</code> class is used to work with dates and times.</p>
+                    <div class="code-example">
+                        <pre>require 'date'
+today = Date.today
+puts today #=> 2024-05-20
+puts today.strftime("%A, %B %d, %Y") #=> "Monday, May 20, 2024"</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'databases',
+                title: '11. Ruby with Databases',
+                icon: 'fa-solid fa-database',
+                content: `
+                    <h4>ActiveRecord without Rails</h4>
+                    <p>ActiveRecord is a powerful Object-Relational Mapping (ORM) library that makes it easy to interact with databases using Ruby objects. You can use it as a standalone gem.</p>
+                    <div class="code-example">
+                        <pre># Gemfile
+# gem 'activerecord', '~> 7.0'
+# gem 'sqlite3'
+
+require 'active_record'
+
+ActiveRecord::Base.establish_connection(
+  adapter: 'sqlite3',
+  database: 'development.sqlite3'
+)
+
+class Post < ActiveRecord::Base; end
+
+# Create a new post
+Post.create(title: "My first post", content: "Hello world!")
+
+# Find a post
+post = Post.find(1)
+puts post.title</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'testing',
+                title: '12. Testing in Ruby',
+                icon: 'fa-solid fa-check',
+                content: `
+                    <h4>Debugging & Testing</h4>
+                    <p>Tools like <code>pry</code> and <code>byebug</code> allow for interactive debugging. Minitest is a light-weight testing framework that comes with Ruby, while RSpec is a popular Behavior-Driven Development (BDD) framework.</p>
+                    <div class="code-example">
+                        <pre># Minitest Example
+require 'minitest/autorun'
+
+class MyTest < Minitest::Test
+  def test_math
+    assert_equal 2, 1 + 1
+  end
+end
+
+# RSpec Example
+# require 'rspec'
+# RSpec.describe "A simple test" do
+#   it "should be true" do
+#     expect(true).to eq true
+#   end
+# end</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'rails',
+                title: '13. Ruby on Rails (RoR)',
+                icon: 'fa-solid fa-leaf',
+                content: `
+                    <h4>What is Rails? MVC Architecture</h4>
+                    <p>Ruby on Rails is a full-stack web application framework that follows the Model-View-Controller (MVC) architectural pattern. It emphasizes "Convention over Configuration" and "Don't Repeat Yourself" (DRY) principles.</p>
+                    <div class="info-box">
+                        <h4>MVC Breakdown:</h4>
+                        <ul>
+                            <li><strong>Model:</strong> Handles data logic and interacts with the database.</li>
+                            <li><strong>View:</strong> Renders the user interface.</li>
+                            <li><strong>Controller:</strong> Manages user input and acts as the intermediary between the Model and View.</li>
+                        </ul>
+                    </div>
+                    <h4>Migrations & Routing</h4>
+                    <p>Rails uses migrations to manage database schema changes. Routing maps incoming requests to controller actions.</p>
+                    <div class="code-example">
+                        <pre># Example migration
+class CreatePosts < ActiveRecord::Migration[7.0]
+  def change
+    create_table :posts do |t|
+      t.string :title
+      t.text :content
+      t.timestamps
+    end
+  end
+end
+
+# Example route
+# config/routes.rb
+# resources :posts</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'frameworks',
+                title: '14. Ruby Frameworks & Tools',
+                icon: 'fa-solid fa-wrench',
+                content: `
+                    <h4>Sinatra & Rake</h4>
+                    <p>Sinatra is a light-weight web framework for creating web applications in Ruby with minimal effort. Rake is a task automation tool similar to Make.</p>
+                    <div class="code-example">
+                        <pre># Sinatra example
+require 'sinatra'
+
+get '/' do
+  'Hello world!'
+end
+
+# Rake task example
+# task :greet do
+#   puts "Hello from a Rake task!"
+# end</pre>
+                    </div>
+                    <h4>Bundler</h4>
+                    <p>Bundler is a dependency manager for Ruby. It ensures that your application has all the gems (libraries) it needs in the correct versions.</p>
+                `
+            },
+            {
+                id: 'best-practices',
+                title: '15. Ruby Best Practices',
+                icon: 'fa-solid fa-thumbs-up',
+                content: `
+                    <h4>DRY & Idiomatic Ruby</h4>
+                    <p>The "Don't Repeat Yourself" (DRY) principle is crucial. Write code that is clean, readable, and "idiomatic" (follows standard Ruby style). Rubocop is a great tool for enforcing code style.</p>
+                    <div class="code-example">
+                        <pre># Bad (Non-idiomatic)
+if is_ready == true
+  #...
+end
+
+# Good (Idiomatic)
+if is_ready
+  #...
+end</pre>
+                    </div>
+                `
+            },
+            {
+                id: 'projects',
+                title: '16. Real-World Projects',
+                icon: 'fa-solid fa-laptop-code',
+                content: `
+                    <h4>Beginner Projects</h4>
+                    <ul>
+                        <li><strong>Calculator CLI App:</strong> A simple command-line calculator.</li>
+                        <li><strong>Contact Book:</strong> A CLI app to add, view, and delete contacts.</li>
+                    </ul>
+                    <h4>Intermediate Projects</h4>
+                    <ul>
+                        <li><strong>Blog with CRUD:</strong> Build a simple blog using Sinatra or Rails with Create, Read, Update, and Delete functionality.</li>
+                        <li><strong>Weather App:</strong> Fetch data from a weather API and display it.</li>
+                    </ul>
+                    <h4>Advanced Projects</h4>
+                    <ul>
+                        <li><strong>E-commerce Website (Rails):</strong> Build a full e-commerce site with user authentication, shopping carts, and a checkout process.</li>
+                        <li><strong>Chat App with ActionCable:</strong> Use Rails's built-in WebSocket framework to create a real-time chat application.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        // Global variables for DOM elements
+        const topicsList = document.getElementById('topics-list');
+        const topicContent = document.getElementById('topic-content');
+        const searchInput = document.getElementById('search-input');
+        const searchResultsList = document.getElementById('search-results-list');
+        const prevButton = document.getElementById('prev-button');
+        const nextButton = document.getElementById('next-button');
+        let currentTopicId = 'intro';
+        
+        // Helper function to get the current topic's index
+        function getCurrentTopicIndex() {
+            return topicsData.findIndex(topic => topic.id === currentTopicId);
+        }
+
+        // Renders the topics list in the sidebar
+        function renderTopicsList() {
+            topicsList.innerHTML = topicsData.map(topic => `
+                <li class="topic-item" data-id="${topic.id}" data-search="${topic.title.toLowerCase()}" onclick="loadTopicContent('${topic.id}')">
+                    <i class="${topic.icon}"></i>
+                    <span>${topic.title}</span>
+                </li>
+            `).join('');
+        }
+
+        // Loads the content for a specific topic
+        function loadTopicContent(topicId) {
+            const topic = topicsData.find(t => t.id === topicId);
+            if (!topic) return;
+
+            // Update content area
+            topicContent.innerHTML = topic.content;
+            currentTopicId = topicId;
+
+            // Update active state in sidebar
+            document.querySelectorAll('.topic-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.topic-item[data-id="${topicId}"]`).classList.add('active');
+
+            // Update navigation button states
+            updateNavigationButtons();
+            
+            // Hide search results
+            searchResultsList.style.display = 'none';
+        }
+
+        // Handles moving to the previous topic
+        function goToPreviousTopic() {
+            const currentTopicIndex = getCurrentTopicIndex();
+            if (currentTopicIndex > 0) {
+                const prevTopicId = topicsData[currentTopicIndex - 1].id;
+                loadTopicContent(prevTopicId);
+            }
+        }
+        
+        // Handles moving to the next topic
+        function goToNextTopic() {
+            const currentTopicIndex = getCurrentTopicIndex();
+            if (currentTopicIndex < topicsData.length - 1) {
+                const nextTopicId = topicsData[currentTopicIndex + 1].id;
+                loadTopicContent(nextTopicId);
+            }
+        }
+        
+        // Updates the disabled state of the navigation buttons
+        function updateNavigationButtons() {
+            const currentTopicIndex = getCurrentTopicIndex();
+            prevButton.disabled = (currentTopicIndex === 0);
+            nextButton.disabled = (currentTopicIndex === topicsData.length - 1);
+        }
+
+        // Handles search functionality
+        function handleSearch(event) {
+            const query = event.target.value.toLowerCase();
+            const filteredTopics = topicsData.filter(topic => topic.title.toLowerCase().includes(query));
+
+            if (query.length > 0 && filteredTopics.length > 0) {
+                searchResultsList.style.display = 'block';
+                searchResultsList.innerHTML = filteredTopics.map(topic => `
+                    <div class="search-result-item" onclick="loadTopicContent('${topic.id}')">${topic.title}</div>
+                `).join('');
+            } else {
+                searchResultsList.style.display = 'none';
+            }
+        }
+        
+        // Initial load and event listeners
+        window.onload = function() {
+            renderTopicsList();
+            loadTopicContent('intro'); // Load the first topic by default
+            searchInput.addEventListener('input', handleSearch);
+            prevButton.addEventListener('click', goToPreviousTopic);
+            nextButton.addEventListener('click', goToNextTopic);
+            
+            // Hide search results when clicking outside
+            document.addEventListener('click', (event) => {
+                if (!event.target.closest('.search-container')) {
+                    searchResultsList.style.display = 'none';
+                }
+            });
+        };
+    </script>
+</body>
+</html>
